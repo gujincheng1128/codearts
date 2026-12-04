@@ -1,0 +1,238 @@
+=== AUDIT 明细（非 complete 者优先）===
+fill/done combos (11): ['内蒙古|历史类', '内蒙古|物理类', '吉林|历史类', '吉林|物理类', '山东|综合', '河北|历史类', '河北|物理类', '河南|物理类', '浙江|综合', '福建|物理类', '贵州|历史类']
+[DONE] 内蒙古|历史类        {"numfound": 6630, "lib": 4051, "gap": true}
+[DONE] 内蒙古|物理类        {"numfound": 10000, "lib": 4164, "gap": true}
+[DONE] 吉林|历史类         {"numfound": 5139, "lib": 4098, "gap": true}
+[DONE] 吉林|物理类         {"numfound": 10000, "lib": 4112, "gap": true}
+[DONE] 山东|综合          {"numfound": 10000, "lib": 4368, "gap": true}
+[DONE] 河北|历史类         {"numfound": 10000, "lib": 4205, "gap": true}
+[DONE] 河北|物理类         {"numfound": 10000, "lib": 4258, "gap": true}
+[DONE] 河南|物理类         {"numfound": 4308, "lib": 4096, "gap": true}
+[DONE] 浙江|综合          {"numfound": 10000, "lib": 4214, "gap": true}
+[DONE] 福建|物理类         {"numfound": 5196, "lib": 4135, "gap": true}
+[DONE] 贵州|历史类         {"numfound": 10000, "lib": 4168, "gap": true}
+
+=== 已补完组合 ===
+   内蒙古|历史类        added=81
+   内蒙古|物理类        added=4067
+   吉林|历史类         added=48
+   吉林|物理类         added=3516
+   山东|综合          added=9972
+   河北|历史类         added=2975
+   河北|物理类         added=7795
+   河南|物理类         added=7
+   浙江|综合          added=7405
+   福建|物理类         added=0
+   贵州|历史类         added=2077
+
+=== 仍有缺口的组合（gap>0）===
+   贵州|物理类         gap=True
+   重庆|历史类         gap=True
+   重庆|物理类         gap=True
+缺口下界合计 = 3
+
+=== 未判定组合原始值 ===
+   上海|综合          {"numfound": 521, "lib": 521, "gap": false}
+   云南|历史类         {"numfound": 783, "lib": 783, "gap": false}
+   云南|物理类         {"numfound": 2046, "lib": 2046, "gap": false}
+   北京|综合          {"numfound": 1836, "lib": 1836, "gap": false}
+   四川|历史类         {"numfound": 1098, "lib": 1098, "gap": false}
+   四川|物理类         {"numfound": 2790, "lib": 2790, "gap": false}
+   天津|综合          {"numfound": 1431, "lib": 1431, "gap": false}
+   宁夏|历史类         {"numfound": 343, "lib": 343, "gap": false}
+   宁夏|物理类         {"numfound": 933, "lib": 933, "gap": false}
+   安徽|历史类         {"numfound": 838, "lib": 838, "gap": false}
+   安徽|物理类         {"numfound": 2290, "lib": 2290, "gap": false}
+   山西|历史类         {"numfound": 1287, "lib": 1287, "gap": false}
+   山西|物理类         {"numfound": 2831, "lib": 2831, "gap": false}
+   广东|历史类         {"numfound": 717, "lib": 717, "gap": false}
+   广东|物理类         {"numfound": 1720, "lib": 1720, "gap": false}
+   广西|历史类         {"numfound": 762, "lib": 762, "gap": false}
+   广西|物理类         {"numfound": 2032, "lib": 2032, "gap": false}
+   新疆|文科          {"numfound": 405, "lib": 405, "gap": false}
+   新疆|理科          {"numfound": 1002, "lib": 1002, "gap": false}
+   江苏|历史类         {"numfound": 511, "lib": 511, "gap": false}
+   江苏|物理类         {"numfound": 1544, "lib": 1544, "gap": false}
+   江西|历史类         {"numfound": 919, "lib": 919, "gap": false}
+   江西|物理类         {"numfound": 2708, "lib": 2708, "gap": false}
+   河南|历史类         {"numfound": 1764, "lib": 1764, "gap": false}
+   海南|综合          {"numfound": 1257, "lib": 1257, "gap": false}
+   湖北|历史类         {"numfound": 683, "lib": 683, "gap": false}
+   湖北|物理类         {"numfound": 1804, "lib": 1804, "gap": false}
+   湖南|历史类         {"numfound": 756, "lib": 756, "gap": false}
+   湖南|物理类         {"numfound": 2221, "lib": 2221, "gap": false}
+   甘肃|历史类         {"numfound": 610, "lib": 610, "gap": false}
+   甘肃|物理类         {"numfound": 1835, "lib": 1835, "gap": false}
+   福建|历史类         {"numfound": 3190, "lib": 3190, "gap": false}
+   西藏|理科          {"numfound": 15, "lib": 15, "gap": false}
+   贵州|物理类         {"numfound": 10000, "lib": 4235, "gap": true}
+   辽宁|体育类         {"numfound": 0, "lib": 310, "gap": false}
+   辽宁|历史类         {"numfound": 6226, "lib": 6468, "gap": false}
+   辽宁|物理类         {"numfound": 10000, "lib": 15508, "gap": false}
+   辽宁|艺术类         {"numfound": 0, "lib": 1441, "gap": false}
+   重庆|历史类         {"numfound": 8116, "lib": 4132, "gap": true}
+   重庆|物理类         {"numfound": 10000, "lib": 4197, "gap": true}
+   陕西|历史类         {"numfound": 602, "lib": 602, "gap": false}
+   陕西|物理类         {"numfound": 1735, "lib": 1735, "gap": false}
+   青海|历史类         {"numfound": 279, "lib": 279, "gap": false}
+   青海|物理类         {"numfound": 739, "lib": 739, "gap": false}
+   黑龙江|历史类        {"numfound": 653, "lib": 9523, "gap": false}
+   黑龙江|物理类        {"numfound": 1717, "lib": 21750, "gap": false}
+
+=== 全部 audit 原始（截断 200）===
+   上海|综合          {"numfound": 521, "lib": 521, "gap": false}
+   云南|历史类         {"numfound": 783, "lib": 783, "gap": false}
+   云南|物理类         {"numfound": 2046, "lib": 2046, "gap": false}
+   内蒙古|历史类        {"numfound": 6630, "lib": 4051, "gap": true}
+   内蒙古|物理类        {"numfound": 10000, "lib": 4164, "gap": true}
+   北京|综合          {"numfound": 1836, "lib": 1836, "gap": false}
+   吉林|历史类         {"numfound": 5139, "lib": 4098, "gap": true}
+   吉林|物理类         {"numfound": 10000, "lib": 4112, "gap": true}
+   四川|历史类         {"numfound": 1098, "lib": 1098, "gap": false}
+   四川|物理类         {"numfound": 2790, "lib": 2790, "gap": false}
+   天津|综合          {"numfound": 1431, "lib": 1431, "gap": false}
+   宁夏|历史类         {"numfound": 343, "lib": 343, "gap": false}
+   宁夏|物理类         {"numfound": 933, "lib": 933, "gap": false}
+   安徽|历史类         {"numfound": 838, "lib": 838, "gap": false}
+   安徽|物理类         {"numfound": 2290, "lib": 2290, "gap": false}
+   山东|综合          {"numfound": 10000, "lib": 4368, "gap": true}
+   山西|历史类         {"numfound": 1287, "lib": 1287, "gap": false}
+   山西|物理类         {"numfound": 2831, "lib": 2831, "gap": false}
+   广东|历史类         {"numfound": 717, "lib": 717, "gap": false}
+   广东|物理类         {"numfound": 1720, "lib": 1720, "gap": false}
+   广西|历史类         {"numfound": 762, "lib": 762, "gap": false}
+   广西|物理类         {"numfound": 2032, "lib": 2032, "gap": false}
+   新疆|文科          {"numfound": 405, "lib": 405, "gap": false}
+   新疆|理科          {"numfound": 1002, "lib": 1002, "gap": false}
+   江苏|历史类         {"numfound": 511, "lib": 511, "gap": false}
+   江苏|物理类         {"numfound": 1544, "lib": 1544, "gap": false}
+   江西|历史类         {"numfound": 919, "lib": 919, "gap": false}
+   江西|物理类         {"numfound": 2708, "lib": 2708, "gap": false}
+   河北|历史类         {"numfound": 10000, "lib": 4205, "gap": true}
+   河北|物理类         {"numfound": 10000, "lib": 4258, "gap": true}
+   河南|历史类         {"numfound": 1764, "lib": 1764, "gap": false}
+   河南|物理类         {"numfound": 4308, "lib": 4096, "gap": true}
+   浙江|综合          {"numfound": 10000, "lib": 4214, "gap": true}
+   海南|综合          {"numfound": 1257, "lib": 1257, "gap": false}
+   湖北|历史类         {"numfound": 683, "lib": 683, "gap": false}
+   湖北|物理类         {"numfound": 1804, "lib": 1804, "gap": false}
+   湖南|历史类         {"numfound": 756, "lib": 756, "gap": false}
+   湖南|物理类         {"numfound": 2221, "lib": 2221, "gap": false}
+   甘肃|历史类         {"numfound": 610, "lib": 610, "gap": false}
+   甘肃|物理类         {"numfound": 1835, "lib": 1835, "gap": false}
+   福建|历史类         {"numfound": 3190, "lib": 3190, "gap": false}
+   福建|物理类         {"numfound": 5196, "lib": 4135, "gap": true}
+   西藏|理科          {"numfound": 15, "lib": 15, "gap": false}
+   贵州|历史类         {"numfound": 10000, "lib": 4168, "gap": true}
+   贵州|物理类         {"numfound": 10000, "lib": 4235, "gap": true}
+   辽宁|体育类         {"numfound": 0, "lib": 310, "gap": false}
+   辽宁|历史类         {"numfound": 6226, "lib": 6468, "gap": false}
+   辽宁|物理类         {"numfound": 10000, "lib": 15508, "gap": false}
+   辽宁|艺术类         {"numfound": 0, "lib": 1441, "gap": false}
+   重庆|历史类         {"numfound": 8116, "lib": 4132, "gap": true}
+   重庆|物理类         {"numfound": 10000, "lib": 4197, "gap": true}
+   陕西|历史类         {"numfound": 602, "lib": 602, "gap": false}
+   陕西|物理类         {"numfound": 1735, "lib": 1735, "gap": false}
+   青海|历史类         {"numfound": 279, "lib": 279, "gap": false}
+   青海|物理类         {"numfound": 739, "lib": 739, "gap": false}
+   黑龙江|历史类        {"numfound": 653, "lib": 9523, "gap": false}
+   黑龙江|物理类        {"numfound": 1717, "lib": 21750, "gap": false}
+
+=== 进程存活双采样 ===
+活跃可查进程数=292
+22s 内 IO 计数增长进程数=95
+   PID 27224    dOtherOps=715        dWriteTx=144007535    dReadTx=0           
+   PID 25196    dOtherOps=689204     dWriteTx=45831025     dReadTx=36188785    
+   PID 19296    dOtherOps=0          dWriteTx=297584       dReadTx=53679200    
+   PID 19128    dOtherOps=0          dWriteTx=53647512     dReadTx=298416      
+   PID 3888     dOtherOps=0          dWriteTx=23368992     dReadTx=588096      
+   PID 20264    dOtherOps=0          dWriteTx=519600       dReadTx=23365408    
+   PID 6880     dOtherOps=0          dWriteTx=13992124     dReadTx=5139220     
+   PID 3908     dOtherOps=291        dWriteTx=3466597      dReadTx=7943072     
+   PID 14712    dOtherOps=0          dWriteTx=1779688      dReadTx=6233392     
+   PID 4572     dOtherOps=25044      dWriteTx=5822888      dReadTx=462880      
+   PID 7020     dOtherOps=8226       dWriteTx=30023        dReadTx=5703261     
+   PID 9688     dOtherOps=70396      dWriteTx=80           dReadTx=5172879     
+   PID 12132    dOtherOps=7308       dWriteTx=2217306      dReadTx=1530901     
+   PID 3192     dOtherOps=296        dWriteTx=2083217      dReadTx=256580      
+   PID 4952     dOtherOps=1945       dWriteTx=1654976      dReadTx=71624       
+   PID 4        dOtherOps=64         dWriteTx=920306       dReadTx=0           
+   PID 10308    dOtherOps=0          dWriteTx=401280       dReadTx=232320      
+   PID 10948    dOtherOps=0          dWriteTx=232320       dReadTx=401280      
+   PID 17288    dOtherOps=7563       dWriteTx=22121        dReadTx=432934      
+   PID 1728     dOtherOps=0          dWriteTx=369192       dReadTx=0           
+   PID 19004    dOtherOps=17490      dWriteTx=10654        dReadTx=331149      
+   PID 16996    dOtherOps=0          dWriteTx=150304       dReadTx=150304      
+   PID 12080    dOtherOps=0          dWriteTx=149184       dReadTx=149184      
+   PID 4620     dOtherOps=28973      dWriteTx=151816       dReadTx=8958        
+   PID 18940    dOtherOps=49         dWriteTx=27456        dReadTx=79880       
+   PID 28100    dOtherOps=14         dWriteTx=68311        dReadTx=21976       
+   PID 276      dOtherOps=0          dWriteTx=65536        dReadTx=0           
+   PID 8532     dOtherOps=108        dWriteTx=33897        dReadTx=30036       
+   PID 28116    dOtherOps=1317       dWriteTx=20694        dReadTx=35832       
+   PID 13000    dOtherOps=39         dWriteTx=11326        dReadTx=7216        
+   PID 15924    dOtherOps=0          dWriteTx=9060         dReadTx=8804        
+   PID 20940    dOtherOps=11670      dWriteTx=0            dReadTx=0           
+   PID 2696     dOtherOps=1114       dWriteTx=6516         dReadTx=3138        
+   PID 26176    dOtherOps=0          dWriteTx=156          dReadTx=8312        
+   PID 3108     dOtherOps=614        dWriteTx=968          dReadTx=6432        
+   PID 21764    dOtherOps=0          dWriteTx=6160         dReadTx=0           
+   PID 8072     dOtherOps=163        dWriteTx=3177         dReadTx=2800        
+   PID 7716     dOtherOps=26         dWriteTx=3920         dReadTx=2016        
+   PID 16680    dOtherOps=4          dWriteTx=3761         dReadTx=1684        
+   PID 3704     dOtherOps=4841       dWriteTx=0            dReadTx=0           
+   PID 2444     dOtherOps=0          dWriteTx=2352         dReadTx=2352        
+   PID 12308    dOtherOps=4402       dWriteTx=0            dReadTx=0           
+   PID 3696     dOtherOps=3915       dWriteTx=0            dReadTx=0           
+   PID 8844     dOtherOps=40         dWriteTx=2251         dReadTx=0           
+   PID 14708    dOtherOps=0          dWriteTx=992          dReadTx=1144        
+   PID 2336     dOtherOps=2112       dWriteTx=0            dReadTx=0           
+   PID 15400    dOtherOps=89         dWriteTx=832          dReadTx=1164        
+   PID 4540     dOtherOps=0          dWriteTx=672          dReadTx=1232        
+   PID 3268     dOtherOps=0          dWriteTx=672          dReadTx=1232        
+   PID 6300     dOtherOps=0          dWriteTx=672          dReadTx=1008        
+   PID 15824    dOtherOps=0          dWriteTx=992          dReadTx=640         
+   PID 17012    dOtherOps=0          dWriteTx=1161         dReadTx=448         
+   PID 8388     dOtherOps=84         dWriteTx=852          dReadTx=464         
+   PID 9764     dOtherOps=1305       dWriteTx=24           dReadTx=28          
+   PID 23204    dOtherOps=0          dWriteTx=336          dReadTx=784         
+   PID 3064     dOtherOps=1096       dWriteTx=0            dReadTx=0           
+   PID 17896    dOtherOps=0          dWriteTx=368          dReadTx=688         
+   PID 27352    dOtherOps=498        dWriteTx=264          dReadTx=0           
+   PID 7848     dOtherOps=483        dWriteTx=264          dReadTx=0           
+   PID 11316    dOtherOps=728        dWriteTx=0            dReadTx=0           
+   PID 15252    dOtherOps=3          dWriteTx=336          dReadTx=336         
+   PID 7856     dOtherOps=0          dWriteTx=336          dReadTx=336         
+   PID 14552    dOtherOps=0          dWriteTx=336          dReadTx=336         
+   PID 20440    dOtherOps=0          dWriteTx=336          dReadTx=336         
+   PID 8412     dOtherOps=0          dWriteTx=336          dReadTx=336         
+   PID 4884     dOtherOps=0          dWriteTx=336          dReadTx=336         
+   PID 26852    dOtherOps=0          dWriteTx=528          dReadTx=112         
+   PID 740      dOtherOps=123        dWriteTx=0            dReadTx=456         
+   PID 17488    dOtherOps=0          dWriteTx=344          dReadTx=184         
+   PID 16520    dOtherOps=0          dWriteTx=344          dReadTx=184         
+   PID 15500    dOtherOps=0          dWriteTx=288          dReadTx=232         
+   PID 5700     dOtherOps=0          dWriteTx=0            dReadTx=448         
+   PID 14680    dOtherOps=382        dWriteTx=0            dReadTx=0           
+   PID 20916    dOtherOps=131        dWriteTx=117          dReadTx=0           
+   PID 15620    dOtherOps=164        dWriteTx=0            dReadTx=0           
+   PID 13804    dOtherOps=132        dWriteTx=0            dReadTx=0           
+   PID 25860    dOtherOps=127        dWriteTx=0            dReadTx=0           
+   PID 26560    dOtherOps=122        dWriteTx=0            dReadTx=0           
+   PID 17608    dOtherOps=0          dWriteTx=94           dReadTx=0           
+   PID 3076     dOtherOps=42         dWriteTx=0            dReadTx=0           
+   PID 16868    dOtherOps=25         dWriteTx=0            dReadTx=0           
+   PID 2148     dOtherOps=22         dWriteTx=0            dReadTx=0           
+   PID 2232     dOtherOps=22         dWriteTx=0            dReadTx=0           
+   PID 908      dOtherOps=19         dWriteTx=0            dReadTx=0           
+   PID 2124     dOtherOps=16         dWriteTx=0            dReadTx=0           
+   PID 1968     dOtherOps=14         dWriteTx=0            dReadTx=0           
+   PID 23312    dOtherOps=12         dWriteTx=0            dReadTx=0           
+   PID 6448     dOtherOps=10         dWriteTx=0            dReadTx=0           
+   PID 1152     dOtherOps=7          dWriteTx=0            dReadTx=0           
+   PID 27944    dOtherOps=7          dWriteTx=0            dReadTx=0           
+   PID 964      dOtherOps=6          dWriteTx=0            dReadTx=0           
+   PID 21088    dOtherOps=4          dWriteTx=0            dReadTx=0           
+   PID 4368     dOtherOps=2          dWriteTx=0            dReadTx=0           
+   PID 9512     dOtherOps=1          dWriteTx=0            dReadTx=0           
+   PID 18672    dOtherOps=1          dWriteTx=0            dReadTx=0           

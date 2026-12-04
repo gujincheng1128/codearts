@@ -1,0 +1,72 @@
+name: CI / 构建与测试
+
+on:
+  push:
+    branches: [master, main]
+  pull_request:
+    branches: [master, main]
+
+jobs:
+  lint-and-test:
+    runs-on: windows-latest
+    steps:
+      - name: 检出代码
+        uses: actions/checkout@v4
+
+      - name: 安装 Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: "pip"
+
+      - name: 安装依赖
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+          pip install ruff mypy
+
+      - name: 运行 ruff 代码检查
+        run: ruff check gaokao_app/
+
+      - name: 运行 ruff 格式检查
+        run: ruff format --check gaokao_app/
+
+      - name: 运行 mypy 类型检查
+        run: mypy --config-file pyproject.toml gaokao_app/
+
+      - name: 运行 pytest 单元测试
+        run: pytest tests/ -q
+
+  build-exe:
+    needs: lint-and-test
+    runs-on: windows-latest
+    steps:
+      - name: 检出代码
+        uses: actions/checkout@v4
+
+      - name: 安装 Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: "pip"
+
+      - name: 安装构建依赖
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+          pip install pyinstaller==6.22.3
+
+      - name: 构建 EXE (onedir)
+        run: |
+          pyinstaller gaokao_app.spec --clean --distpath dist_win10_v3/高考志愿填报助手 --workpath build --specpath .
+
+      - name: 计算产物校验和
+        run: |
+          Get-FileHash -Algorithm SHA256 dist_win10_v3/高考志愿填报助手/_internal/builtin_data.json | Format-List | Out-File -FilePath dist_win10_v3/高考志愿填报助手/builtin_data.json.sha256 -Encoding utf8
+
+      - name: 上传 EXE 产物为 Artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: 高考志愿填报助手-EXE
+          path: dist_win10_v3/高考志愿填报助手/
+          retention-days: 30

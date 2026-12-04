@@ -1,0 +1,2203 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>高考志愿填报系统</name>
+    </assembly>
+    <members>
+        <member name="T:GaokaoVolunteer.WPF.App">
+            <summary>
+            应用程序主类
+            </summary>
+            <summary>
+            App
+            </summary>
+        </member>
+        <member name="P:GaokaoVolunteer.WPF.App.ServiceProvider">
+            <summary>
+            全局服务提供者
+            </summary>
+        </member>
+        <member name="P:GaokaoVolunteer.WPF.App.CacheService">
+            <summary>
+            数据缓存服务
+            </summary>
+        </member>
+        <member name="M:GaokaoVolunteer.WPF.App.OnStartup(System.Windows.StartupEventArgs)">
+            <summary>
+            应用程序启动（优化：异常处理 + 性能优化）
+            </summary>
+        </member>
+        <member name="M:GaokaoVolunteer.WPF.App.ShowStartupError(System.Exception)">
+            <summary>
+            显示启动错误对话框
+            </summary>
+        </member>
+        <member name="M:GaokaoVolunteer.WPF.App.ConfigureServices(Microsoft.Extensions.DependencyInjection.IServiceCollection)">
+            <summary>
+            配置依赖注入服务
+            </summary>
+        </member>
+        <member name="M:GaokaoVolunteer.WPF.App.InitializeComponent">
+            <summary>
+            InitializeComponent
+            </summary>
+        </member>
+        <member name="M:GaokaoVolunteer.WPF.App.Main">
+            <summary>
+            Application Entry Point.
+            </summary>
+        </member>
+        <member name="T:GaokaoVolunteer.WPF.Converters.InverseBooleanConverter">
+            <summary>
+            布尔值反转转换器
+            </summary>
+        </member>
+        <member name="T:GaokaoVolunteer.WPF.GlobalExceptionHandler">
+            <summary>
+            全局异常处理器 - 统一捕获并处理所有未处理异常
+            
+            功能：
+            1. 捕获 UI 线程异常（DispatcherUnhandledException）
+            2. 捕获非 UI 线程异常（AppDomain.CurrentDomain.UnhandledException）
+            3. 捕获任务调度器异常（TaskScheduler.UnobservedTaskException）
+            4. 记录详细日志（Serilog）
+            5. 显示友好错误提示（避免程序崩溃）
+            </summary>
+        </member>
+        <member name="M:GaokaoVolunteer.WPF.GlobalExceptionHandler.Register(System.Windows.Application)">
+            <summary>
+            注册所有全局异常处理程序
+            </summary>
+        </member>
+        <member name="M:GaokaoVolunteer.WPF.GlobalExceptionHandler.Unregister(System.Windows.Application)">
+            <summary>
+            取消注册（应用程序退出时调用）
+            </summary>
+        </member>
+        <member name="M:GaokaoVolunteer.WPF.GlobalExceptionHandler.OnDispatcherUnhandledException(System.Object,System.Windows.Threading.DispatcherUnhandledExceptionEventArgs)">
+            <summary>
+            处理 WPF UI 线程异常
+            </summary>
+        </member>
+        <member name="M:GaokaoVolunteer.WPF.GlobalExceptionHandler.OnAppDomainUnhandledException(System.Object,System.UnhandledExceptionEventArgs)">
+            <summary>
+            处理非 UI 线程异常
+            </summary>
+        </member>
+        <member name="M:GaokaoVolunteer.WPF.GlobalExceptionHandler.OnUnobservedTaskException(System.Object,System.Threading.Tasks.UnobservedTaskExceptionEventArgs)">
+            <summary>
+            处理 Task 未观察异常
+            </summary>
+        </member>
+        <member name="M:GaokaoVolunteer.WPF.GlobalExceptionHandler.ShowFriendlyError(System.String,System.Exception)">
+            <summary>
+            显示友好错误提示（不崩溃）
+            </summary>
+        </member>
+        <member name="T:GaokaoVolunteer.WPF.MainWindow">
+            <summary>
+            MainWindow
+            </summary>
+        </member>
+        <member name="M:GaokaoVolunteer.WPF.MainWindow.InitializeComponent">
+            <summary>
+            InitializeComponent
+            </summary>
+        </member>
+        <member name="T:GaokaoVolunteer.WPF.Services.AppSettings">
+            <summary>
+            应用程序配置
+            </summary>
+        </member>
+        <member name="M:GaokaoVolunteer.WPF.Services.RecommendationConfig.GetLayerCounts(System.String)">
+            <summary>
+            根据风险偏好获取冲稳保数量
+            </summary>
+        </member>
+        <member name="M:GaokaoVolunteer.WPF.Services.ControlLinesConfig.GetDefaultLine(System.String)">
+            <summary>
+            根据科类获取默认省控线
+            </summary>
+        </member>
+        <member name="T:GaokaoVolunteer.WPF.Services.ConfigurationService">
+            <summary>
+            配置服务 - 单例模式
+            </summary>
+        </member>
+        <member name="P:GaokaoVolunteer.WPF.Services.ConfigurationService.Settings">
+            <summary>
+            配置实例
+            </summary>
+        </member>
+        <member name="P:GaokaoVolunteer.WPF.Services.ConfigurationService.Instance">
+            <summary>
+            获取单例实例
+            </summary>
+        </member>
+        <member name="M:GaokaoVolunteer.WPF.Services.ConfigurationService.LoadConfiguration">
+            <summary>
+            加载配置文件
+            </summary>
+        </member>
+        <member name="M:GaokaoVolunteer.WPF.Services.ConfigurationService.SaveConfiguration">
+            <summary>
+            保存配置文件
+            </summary>
+        </member>
+        <member name="M:GaokaoVolunteer.WPF.Services.ConfigurationService.GetConfigPath">
+            <summary>
+            获取配置文件路径
+            </summary>
+        </member>
+        <member name="M:GaokaoVolunteer.WPF.Services.ConfigurationService.Reload">
+            <summary>
+            重新加载配置
+            </summary>
+        </member>
+        <member name="M:GaokaoVolunteer.WPF.Services.ConfigurationService.UpdateSettings(System.Action{GaokaoVolunteer.WPF.Services.AppSettings})">
+            <summary>
+            更新配置
+            </summary>
+        </member>
+        <member name="T:GaokaoVolunteer.WPF.Services.CacheItem">
+            <summary>
+            缓存项
+            </summary>
+        </member>
+        <member name="T:GaokaoVolunteer.WPF.Services.DataCacheService">
+            <summary>
+            数据缓存服务 - 线程安全的内存缓存
+            </summary>
+        </member>
+        <member name="P:GaokaoVolunteer.WPF.Services.DataCacheService.HitCount">
+            <summary>
+            缓存命中次数
+            </summary>
+        </member>
+        <member name="P:GaokaoVolunteer.WPF.Services.DataCacheService.MissCount">
+            <summary>
+            缓存未命中次数
+            </summary>
+        </member>
+        <member name="P:GaokaoVolunteer.WPF.Services.DataCacheService.Count">
+            <summary>
+            当前缓存项数量
+            </summary>
+        </member>
+        <member name="P:GaokaoVolunteer.WPF.Services.DataCacheService.CurrentSizeBytes">
+            <summary>
+            当前缓存大小（字节）
+            </summary>
+        </member>
+        <member name="P:GaokaoVolunteer.WPF.Services.DataCacheService.HitRate">
+            <summary>
+            缓存命中率
+            </summary>
+        </member>
+        <member name="M:GaokaoVolunteer.WPF.Services.DataCacheService.Get``1(System.String)">
+            <summary>
+            获取缓存值
+            </summary>
+        </member>
+        <member name="M:GaokaoVolunteer.WPF.Services.DataCacheService.Set``1(System.String,``0,System.Nullable{System.TimeSpan})">
+            <summary>
+            设置缓存值
+            </summary>
+        </member>
+        <member name="M:GaokaoVolunteer.WPF.Services.DataCacheService.GetOrCreateAsync``1(System.String,System.Func{System.Threading.Tasks.Task{``0}},System.Nullable{System.TimeSpan})">
+            <summary>
+            获取或创建缓存值
+            </summary>
+        </member>
+        <member name="M:GaokaoVolunteer.WPF.Services.DataCacheService.Remove(System.String)">
+            <summary>
+            移除缓存项
+            </summary>
+        </member>
+        <member name="M:GaokaoVolunteer.WPF.Services.DataCacheService.Clear">
+            <summary>
+            清空所有缓存
+            </summary>
+        </member>
+        <member name="M:GaokaoVolunteer.WPF.Services.DataCacheService.CleanupExpiredItems(System.Object)">
+            <summary>
+            清理过期项
+            </summary>
+        </member>
+        <member name="M:GaokaoVolunteer.WPF.Services.DataCacheService.EvictLeastUsed">
+            <summary>
+            驱逐最少使用的项
+            </summary>
+        </member>
+        <member name="M:GaokaoVolunteer.WPF.Services.DataCacheService.EstimateSize``1(``0)">
+            <summary>
+            估算对象大小（粗略估计）
+            </summary>
+        </member>
+        <member name="M:GaokaoVolunteer.WPF.Services.DataCacheService.GetStatistics">
+            <summary>
+            获取缓存统计信息
+            </summary>
+        </member>
+        <member name="T:GaokaoVolunteer.WPF.Services.CacheKeys">
+            <summary>
+            缓存键生成器
+            </summary>
+        </member>
+        <member name="M:GaokaoVolunteer.WPF.Services.CacheKeys.ScoreSegments(System.Int32,System.String,System.String)">
+            <summary>
+            一分一段表
+            </summary>
+        </member>
+        <member name="M:GaokaoVolunteer.WPF.Services.CacheKeys.AdmissionLines(System.Int32,System.String,System.String)">
+            <summary>
+            投档线
+            </summary>
+        </member>
+        <member name="M:GaokaoVolunteer.WPF.Services.CacheKeys.University(System.String)">
+            <summary>
+            院校信息
+            </summary>
+        </member>
+        <member name="M:GaokaoVolunteer.WPF.Services.CacheKeys.Universities(System.String)">
+            <summary>
+            院校列表
+            </summary>
+        </member>
+        <member name="M:GaokaoVolunteer.WPF.Services.CacheKeys.AdmissionPlan(System.Int32,System.String,System.String)">
+            <summary>
+            专业计划
+            </summary>
+        </member>
+        <member name="M:GaokaoVolunteer.WPF.Services.CacheKeys.ControlLine(System.Int32,System.String,System.String,System.String)">
+            <summary>
+            省控线
+            </summary>
+        </member>
+        <member name="M:GaokaoVolunteer.WPF.Services.CacheKeys.Recommendations(System.Int32,System.Int32,System.String,System.String)">
+            <summary>
+            推荐结果
+            </summary>
+        </member>
+        <member name="M:GaokaoVolunteer.WPF.Services.CacheKeys.Statistics(System.String)">
+            <summary>
+            统计数据
+            </summary>
+        </member>
+        <member name="T:GaokaoVolunteer.WPF.Services.SerilogService">
+            <summary>
+            Serilog 日志服务 - 单例模式
+            </summary>
+        </member>
+        <member name="P:GaokaoVolunteer.WPF.Services.SerilogService.Instance">
+            <summary>
+            获取单例实例
+            </summary>
+        </member>
+        <member name="M:GaokaoVolunteer.WPF.Services.SerilogService.InitializeLogger">
+            <summary>
+            初始化日志记录器
+            </summary>
+        </member>
+        <member name="M:GaokaoVolunteer.WPF.Services.SerilogService.GetLogPath">
+            <summary>
+            获取日志文件路径
+            </summary>
+        </member>
+        <member name="M:GaokaoVolunteer.WPF.Services.SerilogService.ParseLogLevel(System.String)">
+            <summary>
+            解析日志级别字符串
+            </summary>
+        </member>
+        <member name="M:GaokaoVolunteer.WPF.Services.SerilogService.Information(System.String,System.Object[])">
+            <summary>
+            记录信息
+            </summary>
+        </member>
+        <member name="M:GaokaoVolunteer.WPF.Services.SerilogService.Warning(System.String,System.Object[])">
+            <summary>
+            记录警告
+            </summary>
+        </member>
+        <member name="M:GaokaoVolunteer.WPF.Services.SerilogService.Error(System.String,System.Object[])">
+            <summary>
+            记录错误
+            </summary>
+        </member>
+        <member name="M:GaokaoVolunteer.WPF.Services.SerilogService.Error(System.Exception,System.String,System.Object[])">
+            <summary>
+            记录错误（带异常）
+            </summary>
+        </member>
+        <member name="M:GaokaoVolunteer.WPF.Services.SerilogService.Debug(System.String,System.Object[])">
+            <summary>
+            记录调试信息
+            </summary>
+        </member>
+        <member name="M:GaokaoVolunteer.WPF.Services.SerilogService.Verbose(System.String,System.Object[])">
+            <summary>
+            记录详细信息
+            </summary>
+        </member>
+        <member name="M:GaokaoVolunteer.WPF.Services.SerilogService.Fatal(System.String,System.Object[])">
+            <summary>
+            记录致命错误
+            </summary>
+        </member>
+        <member name="M:GaokaoVolunteer.WPF.Services.SerilogService.Fatal(System.Exception,System.String,System.Object[])">
+            <summary>
+            记录致命错误（带异常）
+            </summary>
+        </member>
+        <member name="M:GaokaoVolunteer.WPF.Services.SerilogService.Dispose">
+            <summary>
+            关闭日志记录器
+            </summary>
+        </member>
+        <member name="T:GaokaoVolunteer.WPF.Services.LogExtensions">
+            <summary>
+            日志扩展方法
+            </summary>
+        </member>
+        <member name="M:GaokaoVolunteer.WPF.Services.LogExtensions.LogMethodEntry(System.String,System.String)">
+            <summary>
+            记录方法进入
+            </summary>
+        </member>
+        <member name="M:GaokaoVolunteer.WPF.Services.LogExtensions.LogMethodExit(System.String,System.String)">
+            <summary>
+            记录方法退出
+            </summary>
+        </member>
+        <member name="M:GaokaoVolunteer.WPF.Services.LogExtensions.LogPerformance(System.String,System.Int64)">
+            <summary>
+            记录性能
+            </summary>
+        </member>
+        <member name="M:GaokaoVolunteer.WPF.Services.LogExtensions.LogQuery(System.String,System.Int64)">
+            <summary>
+            记录数据库查询
+            </summary>
+        </member>
+        <member name="M:GaokaoVolunteer.WPF.Services.LogExtensions.LogCache(System.String,System.String,System.Boolean)">
+            <summary>
+            记录缓存操作
+            </summary>
+        </member>
+        <member name="T:GaokaoVolunteer.WPF.ViewModels.AdvisorViewModel">
+            <inheritdoc/>
+            <inheritdoc/>
+            <inheritdoc/>
+            <inheritdoc/>
+            <inheritdoc/>
+            <inheritdoc/>
+            <inheritdoc/>
+            <inheritdoc/>
+        </member>
+        <member name="E:GaokaoVolunteer.WPF.ViewModels.AdvisorViewModel.ShowAnalysisWindow">
+            <summary>
+            事件：请求显示分析结果窗口
+            参数：(title, content)
+            </summary>
+        </member>
+        <member name="M:GaokaoVolunteer.WPF.ViewModels.AdvisorViewModel.GenerateStrategyAnalysis">
+            <summary>
+            冲稳保策略分析
+            </summary>
+        </member>
+        <member name="M:GaokaoVolunteer.WPF.ViewModels.AdvisorViewModel.GenerateRankAnalysis">
+            <summary>
+            位次分析
+            </summary>
+        </member>
+        <member name="M:GaokaoVolunteer.WPF.ViewModels.AdvisorViewModel.GenerateUniversityLevelAnalysis">
+            <summary>
+            院校层次定位
+            </summary>
+        </member>
+        <member name="M:GaokaoVolunteer.WPF.ViewModels.AdvisorViewModel.GenerateMajorAdvice">
+            <summary>
+            专业选择建议
+            </summary>
+        </member>
+        <member name="M:GaokaoVolunteer.WPF.ViewModels.AdvisorViewModel.GenerateCustomResponse(System.String)">
+            <summary>
+            自定义问题回答
+            </summary>
+        </member>
+        <member name="M:GaokaoVolunteer.WPF.ViewModels.AdvisorViewModel.CalculateRankFromScoreAsync">
+            <summary>
+            根据分数计算位次（直接调用统一服务方法，保证多模块位次一致）
+            </summary>
+        </member>
+        <member name="M:GaokaoVolunteer.WPF.ViewModels.AdvisorViewModel.EstimateRankFromScore(System.Int32,System.String)">
+            <summary>
+            根据分数估算位次（委托给 Core.VolunteerHelper）
+            </summary>
+        </member>
+        <member name="P:GaokaoVolunteer.WPF.ViewModels.AdvisorViewModel.Score">
+            <inheritdoc cref="F:GaokaoVolunteer.WPF.ViewModels.AdvisorViewModel._score"/>
+        </member>
+        <member name="P:GaokaoVolunteer.WPF.ViewModels.AdvisorViewModel.Rank">
+            <inheritdoc cref="F:GaokaoVolunteer.WPF.ViewModels.AdvisorViewModel._rank"/>
+        </member>
+        <member name="P:GaokaoVolunteer.WPF.ViewModels.AdvisorViewModel.SelectedSubject">
+            <inheritdoc cref="F:GaokaoVolunteer.WPF.ViewModels.AdvisorViewModel._selectedSubject"/>
+        </member>
+        <member name="P:GaokaoVolunteer.WPF.ViewModels.AdvisorViewModel.SelectedProvince">
+            <inheritdoc cref="F:GaokaoVolunteer.WPF.ViewModels.AdvisorViewModel._selectedProvince"/>
+        </member>
+        <member name="P:GaokaoVolunteer.WPF.ViewModels.AdvisorViewModel.SelectedMajorCategory">
+            <inheritdoc cref="F:GaokaoVolunteer.WPF.ViewModels.AdvisorViewModel._selectedMajorCategory"/>
+        </member>
+        <member name="P:GaokaoVolunteer.WPF.ViewModels.AdvisorViewModel.SelectedCityPreference">
+            <inheritdoc cref="F:GaokaoVolunteer.WPF.ViewModels.AdvisorViewModel._selectedCityPreference"/>
+        </member>
+        <member name="P:GaokaoVolunteer.WPF.ViewModels.AdvisorViewModel.SelectedRiskPreference">
+            <inheritdoc cref="F:GaokaoVolunteer.WPF.ViewModels.AdvisorViewModel._selectedRiskPreference"/>
+        </member>
+        <member name="P:GaokaoVolunteer.WPF.ViewModels.AdvisorViewModel.Subjects">
+            <inheritdoc cref="F:GaokaoVolunteer.WPF.ViewModels.AdvisorViewModel._subjects"/>
+        </member>
+        <member name="P:GaokaoVolunteer.WPF.ViewModels.AdvisorViewModel.Provinces">
+            <inheritdoc cref="F:GaokaoVolunteer.WPF.ViewModels.AdvisorViewModel._provinces"/>
+        </member>
+        <member name="P:GaokaoVolunteer.WPF.ViewModels.AdvisorViewModel.MajorCategories">
+            <inheritdoc cref="F:GaokaoVolunteer.WPF.ViewModels.AdvisorViewModel._majorCategories"/>
+        </member>
+        <member name="P:GaokaoVolunteer.WPF.ViewModels.AdvisorViewModel.CityPreferences">
+            <inheritdoc cref="F:GaokaoVolunteer.WPF.ViewModels.AdvisorViewModel._cityPreferences"/>
+        </member>
+        <member name="P:GaokaoVolunteer.WPF.ViewModels.AdvisorViewModel.RiskPreferences">
+            <inheritdoc cref="F:GaokaoVolunteer.WPF.ViewModels.AdvisorViewModel._riskPreferences"/>
+        </member>
+        <member name="P:GaokaoVolunteer.WPF.ViewModels.AdvisorViewModel.Messages">
+            <inheritdoc cref="F:GaokaoVolunteer.WPF.ViewModels.AdvisorViewModel._messages"/>
+        </member>
+        <member name="P:GaokaoVolunteer.WPF.ViewModels.AdvisorViewModel.UserInput">
+            <inheritdoc cref="F:GaokaoVolunteer.WPF.ViewModels.AdvisorViewModel._userInput"/>
+        </member>
+        <member name="P:GaokaoVolunteer.WPF.ViewModels.AdvisorViewModel.IsProcessing">
+            <inheritdoc cref="F:GaokaoVolunteer.WPF.ViewModels.AdvisorViewModel._isProcessing"/>
+        </member>
+        <member name="F:GaokaoVolunteer.WPF.ViewModels.AdvisorViewModel.sendMessageCommand">
+            <summary>The backing field for <see cref="P:GaokaoVolunteer.WPF.ViewModels.AdvisorViewModel.SendMessageCommand"/>.</summary>
+        </member>
+        <member name="P:GaokaoVolunteer.WPF.ViewModels.AdvisorViewModel.SendMessageCommand">
+            <summary>Gets an <see cref="T:CommunityToolkit.Mvvm.Input.IAsyncRelayCommand"/> instance wrapping <see cref="M:GaokaoVolunteer.WPF.ViewModels.AdvisorViewModel.SendMessage"/>.</summary>
+        </member>
+        <member name="F:GaokaoVolunteer.WPF.ViewModels.AdvisorViewModel.askStrategyCommand">
+            <summary>The backing field for <see cref="P:GaokaoVolunteer.WPF.ViewModels.AdvisorViewModel.AskStrategyCommand"/>.</summary>
+        </member>
+        <member name="P:GaokaoVolunteer.WPF.ViewModels.AdvisorViewModel.AskStrategyCommand">
+            <summary>Gets an <see cref="T:CommunityToolkit.Mvvm.Input.IAsyncRelayCommand"/> instance wrapping <see cref="M:GaokaoVolunteer.WPF.ViewModels.AdvisorViewModel.AskStrategy"/>.</summary>
+        </member>
+        <member name="F:GaokaoVolunteer.WPF.ViewModels.AdvisorViewModel.askRankAnalysisCommand">
+            <summary>The backing field for <see cref="P:GaokaoVolunteer.WPF.ViewModels.AdvisorViewModel.AskRankAnalysisCommand"/>.</summary>
+        </member>
+        <member name="P:GaokaoVolunteer.WPF.ViewModels.AdvisorViewModel.AskRankAnalysisCommand">
+            <summary>Gets an <see cref="T:CommunityToolkit.Mvvm.Input.IAsyncRelayCommand"/> instance wrapping <see cref="M:GaokaoVolunteer.WPF.ViewModels.AdvisorViewModel.AskRankAnalysis"/>.</summary>
+        </member>
+        <member name="F:GaokaoVolunteer.WPF.ViewModels.AdvisorViewModel.askUniversityLevelCommand">
+            <summary>The backing field for <see cref="P:GaokaoVolunteer.WPF.ViewModels.AdvisorViewModel.AskUniversityLevelCommand"/>.</summary>
+        </member>
+        <member name="P:GaokaoVolunteer.WPF.ViewModels.AdvisorViewModel.AskUniversityLevelCommand">
+            <summary>Gets an <see cref="T:CommunityToolkit.Mvvm.Input.IAsyncRelayCommand"/> instance wrapping <see cref="M:GaokaoVolunteer.WPF.ViewModels.AdvisorViewModel.AskUniversityLevel"/>.</summary>
+        </member>
+        <member name="F:GaokaoVolunteer.WPF.ViewModels.AdvisorViewModel.askMajorAdviceCommand">
+            <summary>The backing field for <see cref="P:GaokaoVolunteer.WPF.ViewModels.AdvisorViewModel.AskMajorAdviceCommand"/>.</summary>
+        </member>
+        <member name="P:GaokaoVolunteer.WPF.ViewModels.AdvisorViewModel.AskMajorAdviceCommand">
+            <summary>Gets an <see cref="T:CommunityToolkit.Mvvm.Input.IAsyncRelayCommand"/> instance wrapping <see cref="M:GaokaoVolunteer.WPF.ViewModels.AdvisorViewModel.AskMajorAdvice"/>.</summary>
+        </member>
+        <member name="F:GaokaoVolunteer.WPF.ViewModels.AdvisorViewModel.askRiskAssessmentCommand">
+            <summary>The backing field for <see cref="P:GaokaoVolunteer.WPF.ViewModels.AdvisorViewModel.AskRiskAssessmentCommand"/>.</summary>
+        </member>
+        <member name="P:GaokaoVolunteer.WPF.ViewModels.AdvisorViewModel.AskRiskAssessmentCommand">
+            <summary>Gets an <see cref="T:CommunityToolkit.Mvvm.Input.IAsyncRelayCommand"/> instance wrapping <see cref="M:GaokaoVolunteer.WPF.ViewModels.AdvisorViewModel.AskRiskAssessment"/>.</summary>
+        </member>
+        <member name="F:GaokaoVolunteer.WPF.ViewModels.AdvisorViewModel.askFullSchemeCommand">
+            <summary>The backing field for <see cref="P:GaokaoVolunteer.WPF.ViewModels.AdvisorViewModel.AskFullSchemeCommand"/>.</summary>
+        </member>
+        <member name="P:GaokaoVolunteer.WPF.ViewModels.AdvisorViewModel.AskFullSchemeCommand">
+            <summary>Gets an <see cref="T:CommunityToolkit.Mvvm.Input.IAsyncRelayCommand"/> instance wrapping <see cref="M:GaokaoVolunteer.WPF.ViewModels.AdvisorViewModel.AskFullScheme"/>.</summary>
+        </member>
+        <member name="T:GaokaoVolunteer.WPF.ViewModels.AdvisorMessage">
+            <summary>
+            对话消息模型
+            </summary>
+        </member>
+        <member name="T:GaokaoVolunteer.WPF.ViewModels.DashboardViewModel">
+            <summary>
+            首页视图模型 - 统计数据展示、快速导航
+            </summary>
+            <inheritdoc/>
+            <inheritdoc/>
+            <inheritdoc/>
+            <inheritdoc/>
+            <inheritdoc/>
+            <inheritdoc/>
+            <inheritdoc/>
+        </member>
+        <member name="P:GaokaoVolunteer.WPF.ViewModels.DashboardViewModel.Navigate">
+            <summary>
+            导航回调
+            </summary>
+        </member>
+        <member name="M:GaokaoVolunteer.WPF.ViewModels.DashboardViewModel.OpenUrl(System.String)">
+            <summary>
+            安全打开URL
+            </summary>
+        </member>
+        <member name="M:GaokaoVolunteer.WPF.ViewModels.DashboardViewModel.LoadDataAsync">
+            <summary>
+            加载统计数据
+            </summary>
+        </member>
+        <member name="T:GaokaoVolunteer.WPF.ViewModels.DashboardViewModel.DashboardStats">
+            <summary>
+            仪表盘统计数据
+            </summary>
+        </member>
+        <member name="P:GaokaoVolunteer.WPF.ViewModels.DashboardViewModel.UniversityCount">
+            <inheritdoc cref="F:GaokaoVolunteer.WPF.ViewModels.DashboardViewModel._universityCount"/>
+        </member>
+        <member name="P:GaokaoVolunteer.WPF.ViewModels.DashboardViewModel.MajorCount">
+            <inheritdoc cref="F:GaokaoVolunteer.WPF.ViewModels.DashboardViewModel._majorCount"/>
+        </member>
+        <member name="P:GaokaoVolunteer.WPF.ViewModels.DashboardViewModel.StudentCount">
+            <inheritdoc cref="F:GaokaoVolunteer.WPF.ViewModels.DashboardViewModel._studentCount"/>
+        </member>
+        <member name="P:GaokaoVolunteer.WPF.ViewModels.DashboardViewModel.PlanCount">
+            <inheritdoc cref="F:GaokaoVolunteer.WPF.ViewModels.DashboardViewModel._planCount"/>
+        </member>
+        <member name="P:GaokaoVolunteer.WPF.ViewModels.DashboardViewModel.PhysicsCount">
+            <inheritdoc cref="F:GaokaoVolunteer.WPF.ViewModels.DashboardViewModel._physicsCount"/>
+        </member>
+        <member name="P:GaokaoVolunteer.WPF.ViewModels.DashboardViewModel.HistoryCount">
+            <inheritdoc cref="F:GaokaoVolunteer.WPF.ViewModels.DashboardViewModel._historyCount"/>
+        </member>
+        <member name="P:GaokaoVolunteer.WPF.ViewModels.DashboardViewModel.PhysicsUniversityCount">
+            <inheritdoc cref="F:GaokaoVolunteer.WPF.ViewModels.DashboardViewModel._physicsUniversityCount"/>
+        </member>
+        <member name="P:GaokaoVolunteer.WPF.ViewModels.DashboardViewModel.HistoryUniversityCount">
+            <inheritdoc cref="F:GaokaoVolunteer.WPF.ViewModels.DashboardViewModel._historyUniversityCount"/>
+        </member>
+        <member name="P:GaokaoVolunteer.WPF.ViewModels.DashboardViewModel.AdmissionLineCount">
+            <inheritdoc cref="F:GaokaoVolunteer.WPF.ViewModels.DashboardViewModel._admissionLineCount"/>
+        </member>
+        <member name="P:GaokaoVolunteer.WPF.ViewModels.DashboardViewModel.RecentActivities">
+            <inheritdoc cref="F:GaokaoVolunteer.WPF.ViewModels.DashboardViewModel._recentActivities"/>
+        </member>
+        <member name="P:GaokaoVolunteer.WPF.ViewModels.DashboardViewModel.StatusMessage">
+            <inheritdoc cref="F:GaokaoVolunteer.WPF.ViewModels.DashboardViewModel._statusMessage"/>
+        </member>
+        <member name="P:GaokaoVolunteer.WPF.ViewModels.DashboardViewModel.IsLoading">
+            <inheritdoc cref="F:GaokaoVolunteer.WPF.ViewModels.DashboardViewModel._isLoading"/>
+        </member>
+        <member name="F:GaokaoVolunteer.WPF.ViewModels.DashboardViewModel.navigateToScoreQueryCommand">
+            <summary>The backing field for <see cref="P:GaokaoVolunteer.WPF.ViewModels.DashboardViewModel.NavigateToScoreQueryCommand"/>.</summary>
+        </member>
+        <member name="P:GaokaoVolunteer.WPF.ViewModels.DashboardViewModel.NavigateToScoreQueryCommand">
+            <summary>Gets an <see cref="T:CommunityToolkit.Mvvm.Input.IRelayCommand"/> instance wrapping <see cref="M:GaokaoVolunteer.WPF.ViewModels.DashboardViewModel.NavigateToScoreQuery"/>.</summary>
+        </member>
+        <member name="F:GaokaoVolunteer.WPF.ViewModels.DashboardViewModel.navigateToRecommendationCommand">
+            <summary>The backing field for <see cref="P:GaokaoVolunteer.WPF.ViewModels.DashboardViewModel.NavigateToRecommendationCommand"/>.</summary>
+        </member>
+        <member name="P:GaokaoVolunteer.WPF.ViewModels.DashboardViewModel.NavigateToRecommendationCommand">
+            <summary>Gets an <see cref="T:CommunityToolkit.Mvvm.Input.IRelayCommand"/> instance wrapping <see cref="M:GaokaoVolunteer.WPF.ViewModels.DashboardViewModel.NavigateToRecommendation"/>.</summary>
+        </member>
+        <member name="F:GaokaoVolunteer.WPF.ViewModels.DashboardViewModel.navigateToDataManagementCommand">
+            <summary>The backing field for <see cref="P:GaokaoVolunteer.WPF.ViewModels.DashboardViewModel.NavigateToDataManagementCommand"/>.</summary>
+        </member>
+        <member name="P:GaokaoVolunteer.WPF.ViewModels.DashboardViewModel.NavigateToDataManagementCommand">
+            <summary>Gets an <see cref="T:CommunityToolkit.Mvvm.Input.IRelayCommand"/> instance wrapping <see cref="M:GaokaoVolunteer.WPF.ViewModels.DashboardViewModel.NavigateToDataManagement"/>.</summary>
+        </member>
+        <member name="F:GaokaoVolunteer.WPF.ViewModels.DashboardViewModel.openMbtiTestCommand">
+            <summary>The backing field for <see cref="P:GaokaoVolunteer.WPF.ViewModels.DashboardViewModel.OpenMbtiTestCommand"/>.</summary>
+        </member>
+        <member name="P:GaokaoVolunteer.WPF.ViewModels.DashboardViewModel.OpenMbtiTestCommand">
+            <summary>Gets an <see cref="T:CommunityToolkit.Mvvm.Input.IRelayCommand"/> instance wrapping <see cref="M:GaokaoVolunteer.WPF.ViewModels.DashboardViewModel.OpenMbtiTest"/>.</summary>
+        </member>
+        <member name="F:GaokaoVolunteer.WPF.ViewModels.DashboardViewModel.openUniversityBrowserCommand">
+            <summary>The backing field for <see cref="P:GaokaoVolunteer.WPF.ViewModels.DashboardViewModel.OpenUniversityBrowserCommand"/>.</summary>
+        </member>
+        <member name="P:GaokaoVolunteer.WPF.ViewModels.DashboardViewModel.OpenUniversityBrowserCommand">
+            <summary>Gets an <see cref="T:CommunityToolkit.Mvvm.Input.IRelayCommand"/> instance wrapping <see cref="M:GaokaoVolunteer.WPF.ViewModels.DashboardViewModel.OpenUniversityBrowser"/>.</summary>
+        </member>
+        <member name="F:GaokaoVolunteer.WPF.ViewModels.DashboardViewModel.refreshDataCommand">
+            <summary>The backing field for <see cref="P:GaokaoVolunteer.WPF.ViewModels.DashboardViewModel.RefreshDataCommand"/>.</summary>
+        </member>
+        <member name="P:GaokaoVolunteer.WPF.ViewModels.DashboardViewModel.RefreshDataCommand">
+            <summary>Gets an <see cref="T:CommunityToolkit.Mvvm.Input.IAsyncRelayCommand"/> instance wrapping <see cref="M:GaokaoVolunteer.WPF.ViewModels.DashboardViewModel.RefreshData"/>.</summary>
+        </member>
+        <member name="T:GaokaoVolunteer.WPF.ViewModels.DataAnalysisViewModel">
+            <summary>
+            数据分析视图模型 - 单年/多年对比、数据分布、院校统计
+            </summary>
+            <inheritdoc/>
+            <inheritdoc/>
+        </member>
+        <member name="M:GaokaoVolunteer.WPF.ViewModels.DataAnalysisViewModel.GetSubjectTypeFilter(System.Boolean)">
+            <summary>
+            获取科类过滤条件
+            </summary>
+        </member>
+        <member name="M:GaokaoVolunteer.WPF.ViewModels.DataAnalysisViewModel.GetSubjectColor">
+            <summary>
+            获取科类对应的主色调
+            </summary>
+        </member>
+        <member name="M:GaokaoVolunteer.WPF.ViewModels.DataAnalysisViewModel.LoadAllChartsAsync">
+            <summary>
+            加载所有图表数据
+            </summary>
+        </member>
+        <member name="M:GaokaoVolunteer.WPF.ViewModels.DataAnalysisViewModel.LoadScoreDistributionAsync">
+            <summary>
+            加载一分段分数分布（柱状图）
+            </summary>
+        </member>
+        <member name="M:GaokaoVolunteer.WPF.ViewModels.DataAnalysisViewModel.LoadAdmissionLineDistributionAsync">
+            <summary>
+            加载投档线分布
+            </summary>
+        </member>
+        <member name="M:GaokaoVolunteer.WPF.ViewModels.DataAnalysisViewModel.LoadYearComparisonAsync">
+            <summary>
+            加载多年对比数据
+            </summary>
+        </member>
+        <member name="M:GaokaoVolunteer.WPF.ViewModels.DataAnalysisViewModel.LoadUniversityTypeStatsAsync">
+            <summary>
+            加载院校类型统计（饼图）
+            </summary>
+        </member>
+        <member name="M:GaokaoVolunteer.WPF.ViewModels.DataAnalysisViewModel.LoadScoreSegmentTrendAsync">
+            <summary>
+            加载一分段趋势（多年高分段人数）
+            </summary>
+        </member>
+        <member name="M:GaokaoVolunteer.WPF.ViewModels.DataAnalysisViewModel.LoadStatisticsAsync">
+            <summary>
+            加载综合统计数据
+            </summary>
+        </member>
+        <member name="P:GaokaoVolunteer.WPF.ViewModels.DataAnalysisViewModel.ComparisonModes">
+            <inheritdoc cref="F:GaokaoVolunteer.WPF.ViewModels.DataAnalysisViewModel._comparisonModes"/>
+        </member>
+        <member name="P:GaokaoVolunteer.WPF.ViewModels.DataAnalysisViewModel.SelectedComparisonMode">
+            <inheritdoc cref="F:GaokaoVolunteer.WPF.ViewModels.DataAnalysisViewModel._selectedComparisonMode"/>
+        </member>
+        <member name="P:GaokaoVolunteer.WPF.ViewModels.DataAnalysisViewModel.AvailableYears">
+            <inheritdoc cref="F:GaokaoVolunteer.WPF.ViewModels.DataAnalysisViewModel._availableYears"/>
+        </member>
+        <member name="P:GaokaoVolunteer.WPF.ViewModels.DataAnalysisViewModel.SelectedYear">
+            <inheritdoc cref="F:GaokaoVolunteer.WPF.ViewModels.DataAnalysisViewModel._selectedYear"/>
+        </member>
+        <member name="P:GaokaoVolunteer.WPF.ViewModels.DataAnalysisViewModel.SelectedSubjectType">
+            <inheritdoc cref="F:GaokaoVolunteer.WPF.ViewModels.DataAnalysisViewModel._selectedSubjectType"/>
+        </member>
+        <member name="P:GaokaoVolunteer.WPF.ViewModels.DataAnalysisViewModel.SubjectTypes">
+            <inheritdoc cref="F:GaokaoVolunteer.WPF.ViewModels.DataAnalysisViewModel._subjectTypes"/>
+        </member>
+        <member name="P:GaokaoVolunteer.WPF.ViewModels.DataAnalysisViewModel.ScoreDistributionSeries">
+            <inheritdoc cref="F:GaokaoVolunteer.WPF.ViewModels.DataAnalysisViewModel._scoreDistributionSeries"/>
+        </member>
+        <member name="P:GaokaoVolunteer.WPF.ViewModels.DataAnalysisViewModel.AdmissionLineSeries">
+            <inheritdoc cref="F:GaokaoVolunteer.WPF.ViewModels.DataAnalysisViewModel._admissionLineSeries"/>
+        </member>
+        <member name="P:GaokaoVolunteer.WPF.ViewModels.DataAnalysisViewModel.YearComparisonSeries">
+            <inheritdoc cref="F:GaokaoVolunteer.WPF.ViewModels.DataAnalysisViewModel._yearComparisonSeries"/>
+        </member>
+        <member name="P:GaokaoVolunteer.WPF.ViewModels.DataAnalysisViewModel.UniversityTypeSeries">
+            <inheritdoc cref="F:GaokaoVolunteer.WPF.ViewModels.DataAnalysisViewModel._universityTypeSeries"/>
+        </member>
+        <member name="P:GaokaoVolunteer.WPF.ViewModels.DataAnalysisViewModel.ScoreSegmentTrendSeries">
+            <inheritdoc cref="F:GaokaoVolunteer.WPF.ViewModels.DataAnalysisViewModel._scoreSegmentTrendSeries"/>
+        </member>
+        <member name="P:GaokaoVolunteer.WPF.ViewModels.DataAnalysisViewModel.TotalUniversities">
+            <inheritdoc cref="F:GaokaoVolunteer.WPF.ViewModels.DataAnalysisViewModel._totalUniversities"/>
+        </member>
+        <member name="P:GaokaoVolunteer.WPF.ViewModels.DataAnalysisViewModel.TotalAdmissionLines">
+            <inheritdoc cref="F:GaokaoVolunteer.WPF.ViewModels.DataAnalysisViewModel._totalAdmissionLines"/>
+        </member>
+        <member name="P:GaokaoVolunteer.WPF.ViewModels.DataAnalysisViewModel.AvgAdmissionScore">
+            <inheritdoc cref="F:GaokaoVolunteer.WPF.ViewModels.DataAnalysisViewModel._avgAdmissionScore"/>
+        </member>
+        <member name="P:GaokaoVolunteer.WPF.ViewModels.DataAnalysisViewModel.MaxAdmissionScore">
+            <inheritdoc cref="F:GaokaoVolunteer.WPF.ViewModels.DataAnalysisViewModel._maxAdmissionScore"/>
+        </member>
+        <member name="P:GaokaoVolunteer.WPF.ViewModels.DataAnalysisViewModel.MinAdmissionScore">
+            <inheritdoc cref="F:GaokaoVolunteer.WPF.ViewModels.DataAnalysisViewModel._minAdmissionScore"/>
+        </member>
+        <member name="P:GaokaoVolunteer.WPF.ViewModels.DataAnalysisViewModel.AnalysisSummary">
+            <inheritdoc cref="F:GaokaoVolunteer.WPF.ViewModels.DataAnalysisViewModel._analysisSummary"/>
+        </member>
+        <member name="M:GaokaoVolunteer.WPF.ViewModels.DataAnalysisViewModel.OnSelectedComparisonModeChanged(System.String)">
+            <summary>Executes the logic for when <see cref="P:GaokaoVolunteer.WPF.ViewModels.DataAnalysisViewModel.SelectedComparisonMode"/> just changed.</summary>
+            <param name="value">The new property value that was set.</param>
+            <remarks>This method is invoked right after the value of <see cref="P:GaokaoVolunteer.WPF.ViewModels.DataAnalysisViewModel.SelectedComparisonMode"/> is changed.</remarks>
+        </member>
+        <member name="M:GaokaoVolunteer.WPF.ViewModels.DataAnalysisViewModel.OnSelectedYearChanged(System.Int32)">
+            <summary>Executes the logic for when <see cref="P:GaokaoVolunteer.WPF.ViewModels.DataAnalysisViewModel.SelectedYear"/> just changed.</summary>
+            <param name="value">The new property value that was set.</param>
+            <remarks>This method is invoked right after the value of <see cref="P:GaokaoVolunteer.WPF.ViewModels.DataAnalysisViewModel.SelectedYear"/> is changed.</remarks>
+        </member>
+        <member name="M:GaokaoVolunteer.WPF.ViewModels.DataAnalysisViewModel.OnSelectedSubjectTypeChanged(System.String)">
+            <summary>Executes the logic for when <see cref="P:GaokaoVolunteer.WPF.ViewModels.DataAnalysisViewModel.SelectedSubjectType"/> just changed.</summary>
+            <param name="value">The new property value that was set.</param>
+            <remarks>This method is invoked right after the value of <see cref="P:GaokaoVolunteer.WPF.ViewModels.DataAnalysisViewModel.SelectedSubjectType"/> is changed.</remarks>
+        </member>
+        <member name="F:GaokaoVolunteer.WPF.ViewModels.DataAnalysisViewModel.refreshAnalysisCommand">
+            <summary>The backing field for <see cref="P:GaokaoVolunteer.WPF.ViewModels.DataAnalysisViewModel.RefreshAnalysisCommand"/>.</summary>
+        </member>
+        <member name="P:GaokaoVolunteer.WPF.ViewModels.DataAnalysisViewModel.RefreshAnalysisCommand">
+            <summary>Gets an <see cref="T:CommunityToolkit.Mvvm.Input.IAsyncRelayCommand"/> instance wrapping <see cref="M:GaokaoVolunteer.WPF.ViewModels.DataAnalysisViewModel.RefreshAnalysis"/>.</summary>
+        </member>
+        <member name="T:GaokaoVolunteer.WPF.ViewModels.DataManagementViewModel">
+            <summary>
+            数据管理视图模型 - 数据查看、Excel导入、统计信息
+            </summary>
+            <inheritdoc/>
+            <inheritdoc/>
+            <inheritdoc/>
+            <inheritdoc/>
+            <inheritdoc/>
+            <inheritdoc/>
+            <inheritdoc/>
+            <inheritdoc/>
+        </member>
+        <member name="M:GaokaoVolunteer.WPF.ViewModels.DataManagementViewModel.ProcessExcel(System.String)">
+            <summary>
+            处理Excel文件
+            </summary>
+        </member>
+        <member name="M:GaokaoVolunteer.WPF.ViewModels.DataManagementViewModel.DetectFileType(System.String)">
+            <summary>
+            检测文件类型，同时提取年份和科类
+            </summary>
+        </member>
+        <member name="M:GaokaoVolunteer.WPF.ViewModels.DataManagementViewModel.ExtractYearFromFileName(System.String)">
+            <summary>
+            从文件名提取年份（如"2025年"→2025）
+            </summary>
+        </member>
+        <member name="M:GaokaoVolunteer.WPF.ViewModels.DataManagementViewModel.ExtractSubjectFromFileName(System.String)">
+            <summary>
+            从文件名提取科类（物理类/历史类）
+            </summary>
+        </member>
+        <member name="M:GaokaoVolunteer.WPF.ViewModels.DataManagementViewModel.ImportScoreSegment(System.Data.DataTable,System.Int32,System.String)">
+            <summary>
+            导入一分一段表
+            </summary>
+        </member>
+        <member name="M:GaokaoVolunteer.WPF.ViewModels.DataManagementViewModel.ImportAdmissionLine(System.Data.DataTable,System.Int32,System.String)">
+            <summary>
+            导入投档线数据
+            </summary>
+        </member>
+        <member name="M:GaokaoVolunteer.WPF.ViewModels.DataManagementViewModel.TryParseInt(System.Object,System.Int32@)">
+            <summary>
+            安全解析整数
+            </summary>
+        </member>
+        <member name="M:GaokaoVolunteer.WPF.ViewModels.DataManagementViewModel.ShowDataWindow(System.String,System.String,System.String[])">
+            <summary>
+            显示数据窗口（异步版本，避免死锁）
+            </summary>
+        </member>
+        <member name="M:GaokaoVolunteer.WPF.ViewModels.DataManagementViewModel.ShowTabbedWindowAsync(System.String,System.ValueTuple{System.String,System.String},System.ValueTuple{System.String,System.String})">
+            <summary>
+            显示带标签页的数据窗口
+            </summary>
+        </member>
+        <member name="M:GaokaoVolunteer.WPF.ViewModels.DataManagementViewModel.MyRegex">
+            <remarks>
+            Pattern:<br/>
+            <code>(\\d{4})\\s*年</code><br/>
+            Explanation:<br/>
+            <code>
+            ○ 1st capture group.<br/>
+                ○ Match a Unicode digit exactly 4 times.<br/>
+            ○ Match a whitespace character atomically any number of times.<br/>
+            ○ Match '年'.<br/>
+            </code>
+            </remarks>
+        </member>
+        <member name="P:GaokaoVolunteer.WPF.ViewModels.DataManagementViewModel.ImportProgress">
+            <inheritdoc cref="F:GaokaoVolunteer.WPF.ViewModels.DataManagementViewModel._importProgress"/>
+        </member>
+        <member name="P:GaokaoVolunteer.WPF.ViewModels.DataManagementViewModel.ImportStatus">
+            <inheritdoc cref="F:GaokaoVolunteer.WPF.ViewModels.DataManagementViewModel._importStatus"/>
+        </member>
+        <member name="P:GaokaoVolunteer.WPF.ViewModels.DataManagementViewModel.UniversitiesCount">
+            <inheritdoc cref="F:GaokaoVolunteer.WPF.ViewModels.DataManagementViewModel._universitiesCount"/>
+        </member>
+        <member name="P:GaokaoVolunteer.WPF.ViewModels.DataManagementViewModel.ScoreSegmentsCount">
+            <inheritdoc cref="F:GaokaoVolunteer.WPF.ViewModels.DataManagementViewModel._scoreSegmentsCount"/>
+        </member>
+        <member name="P:GaokaoVolunteer.WPF.ViewModels.DataManagementViewModel.PhysicsScoreSegmentsCount">
+            <inheritdoc cref="F:GaokaoVolunteer.WPF.ViewModels.DataManagementViewModel._physicsScoreSegmentsCount"/>
+        </member>
+        <member name="P:GaokaoVolunteer.WPF.ViewModels.DataManagementViewModel.HistoryScoreSegmentsCount">
+            <inheritdoc cref="F:GaokaoVolunteer.WPF.ViewModels.DataManagementViewModel._historyScoreSegmentsCount"/>
+        </member>
+        <member name="P:GaokaoVolunteer.WPF.ViewModels.DataManagementViewModel.IsImporting">
+            <inheritdoc cref="F:GaokaoVolunteer.WPF.ViewModels.DataManagementViewModel._isImporting"/>
+        </member>
+        <member name="P:GaokaoVolunteer.WPF.ViewModels.DataManagementViewModel.SelectedYear">
+            <inheritdoc cref="F:GaokaoVolunteer.WPF.ViewModels.DataManagementViewModel._selectedYear"/>
+        </member>
+        <member name="P:GaokaoVolunteer.WPF.ViewModels.DataManagementViewModel.AvailableYears">
+            <inheritdoc cref="F:GaokaoVolunteer.WPF.ViewModels.DataManagementViewModel._availableYears"/>
+        </member>
+        <member name="P:GaokaoVolunteer.WPF.ViewModels.DataManagementViewModel.StatusMessage">
+            <inheritdoc cref="F:GaokaoVolunteer.WPF.ViewModels.DataManagementViewModel._statusMessage"/>
+        </member>
+        <member name="F:GaokaoVolunteer.WPF.ViewModels.DataManagementViewModel.showUniversitiesCommand">
+            <summary>The backing field for <see cref="P:GaokaoVolunteer.WPF.ViewModels.DataManagementViewModel.ShowUniversitiesCommand"/>.</summary>
+        </member>
+        <member name="P:GaokaoVolunteer.WPF.ViewModels.DataManagementViewModel.ShowUniversitiesCommand">
+            <summary>Gets an <see cref="T:CommunityToolkit.Mvvm.Input.IRelayCommand"/> instance wrapping <see cref="M:GaokaoVolunteer.WPF.ViewModels.DataManagementViewModel.ShowUniversities"/>.</summary>
+        </member>
+        <member name="F:GaokaoVolunteer.WPF.ViewModels.DataManagementViewModel.showAdmissionLinesCommand">
+            <summary>The backing field for <see cref="P:GaokaoVolunteer.WPF.ViewModels.DataManagementViewModel.ShowAdmissionLinesCommand"/>.</summary>
+        </member>
+        <member name="P:GaokaoVolunteer.WPF.ViewModels.DataManagementViewModel.ShowAdmissionLinesCommand">
+            <summary>Gets an <see cref="T:CommunityToolkit.Mvvm.Input.IAsyncRelayCommand"/> instance wrapping <see cref="M:GaokaoVolunteer.WPF.ViewModels.DataManagementViewModel.ShowAdmissionLines"/>.</summary>
+        </member>
+        <member name="F:GaokaoVolunteer.WPF.ViewModels.DataManagementViewModel.showScoreSegmentsCommand">
+            <summary>The backing field for <see cref="P:GaokaoVolunteer.WPF.ViewModels.DataManagementViewModel.ShowScoreSegmentsCommand"/>.</summary>
+        </member>
+        <member name="P:GaokaoVolunteer.WPF.ViewModels.DataManagementViewModel.ShowScoreSegmentsCommand">
+            <summary>Gets an <see cref="T:CommunityToolkit.Mvvm.Input.IAsyncRelayCommand"/> instance wrapping <see cref="M:GaokaoVolunteer.WPF.ViewModels.DataManagementViewModel.ShowScoreSegments"/>.</summary>
+        </member>
+        <member name="F:GaokaoVolunteer.WPF.ViewModels.DataManagementViewModel.showAdmissionPlanCommand">
+            <summary>The backing field for <see cref="P:GaokaoVolunteer.WPF.ViewModels.DataManagementViewModel.ShowAdmissionPlanCommand"/>.</summary>
+        </member>
+        <member name="P:GaokaoVolunteer.WPF.ViewModels.DataManagementViewModel.ShowAdmissionPlanCommand">
+            <summary>Gets an <see cref="T:CommunityToolkit.Mvvm.Input.IAsyncRelayCommand"/> instance wrapping <see cref="M:GaokaoVolunteer.WPF.ViewModels.DataManagementViewModel.ShowAdmissionPlan"/>.</summary>
+        </member>
+        <member name="F:GaokaoVolunteer.WPF.ViewModels.DataManagementViewModel.showVocationalLinesCommand">
+            <summary>The backing field for <see cref="P:GaokaoVolunteer.WPF.ViewModels.DataManagementViewModel.ShowVocationalLinesCommand"/>.</summary>
+        </member>
+        <member name="P:GaokaoVolunteer.WPF.ViewModels.DataManagementViewModel.ShowVocationalLinesCommand">
+            <summary>Gets an <see cref="T:CommunityToolkit.Mvvm.Input.IAsyncRelayCommand"/> instance wrapping <see cref="M:GaokaoVolunteer.WPF.ViewModels.DataManagementViewModel.ShowVocationalLines"/>.</summary>
+        </member>
+        <member name="F:GaokaoVolunteer.WPF.ViewModels.DataManagementViewModel.importExcelCommand">
+            <summary>The backing field for <see cref="P:GaokaoVolunteer.WPF.ViewModels.DataManagementViewModel.ImportExcelCommand"/>.</summary>
+        </member>
+        <member name="P:GaokaoVolunteer.WPF.ViewModels.DataManagementViewModel.ImportExcelCommand">
+            <summary>Gets an <see cref="T:CommunityToolkit.Mvvm.Input.IAsyncRelayCommand"/> instance wrapping <see cref="M:GaokaoVolunteer.WPF.ViewModels.DataManagementViewModel.ImportExcel"/>.</summary>
+        </member>
+        <member name="F:GaokaoVolunteer.WPF.ViewModels.DataManagementViewModel.loadStatsCommand">
+            <summary>The backing field for <see cref="P:GaokaoVolunteer.WPF.ViewModels.DataManagementViewModel.LoadStatsCommand"/>.</summary>
+        </member>
+        <member name="P:GaokaoVolunteer.WPF.ViewModels.DataManagementViewModel.LoadStatsCommand">
+            <summary>Gets an <see cref="T:CommunityToolkit.Mvvm.Input.IAsyncRelayCommand"/> instance wrapping <see cref="M:GaokaoVolunteer.WPF.ViewModels.DataManagementViewModel.LoadStatsAsync"/>.</summary>
+        </member>
+        <member name="T:GaokaoVolunteer.WPF.ViewModels.MainViewModel">
+            <inheritdoc/>
+            <inheritdoc/>
+            <inheritdoc/>
+            <inheritdoc/>
+        </member>
+        <member name="P:GaokaoVolunteer.WPF.ViewModels.MainViewModel.CurrentView">
+            <inheritdoc cref="F:GaokaoVolunteer.WPF.ViewModels.MainViewModel._currentView"/>
+        </member>
+        <member name="P:GaokaoVolunteer.WPF.ViewModels.MainViewModel.CurrentUserName">
+            <inheritdoc cref="F:GaokaoVolunteer.WPF.ViewModels.MainViewModel._currentUserName"/>
+        </member>
+        <member name="P:GaokaoVolunteer.WPF.ViewModels.MainViewModel.IsDrawerOpen">
+            <inheritdoc cref="F:GaokaoVolunteer.WPF.ViewModels.MainViewModel._isDrawerOpen"/>
+        </member>
+        <member name="F:GaokaoVolunteer.WPF.ViewModels.MainViewModel.navigateToCommand">
+            <summary>The backing field for <see cref="P:GaokaoVolunteer.WPF.ViewModels.MainViewModel.NavigateToCommand"/>.</summary>
+        </member>
+        <member name="P:GaokaoVolunteer.WPF.ViewModels.MainViewModel.NavigateToCommand">
+            <summary>Gets an <see cref="T:CommunityToolkit.Mvvm.Input.IRelayCommand`1"/> instance wrapping <see cref="M:GaokaoVolunteer.WPF.ViewModels.MainViewModel.NavigateTo(System.Object)"/>.</summary>
+        </member>
+        <member name="F:GaokaoVolunteer.WPF.ViewModels.MainViewModel.toggleDrawerCommand">
+            <summary>The backing field for <see cref="P:GaokaoVolunteer.WPF.ViewModels.MainViewModel.ToggleDrawerCommand"/>.</summary>
+        </member>
+        <member name="P:GaokaoVolunteer.WPF.ViewModels.MainViewModel.ToggleDrawerCommand">
+            <summary>Gets an <see cref="T:CommunityToolkit.Mvvm.Input.IRelayCommand"/> instance wrapping <see cref="M:GaokaoVolunteer.WPF.ViewModels.MainViewModel.ToggleDrawer"/>.</summary>
+        </member>
+        <member name="F:GaokaoVolunteer.WPF.ViewModels.MainViewModel.logoutCommand">
+            <summary>The backing field for <see cref="P:GaokaoVolunteer.WPF.ViewModels.MainViewModel.LogoutCommand"/>.</summary>
+        </member>
+        <member name="P:GaokaoVolunteer.WPF.ViewModels.MainViewModel.LogoutCommand">
+            <summary>Gets an <see cref="T:CommunityToolkit.Mvvm.Input.IRelayCommand"/> instance wrapping <see cref="M:GaokaoVolunteer.WPF.ViewModels.MainViewModel.Logout"/>.</summary>
+        </member>
+        <member name="T:GaokaoVolunteer.WPF.ViewModels.RecommendationViewModel">
+            <summary>
+            智能推荐视图模型 - 志愿推荐、精准分析、风险校验
+            </summary>
+            <inheritdoc/>
+            <inheritdoc/>
+            <inheritdoc/>
+            <inheritdoc/>
+            <inheritdoc/>
+            <inheritdoc/>
+            <inheritdoc/>
+            <inheritdoc/>
+        </member>
+        <member name="F:GaokaoVolunteer.WPF.ViewModels.RecommendationViewModel._dataYear">
+            <summary>
+            数据年份：优先使用数据库最新年份，避免查无数据回退估算
+            </summary>
+        </member>
+        <member name="M:GaokaoVolunteer.WPF.ViewModels.RecommendationViewModel.ValidateIronRules">
+            <summary>
+            校验填报铁律
+            </summary>
+        </member>
+        <member name="M:GaokaoVolunteer.WPF.ViewModels.RecommendationViewModel.EstimateRankFromScore(System.Int32,System.String)">
+            <summary>
+            根据分数估算位次（委托给 Core.VolunteerHelper）
+            </summary>
+        </member>
+        <member name="M:GaokaoVolunteer.WPF.ViewModels.RecommendationViewModel.BuildCandidatesAsync(Microsoft.Data.Sqlite.SqliteConnection,System.Collections.Generic.List{System.ValueTuple{System.String,System.String,System.String,System.String,System.String,System.String}},System.Collections.Generic.Dictionary{System.String,System.ValueTuple{System.String,System.Int32}},System.Int32,System.Int32)">
+            <summary>
+            批量构建候选院校（性能优化：一次性查询所有院校标签）
+            </summary>
+        </member>
+        <member name="M:GaokaoVolunteer.WPF.ViewModels.RecommendationViewModel.LoadUniversityTagsBatchAsync(Microsoft.Data.Sqlite.SqliteConnection,System.Collections.Generic.List{System.String})">
+            <summary>
+            批量加载院校标签（性能优化：避免循环中逐个查询）
+            </summary>
+        </member>
+        <member name="M:GaokaoVolunteer.WPF.ViewModels.RecommendationViewModel.GetLayerCounts(System.String)">
+            <summary>
+            根据风险偏好获取冲稳保垫数量（4档）
+            </summary>
+        </member>
+        <member name="P:GaokaoVolunteer.WPF.ViewModels.RecommendationViewModel.Score">
+            <inheritdoc cref="F:GaokaoVolunteer.WPF.ViewModels.RecommendationViewModel._score"/>
+        </member>
+        <member name="P:GaokaoVolunteer.WPF.ViewModels.RecommendationViewModel.Rank">
+            <inheritdoc cref="F:GaokaoVolunteer.WPF.ViewModels.RecommendationViewModel._rank"/>
+        </member>
+        <member name="P:GaokaoVolunteer.WPF.ViewModels.RecommendationViewModel.SelectedSubject">
+            <inheritdoc cref="F:GaokaoVolunteer.WPF.ViewModels.RecommendationViewModel._selectedSubject"/>
+        </member>
+        <member name="P:GaokaoVolunteer.WPF.ViewModels.RecommendationViewModel.SelectedProvince">
+            <inheritdoc cref="F:GaokaoVolunteer.WPF.ViewModels.RecommendationViewModel._selectedProvince"/>
+        </member>
+        <member name="P:GaokaoVolunteer.WPF.ViewModels.RecommendationViewModel.IsGenerating">
+            <inheritdoc cref="F:GaokaoVolunteer.WPF.ViewModels.RecommendationViewModel._isGenerating"/>
+        </member>
+        <member name="P:GaokaoVolunteer.WPF.ViewModels.RecommendationViewModel.StatusMessage">
+            <inheritdoc cref="F:GaokaoVolunteer.WPF.ViewModels.RecommendationViewModel._statusMessage"/>
+        </member>
+        <member name="P:GaokaoVolunteer.WPF.ViewModels.RecommendationViewModel.Recommendations">
+            <inheritdoc cref="F:GaokaoVolunteer.WPF.ViewModels.RecommendationViewModel._recommendations"/>
+        </member>
+        <member name="P:GaokaoVolunteer.WPF.ViewModels.RecommendationViewModel.RushUniversities">
+            <inheritdoc cref="F:GaokaoVolunteer.WPF.ViewModels.RecommendationViewModel._rushUniversities"/>
+        </member>
+        <member name="P:GaokaoVolunteer.WPF.ViewModels.RecommendationViewModel.StableUniversities">
+            <inheritdoc cref="F:GaokaoVolunteer.WPF.ViewModels.RecommendationViewModel._stableUniversities"/>
+        </member>
+        <member name="P:GaokaoVolunteer.WPF.ViewModels.RecommendationViewModel.SafeUniversities">
+            <inheritdoc cref="F:GaokaoVolunteer.WPF.ViewModels.RecommendationViewModel._safeUniversities"/>
+        </member>
+        <member name="P:GaokaoVolunteer.WPF.ViewModels.RecommendationViewModel.CushionUniversities">
+            <inheritdoc cref="F:GaokaoVolunteer.WPF.ViewModels.RecommendationViewModel._cushionUniversities"/>
+        </member>
+        <member name="P:GaokaoVolunteer.WPF.ViewModels.RecommendationViewModel.Subjects">
+            <inheritdoc cref="F:GaokaoVolunteer.WPF.ViewModels.RecommendationViewModel._subjects"/>
+        </member>
+        <member name="P:GaokaoVolunteer.WPF.ViewModels.RecommendationViewModel.Provinces">
+            <inheritdoc cref="F:GaokaoVolunteer.WPF.ViewModels.RecommendationViewModel._provinces"/>
+        </member>
+        <member name="P:GaokaoVolunteer.WPF.ViewModels.RecommendationViewModel.SelectedComparisonMode">
+            <inheritdoc cref="F:GaokaoVolunteer.WPF.ViewModels.RecommendationViewModel._selectedComparisonMode"/>
+        </member>
+        <member name="P:GaokaoVolunteer.WPF.ViewModels.RecommendationViewModel.ComparisonModes">
+            <inheritdoc cref="F:GaokaoVolunteer.WPF.ViewModels.RecommendationViewModel._comparisonModes"/>
+        </member>
+        <member name="P:GaokaoVolunteer.WPF.ViewModels.RecommendationViewModel.AvailableYears">
+            <inheritdoc cref="F:GaokaoVolunteer.WPF.ViewModels.RecommendationViewModel._availableYears"/>
+        </member>
+        <member name="P:GaokaoVolunteer.WPF.ViewModels.RecommendationViewModel.SelectedComparisonYear">
+            <inheritdoc cref="F:GaokaoVolunteer.WPF.ViewModels.RecommendationViewModel._selectedComparisonYear"/>
+        </member>
+        <member name="P:GaokaoVolunteer.WPF.ViewModels.RecommendationViewModel.ComparisonHint">
+            <inheritdoc cref="F:GaokaoVolunteer.WPF.ViewModels.RecommendationViewModel._comparisonHint"/>
+        </member>
+        <member name="P:GaokaoVolunteer.WPF.ViewModels.RecommendationViewModel.ComparisonResults">
+            <inheritdoc cref="F:GaokaoVolunteer.WPF.ViewModels.RecommendationViewModel._comparisonResults"/>
+        </member>
+        <member name="P:GaokaoVolunteer.WPF.ViewModels.RecommendationViewModel.ComparisonSummary">
+            <inheritdoc cref="F:GaokaoVolunteer.WPF.ViewModels.RecommendationViewModel._comparisonSummary"/>
+        </member>
+        <member name="P:GaokaoVolunteer.WPF.ViewModels.RecommendationViewModel.SelectedRiskPreference">
+            <inheritdoc cref="F:GaokaoVolunteer.WPF.ViewModels.RecommendationViewModel._selectedRiskPreference"/>
+        </member>
+        <member name="P:GaokaoVolunteer.WPF.ViewModels.RecommendationViewModel.RiskPreferences">
+            <inheritdoc cref="F:GaokaoVolunteer.WPF.ViewModels.RecommendationViewModel._riskPreferences"/>
+        </member>
+        <member name="P:GaokaoVolunteer.WPF.ViewModels.RecommendationViewModel.IronRuleTip">
+            <inheritdoc cref="F:GaokaoVolunteer.WPF.ViewModels.RecommendationViewModel._ironRuleTip"/>
+        </member>
+        <member name="P:GaokaoVolunteer.WPF.ViewModels.RecommendationViewModel.SelectedMajorCategory">
+            <inheritdoc cref="F:GaokaoVolunteer.WPF.ViewModels.RecommendationViewModel._selectedMajorCategory"/>
+        </member>
+        <member name="P:GaokaoVolunteer.WPF.ViewModels.RecommendationViewModel.MajorCategories">
+            <inheritdoc cref="F:GaokaoVolunteer.WPF.ViewModels.RecommendationViewModel._majorCategories"/>
+        </member>
+        <member name="P:GaokaoVolunteer.WPF.ViewModels.RecommendationViewModel.SelectedCityPreference">
+            <inheritdoc cref="F:GaokaoVolunteer.WPF.ViewModels.RecommendationViewModel._selectedCityPreference"/>
+        </member>
+        <member name="P:GaokaoVolunteer.WPF.ViewModels.RecommendationViewModel.CityPreferences">
+            <inheritdoc cref="F:GaokaoVolunteer.WPF.ViewModels.RecommendationViewModel._cityPreferences"/>
+        </member>
+        <member name="P:GaokaoVolunteer.WPF.ViewModels.RecommendationViewModel.PrecisionAnalysisResult">
+            <inheritdoc cref="F:GaokaoVolunteer.WPF.ViewModels.RecommendationViewModel._precisionAnalysisResult"/>
+        </member>
+        <member name="P:GaokaoVolunteer.WPF.ViewModels.RecommendationViewModel.RiskCheckResult">
+            <inheritdoc cref="F:GaokaoVolunteer.WPF.ViewModels.RecommendationViewModel._riskCheckResult"/>
+        </member>
+        <member name="P:GaokaoVolunteer.WPF.ViewModels.RecommendationViewModel.IronRuleValidationResult">
+            <inheritdoc cref="F:GaokaoVolunteer.WPF.ViewModels.RecommendationViewModel._ironRuleValidationResult"/>
+        </member>
+        <member name="P:GaokaoVolunteer.WPF.ViewModels.RecommendationViewModel.SelectedTabIndex">
+            <inheritdoc cref="F:GaokaoVolunteer.WPF.ViewModels.RecommendationViewModel._selectedTabIndex"/>
+        </member>
+        <member name="M:GaokaoVolunteer.WPF.ViewModels.RecommendationViewModel.OnScoreChanged(System.Int32)">
+            <summary>Executes the logic for when <see cref="P:GaokaoVolunteer.WPF.ViewModels.RecommendationViewModel.Score"/> just changed.</summary>
+            <param name="value">The new property value that was set.</param>
+            <remarks>This method is invoked right after the value of <see cref="P:GaokaoVolunteer.WPF.ViewModels.RecommendationViewModel.Score"/> is changed.</remarks>
+        </member>
+        <member name="M:GaokaoVolunteer.WPF.ViewModels.RecommendationViewModel.OnSelectedComparisonModeChanged(System.String)">
+            <summary>Executes the logic for when <see cref="P:GaokaoVolunteer.WPF.ViewModels.RecommendationViewModel.SelectedComparisonMode"/> just changed.</summary>
+            <param name="value">The new property value that was set.</param>
+            <remarks>This method is invoked right after the value of <see cref="P:GaokaoVolunteer.WPF.ViewModels.RecommendationViewModel.SelectedComparisonMode"/> is changed.</remarks>
+        </member>
+        <member name="M:GaokaoVolunteer.WPF.ViewModels.RecommendationViewModel.OnSelectedRiskPreferenceChanged(System.String)">
+            <summary>Executes the logic for when <see cref="P:GaokaoVolunteer.WPF.ViewModels.RecommendationViewModel.SelectedRiskPreference"/> just changed.</summary>
+            <param name="value">The new property value that was set.</param>
+            <remarks>This method is invoked right after the value of <see cref="P:GaokaoVolunteer.WPF.ViewModels.RecommendationViewModel.SelectedRiskPreference"/> is changed.</remarks>
+        </member>
+        <member name="F:GaokaoVolunteer.WPF.ViewModels.RecommendationViewModel.generateRecommendationsCommand">
+            <summary>The backing field for <see cref="P:GaokaoVolunteer.WPF.ViewModels.RecommendationViewModel.GenerateRecommendationsCommand"/>.</summary>
+        </member>
+        <member name="P:GaokaoVolunteer.WPF.ViewModels.RecommendationViewModel.GenerateRecommendationsCommand">
+            <summary>Gets an <see cref="T:CommunityToolkit.Mvvm.Input.IAsyncRelayCommand"/> instance wrapping <see cref="M:GaokaoVolunteer.WPF.ViewModels.RecommendationViewModel.GenerateRecommendations"/>.</summary>
+        </member>
+        <member name="F:GaokaoVolunteer.WPF.ViewModels.RecommendationViewModel.generatePrecisionAnalysisCommand">
+            <summary>The backing field for <see cref="P:GaokaoVolunteer.WPF.ViewModels.RecommendationViewModel.GeneratePrecisionAnalysisCommand"/>.</summary>
+        </member>
+        <member name="P:GaokaoVolunteer.WPF.ViewModels.RecommendationViewModel.GeneratePrecisionAnalysisCommand">
+            <summary>Gets an <see cref="T:CommunityToolkit.Mvvm.Input.IAsyncRelayCommand"/> instance wrapping <see cref="M:GaokaoVolunteer.WPF.ViewModels.RecommendationViewModel.GeneratePrecisionAnalysis"/>.</summary>
+        </member>
+        <member name="F:GaokaoVolunteer.WPF.ViewModels.RecommendationViewModel.generateComparisonCommand">
+            <summary>The backing field for <see cref="P:GaokaoVolunteer.WPF.ViewModels.RecommendationViewModel.GenerateComparisonCommand"/>.</summary>
+        </member>
+        <member name="P:GaokaoVolunteer.WPF.ViewModels.RecommendationViewModel.GenerateComparisonCommand">
+            <summary>Gets an <see cref="T:CommunityToolkit.Mvvm.Input.IAsyncRelayCommand"/> instance wrapping <see cref="M:GaokaoVolunteer.WPF.ViewModels.RecommendationViewModel.GenerateComparison"/>.</summary>
+        </member>
+        <member name="F:GaokaoVolunteer.WPF.ViewModels.RecommendationViewModel.checkRiskCommand">
+            <summary>The backing field for <see cref="P:GaokaoVolunteer.WPF.ViewModels.RecommendationViewModel.CheckRiskCommand"/>.</summary>
+        </member>
+        <member name="P:GaokaoVolunteer.WPF.ViewModels.RecommendationViewModel.CheckRiskCommand">
+            <summary>Gets an <see cref="T:CommunityToolkit.Mvvm.Input.IAsyncRelayCommand"/> instance wrapping <see cref="M:GaokaoVolunteer.WPF.ViewModels.RecommendationViewModel.CheckRisk"/>.</summary>
+        </member>
+        <member name="F:GaokaoVolunteer.WPF.ViewModels.RecommendationViewModel.validateIronRulesCommand">
+            <summary>The backing field for <see cref="P:GaokaoVolunteer.WPF.ViewModels.RecommendationViewModel.ValidateIronRulesCommand"/>.</summary>
+        </member>
+        <member name="P:GaokaoVolunteer.WPF.ViewModels.RecommendationViewModel.ValidateIronRulesCommand">
+            <summary>Gets an <see cref="T:CommunityToolkit.Mvvm.Input.IRelayCommand"/> instance wrapping <see cref="M:GaokaoVolunteer.WPF.ViewModels.RecommendationViewModel.ValidateIronRules"/>.</summary>
+        </member>
+        <member name="F:GaokaoVolunteer.WPF.ViewModels.RecommendationViewModel.exportSchemeCommand">
+            <summary>The backing field for <see cref="P:GaokaoVolunteer.WPF.ViewModels.RecommendationViewModel.ExportSchemeCommand"/>.</summary>
+        </member>
+        <member name="P:GaokaoVolunteer.WPF.ViewModels.RecommendationViewModel.ExportSchemeCommand">
+            <summary>Gets an <see cref="T:CommunityToolkit.Mvvm.Input.IAsyncRelayCommand"/> instance wrapping <see cref="M:GaokaoVolunteer.WPF.ViewModels.RecommendationViewModel.ExportScheme"/>.</summary>
+        </member>
+        <member name="F:GaokaoVolunteer.WPF.ViewModels.RecommendationViewModel.printRecommendationsCommand">
+            <summary>The backing field for <see cref="P:GaokaoVolunteer.WPF.ViewModels.RecommendationViewModel.PrintRecommendationsCommand"/>.</summary>
+        </member>
+        <member name="P:GaokaoVolunteer.WPF.ViewModels.RecommendationViewModel.PrintRecommendationsCommand">
+            <summary>Gets an <see cref="T:CommunityToolkit.Mvvm.Input.IRelayCommand"/> instance wrapping <see cref="M:GaokaoVolunteer.WPF.ViewModels.RecommendationViewModel.PrintRecommendations"/>.</summary>
+        </member>
+        <member name="T:GaokaoVolunteer.WPF.ViewModels.ScoreQueryViewModel">
+            <summary>
+            分数查询视图模型 - 位次查询、一分一段表
+            </summary>
+            <inheritdoc/>
+            <inheritdoc/>
+            <inheritdoc/>
+        </member>
+        <member name="F:GaokaoVolunteer.WPF.ViewModels.ScoreQueryViewModel._rankStart">
+            <summary>
+            位次区间起始（同分段最高位次）
+            </summary>
+        </member>
+        <member name="F:GaokaoVolunteer.WPF.ViewModels.ScoreQueryViewModel._rankEnd">
+            <summary>
+            位次区间结束（同分段最低位次）
+            </summary>
+        </member>
+        <member name="F:GaokaoVolunteer.WPF.ViewModels.ScoreQueryViewModel._rankPercentile">
+            <summary>
+            位次百分比（前X%）
+            </summary>
+        </member>
+        <member name="F:GaokaoVolunteer.WPF.ViewModels.ScoreQueryViewModel._totalStudents">
+            <summary>
+            全省总人数
+            </summary>
+        </member>
+        <member name="F:GaokaoVolunteer.WPF.ViewModels.ScoreQueryViewModel._lineDifference">
+            <summary>
+            分数线差（与省控线差值）
+            </summary>
+        </member>
+        <member name="F:GaokaoVolunteer.WPF.ViewModels.ScoreQueryViewModel._controlLine">
+            <summary>
+            省控线
+            </summary>
+        </member>
+        <member name="F:GaokaoVolunteer.WPF.ViewModels.ScoreQueryViewModel._resultDescription">
+            <summary>
+            查询结果描述
+            </summary>
+        </member>
+        <member name="M:GaokaoVolunteer.WPF.ViewModels.ScoreQueryViewModel.ValidateScore">
+            <summary>
+            验证分数输入
+            </summary>
+        </member>
+        <member name="M:GaokaoVolunteer.WPF.ViewModels.ScoreQueryViewModel.QueryRankAsync">
+            <summary>
+            异步查询位次
+            </summary>
+        </member>
+        <member name="M:GaokaoVolunteer.WPF.ViewModels.ScoreQueryViewModel.LoadAvailableYearsAsync">
+            <summary>
+            从数据库加载可用年份列表
+            </summary>
+        </member>
+        <member name="M:GaokaoVolunteer.WPF.ViewModels.ScoreQueryViewModel.LoadNearbyScoresAsync(Microsoft.Data.Sqlite.SqliteConnection)">
+            <summary>
+            加载附近分数段（前后5分）
+            </summary>
+        </member>
+        <member name="M:GaokaoVolunteer.WPF.ViewModels.ScoreQueryViewModel.LoadFullTable">
+            <summary>
+            加载完整一分段表
+            </summary>
+        </member>
+        <member name="M:GaokaoVolunteer.WPF.ViewModels.ScoreQueryViewModel.GenerateResultDescription">
+            <summary>
+            生成结果描述
+            </summary>
+        </member>
+        <member name="P:GaokaoVolunteer.WPF.ViewModels.ScoreQueryViewModel.QueryScore">
+            <inheritdoc cref="F:GaokaoVolunteer.WPF.ViewModels.ScoreQueryViewModel._queryScore"/>
+        </member>
+        <member name="P:GaokaoVolunteer.WPF.ViewModels.ScoreQueryViewModel.QueryProvince">
+            <inheritdoc cref="F:GaokaoVolunteer.WPF.ViewModels.ScoreQueryViewModel._queryProvince"/>
+        </member>
+        <member name="P:GaokaoVolunteer.WPF.ViewModels.ScoreQueryViewModel.SelectedYear">
+            <inheritdoc cref="F:GaokaoVolunteer.WPF.ViewModels.ScoreQueryViewModel._selectedYear"/>
+        </member>
+        <member name="P:GaokaoVolunteer.WPF.ViewModels.ScoreQueryViewModel.QuerySubject">
+            <inheritdoc cref="F:GaokaoVolunteer.WPF.ViewModels.ScoreQueryViewModel._querySubject"/>
+        </member>
+        <member name="P:GaokaoVolunteer.WPF.ViewModels.ScoreQueryViewModel.CalculatedRank">
+            <inheritdoc cref="F:GaokaoVolunteer.WPF.ViewModels.ScoreQueryViewModel._calculatedRank"/>
+        </member>
+        <member name="P:GaokaoVolunteer.WPF.ViewModels.ScoreQueryViewModel.SameScoreCount">
+            <inheritdoc cref="F:GaokaoVolunteer.WPF.ViewModels.ScoreQueryViewModel._sameScoreCount"/>
+        </member>
+        <member name="P:GaokaoVolunteer.WPF.ViewModels.ScoreQueryViewModel.RankStart">
+            <inheritdoc cref="F:GaokaoVolunteer.WPF.ViewModels.ScoreQueryViewModel._rankStart"/>
+        </member>
+        <member name="P:GaokaoVolunteer.WPF.ViewModels.ScoreQueryViewModel.RankEnd">
+            <inheritdoc cref="F:GaokaoVolunteer.WPF.ViewModels.ScoreQueryViewModel._rankEnd"/>
+        </member>
+        <member name="P:GaokaoVolunteer.WPF.ViewModels.ScoreQueryViewModel.RankPercentile">
+            <inheritdoc cref="F:GaokaoVolunteer.WPF.ViewModels.ScoreQueryViewModel._rankPercentile"/>
+        </member>
+        <member name="P:GaokaoVolunteer.WPF.ViewModels.ScoreQueryViewModel.TotalStudents">
+            <inheritdoc cref="F:GaokaoVolunteer.WPF.ViewModels.ScoreQueryViewModel._totalStudents"/>
+        </member>
+        <member name="P:GaokaoVolunteer.WPF.ViewModels.ScoreQueryViewModel.LineDifference">
+            <inheritdoc cref="F:GaokaoVolunteer.WPF.ViewModels.ScoreQueryViewModel._lineDifference"/>
+        </member>
+        <member name="P:GaokaoVolunteer.WPF.ViewModels.ScoreQueryViewModel.ControlLine">
+            <inheritdoc cref="F:GaokaoVolunteer.WPF.ViewModels.ScoreQueryViewModel._controlLine"/>
+        </member>
+        <member name="P:GaokaoVolunteer.WPF.ViewModels.ScoreQueryViewModel.ResultDescription">
+            <inheritdoc cref="F:GaokaoVolunteer.WPF.ViewModels.ScoreQueryViewModel._resultDescription"/>
+        </member>
+        <member name="P:GaokaoVolunteer.WPF.ViewModels.ScoreQueryViewModel.ScoreSegments">
+            <inheritdoc cref="F:GaokaoVolunteer.WPF.ViewModels.ScoreQueryViewModel._scoreSegments"/>
+        </member>
+        <member name="P:GaokaoVolunteer.WPF.ViewModels.ScoreQueryViewModel.IsQuerying">
+            <inheritdoc cref="F:GaokaoVolunteer.WPF.ViewModels.ScoreQueryViewModel._isQuerying"/>
+        </member>
+        <member name="P:GaokaoVolunteer.WPF.ViewModels.ScoreQueryViewModel.StatusMessage">
+            <inheritdoc cref="F:GaokaoVolunteer.WPF.ViewModels.ScoreQueryViewModel._statusMessage"/>
+        </member>
+        <member name="P:GaokaoVolunteer.WPF.ViewModels.ScoreQueryViewModel.AvailableYears">
+            <inheritdoc cref="F:GaokaoVolunteer.WPF.ViewModels.ScoreQueryViewModel._availableYears"/>
+        </member>
+        <member name="P:GaokaoVolunteer.WPF.ViewModels.ScoreQueryViewModel.Subjects">
+            <inheritdoc cref="F:GaokaoVolunteer.WPF.ViewModels.ScoreQueryViewModel._subjects"/>
+        </member>
+        <member name="M:GaokaoVolunteer.WPF.ViewModels.ScoreQueryViewModel.OnQueryScoreChanged(System.Int32)">
+            <summary>
+            当分数改变时自动查询（优化：添加防抖机制）
+            </summary>
+        </member>
+        <member name="F:GaokaoVolunteer.WPF.ViewModels.ScoreQueryViewModel.queryRankCommand">
+            <summary>The backing field for <see cref="P:GaokaoVolunteer.WPF.ViewModels.ScoreQueryViewModel.QueryRankCommand"/>.</summary>
+        </member>
+        <member name="P:GaokaoVolunteer.WPF.ViewModels.ScoreQueryViewModel.QueryRankCommand">
+            <summary>Gets an <see cref="T:CommunityToolkit.Mvvm.Input.IAsyncRelayCommand"/> instance wrapping <see cref="M:GaokaoVolunteer.WPF.ViewModels.ScoreQueryViewModel.QueryRank"/>.</summary>
+        </member>
+        <member name="F:GaokaoVolunteer.WPF.ViewModels.ScoreQueryViewModel.loadScoreSegmentsCommand">
+            <summary>The backing field for <see cref="P:GaokaoVolunteer.WPF.ViewModels.ScoreQueryViewModel.LoadScoreSegmentsCommand"/>.</summary>
+        </member>
+        <member name="P:GaokaoVolunteer.WPF.ViewModels.ScoreQueryViewModel.LoadScoreSegmentsCommand">
+            <summary>Gets an <see cref="T:CommunityToolkit.Mvvm.Input.IAsyncRelayCommand"/> instance wrapping <see cref="M:GaokaoVolunteer.WPF.ViewModels.ScoreQueryViewModel.LoadScoreSegments"/>.</summary>
+        </member>
+        <member name="T:GaokaoVolunteer.WPF.ViewModels.SettingsViewModel">
+            <summary>
+            系统设置视图模型
+            </summary>
+            <inheritdoc/>
+            <inheritdoc/>
+            <inheritdoc/>
+            <inheritdoc/>
+            <inheritdoc/>
+            <inheritdoc/>
+            <inheritdoc/>
+        </member>
+        <member name="M:GaokaoVolunteer.WPF.ViewModels.SettingsViewModel.InitializeAsync">
+            <summary>
+            异步初始化
+            </summary>
+        </member>
+        <member name="M:GaokaoVolunteer.WPF.ViewModels.SettingsViewModel.CalculateDatabaseSizeAsync">
+            <summary>
+            计算数据库文件大小
+            </summary>
+        </member>
+        <member name="M:GaokaoVolunteer.WPF.ViewModels.SettingsViewModel.InitializeDatabase">
+            <summary>
+            初始化数据库
+            </summary>
+        </member>
+        <member name="M:GaokaoVolunteer.WPF.ViewModels.SettingsViewModel.SaveSettings">
+            <summary>
+            保存设置
+            </summary>
+        </member>
+        <member name="M:GaokaoVolunteer.WPF.ViewModels.SettingsViewModel.TestConnection">
+            <summary>
+            测试API连接
+            </summary>
+        </member>
+        <member name="M:GaokaoVolunteer.WPF.ViewModels.SettingsViewModel.BackupDatabase">
+            <summary>
+            备份数据库
+            </summary>
+        </member>
+        <member name="M:GaokaoVolunteer.WPF.ViewModels.SettingsViewModel.SelectDatabase">
+            <summary>
+            选择数据库文件
+            </summary>
+        </member>
+        <member name="M:GaokaoVolunteer.WPF.ViewModels.SettingsViewModel.ClearCache">
+            <summary>
+            清理缓存
+            </summary>
+        </member>
+        <member name="P:GaokaoVolunteer.WPF.ViewModels.SettingsViewModel.DatabasePath">
+            <inheritdoc cref="F:GaokaoVolunteer.WPF.ViewModels.SettingsViewModel._databasePath"/>
+        </member>
+        <member name="P:GaokaoVolunteer.WPF.ViewModels.SettingsViewModel.PythonApiUrl">
+            <inheritdoc cref="F:GaokaoVolunteer.WPF.ViewModels.SettingsViewModel._pythonApiUrl"/>
+        </member>
+        <member name="P:GaokaoVolunteer.WPF.ViewModels.SettingsViewModel.AutoUpdate">
+            <inheritdoc cref="F:GaokaoVolunteer.WPF.ViewModels.SettingsViewModel._autoUpdate"/>
+        </member>
+        <member name="P:GaokaoVolunteer.WPF.ViewModels.SettingsViewModel.Theme">
+            <inheritdoc cref="F:GaokaoVolunteer.WPF.ViewModels.SettingsViewModel._theme"/>
+        </member>
+        <member name="P:GaokaoVolunteer.WPF.ViewModels.SettingsViewModel.ConnectionStatus">
+            <inheritdoc cref="F:GaokaoVolunteer.WPF.ViewModels.SettingsViewModel._connectionStatus"/>
+        </member>
+        <member name="P:GaokaoVolunteer.WPF.ViewModels.SettingsViewModel.DatabaseSize">
+            <inheritdoc cref="F:GaokaoVolunteer.WPF.ViewModels.SettingsViewModel._databaseSize"/>
+        </member>
+        <member name="P:GaokaoVolunteer.WPF.ViewModels.SettingsViewModel.IsInitialized">
+            <inheritdoc cref="F:GaokaoVolunteer.WPF.ViewModels.SettingsViewModel._isInitialized"/>
+        </member>
+        <member name="F:GaokaoVolunteer.WPF.ViewModels.SettingsViewModel.initializeDatabaseCommand">
+            <summary>The backing field for <see cref="P:GaokaoVolunteer.WPF.ViewModels.SettingsViewModel.InitializeDatabaseCommand"/>.</summary>
+        </member>
+        <member name="P:GaokaoVolunteer.WPF.ViewModels.SettingsViewModel.InitializeDatabaseCommand">
+            <summary>Gets an <see cref="T:CommunityToolkit.Mvvm.Input.IAsyncRelayCommand"/> instance wrapping <see cref="M:GaokaoVolunteer.WPF.ViewModels.SettingsViewModel.InitializeDatabase"/>.</summary>
+        </member>
+        <member name="F:GaokaoVolunteer.WPF.ViewModels.SettingsViewModel.saveSettingsCommand">
+            <summary>The backing field for <see cref="P:GaokaoVolunteer.WPF.ViewModels.SettingsViewModel.SaveSettingsCommand"/>.</summary>
+        </member>
+        <member name="P:GaokaoVolunteer.WPF.ViewModels.SettingsViewModel.SaveSettingsCommand">
+            <summary>Gets an <see cref="T:CommunityToolkit.Mvvm.Input.IRelayCommand"/> instance wrapping <see cref="M:GaokaoVolunteer.WPF.ViewModels.SettingsViewModel.SaveSettings"/>.</summary>
+        </member>
+        <member name="F:GaokaoVolunteer.WPF.ViewModels.SettingsViewModel.testConnectionCommand">
+            <summary>The backing field for <see cref="P:GaokaoVolunteer.WPF.ViewModels.SettingsViewModel.TestConnectionCommand"/>.</summary>
+        </member>
+        <member name="P:GaokaoVolunteer.WPF.ViewModels.SettingsViewModel.TestConnectionCommand">
+            <summary>Gets an <see cref="T:CommunityToolkit.Mvvm.Input.IAsyncRelayCommand"/> instance wrapping <see cref="M:GaokaoVolunteer.WPF.ViewModels.SettingsViewModel.TestConnection"/>.</summary>
+        </member>
+        <member name="F:GaokaoVolunteer.WPF.ViewModels.SettingsViewModel.backupDatabaseCommand">
+            <summary>The backing field for <see cref="P:GaokaoVolunteer.WPF.ViewModels.SettingsViewModel.BackupDatabaseCommand"/>.</summary>
+        </member>
+        <member name="P:GaokaoVolunteer.WPF.ViewModels.SettingsViewModel.BackupDatabaseCommand">
+            <summary>Gets an <see cref="T:CommunityToolkit.Mvvm.Input.IAsyncRelayCommand"/> instance wrapping <see cref="M:GaokaoVolunteer.WPF.ViewModels.SettingsViewModel.BackupDatabase"/>.</summary>
+        </member>
+        <member name="F:GaokaoVolunteer.WPF.ViewModels.SettingsViewModel.selectDatabaseCommand">
+            <summary>The backing field for <see cref="P:GaokaoVolunteer.WPF.ViewModels.SettingsViewModel.SelectDatabaseCommand"/>.</summary>
+        </member>
+        <member name="P:GaokaoVolunteer.WPF.ViewModels.SettingsViewModel.SelectDatabaseCommand">
+            <summary>Gets an <see cref="T:CommunityToolkit.Mvvm.Input.IRelayCommand"/> instance wrapping <see cref="M:GaokaoVolunteer.WPF.ViewModels.SettingsViewModel.SelectDatabase"/>.</summary>
+        </member>
+        <member name="F:GaokaoVolunteer.WPF.ViewModels.SettingsViewModel.clearCacheCommand">
+            <summary>The backing field for <see cref="P:GaokaoVolunteer.WPF.ViewModels.SettingsViewModel.ClearCacheCommand"/>.</summary>
+        </member>
+        <member name="P:GaokaoVolunteer.WPF.ViewModels.SettingsViewModel.ClearCacheCommand">
+            <summary>Gets an <see cref="T:CommunityToolkit.Mvvm.Input.IRelayCommand"/> instance wrapping <see cref="M:GaokaoVolunteer.WPF.ViewModels.SettingsViewModel.ClearCache"/>.</summary>
+        </member>
+        <member name="T:GaokaoVolunteer.WPF.ViewModels.VisualizationViewModel">
+            <summary>
+            数据可视化视图模型 - 分数分布图表、院校统计
+            </summary>
+            <inheritdoc/>
+            <inheritdoc/>
+            <inheritdoc/>
+        </member>
+        <member name="P:GaokaoVolunteer.WPF.ViewModels.VisualizationViewModel.XAxes">
+            <summary>
+            X轴配置
+            </summary>
+        </member>
+        <member name="P:GaokaoVolunteer.WPF.ViewModels.VisualizationViewModel.YAxes">
+            <summary>
+            Y轴配置
+            </summary>
+        </member>
+        <member name="F:GaokaoVolunteer.WPF.ViewModels.VisualizationViewModel._scoreDistributionSeries">
+            <summary>
+            分数分布系列数据
+            </summary>
+        </member>
+        <member name="F:GaokaoVolunteer.WPF.ViewModels.VisualizationViewModel._universityStatsSeries">
+            <summary>
+            院校统计系列数据
+            </summary>
+        </member>
+        <member name="M:GaokaoVolunteer.WPF.ViewModels.VisualizationViewModel.RefreshChart">
+            <summary>
+            刷新图表数据
+            </summary>
+        </member>
+        <member name="M:GaokaoVolunteer.WPF.ViewModels.VisualizationViewModel.ExportChart">
+            <summary>
+            导出图表（待实现）
+            </summary>
+        </member>
+        <member name="M:GaokaoVolunteer.WPF.ViewModels.VisualizationViewModel.LoadChartDataAsync">
+            <summary>
+            加载所有图表数据
+            </summary>
+        </member>
+        <member name="M:GaokaoVolunteer.WPF.ViewModels.VisualizationViewModel.LoadSubjectDataAsync(Microsoft.Data.Sqlite.SqliteConnection,System.String,System.String)">
+            <summary>
+            加载科类数据
+            </summary>
+        </member>
+        <member name="M:GaokaoVolunteer.WPF.ViewModels.VisualizationViewModel.LoadUniversityStatsAsync(Microsoft.Data.Sqlite.SqliteConnection)">
+            <summary>
+            加载院校统计数据
+            </summary>
+        </member>
+        <member name="M:GaokaoVolunteer.WPF.ViewModels.VisualizationViewModel.BuildScoreDistributionChart(System.Collections.Generic.List{System.ValueTuple{System.Int32,System.Int32}},System.Collections.Generic.List{System.ValueTuple{System.Int32,System.Int32}})">
+            <summary>
+            构建分数分布图表
+            </summary>
+        </member>
+        <member name="M:GaokaoVolunteer.WPF.ViewModels.VisualizationViewModel.BuildUniversityStatsPieChart(System.Collections.Generic.Dictionary{System.String,System.Int32})">
+            <summary>
+            构建院校统计饼图
+            </summary>
+        </member>
+        <member name="M:GaokaoVolunteer.WPF.ViewModels.VisualizationViewModel.CreateLineSeries(System.String,System.Int32[],SkiaSharp.SKColor)">
+            <summary>
+            创建折线系列
+            </summary>
+        </member>
+        <member name="P:GaokaoVolunteer.WPF.ViewModels.VisualizationViewModel.SelectedChartType">
+            <inheritdoc cref="F:GaokaoVolunteer.WPF.ViewModels.VisualizationViewModel._selectedChartType"/>
+        </member>
+        <member name="P:GaokaoVolunteer.WPF.ViewModels.VisualizationViewModel.SelectedProvince">
+            <inheritdoc cref="F:GaokaoVolunteer.WPF.ViewModels.VisualizationViewModel._selectedProvince"/>
+        </member>
+        <member name="P:GaokaoVolunteer.WPF.ViewModels.VisualizationViewModel.SelectedYear">
+            <inheritdoc cref="F:GaokaoVolunteer.WPF.ViewModels.VisualizationViewModel._selectedYear"/>
+        </member>
+        <member name="P:GaokaoVolunteer.WPF.ViewModels.VisualizationViewModel.StatusMessage">
+            <inheritdoc cref="F:GaokaoVolunteer.WPF.ViewModels.VisualizationViewModel._statusMessage"/>
+        </member>
+        <member name="P:GaokaoVolunteer.WPF.ViewModels.VisualizationViewModel.IsLoading">
+            <inheritdoc cref="F:GaokaoVolunteer.WPF.ViewModels.VisualizationViewModel._isLoading"/>
+        </member>
+        <member name="P:GaokaoVolunteer.WPF.ViewModels.VisualizationViewModel.ScoreDistributionSeries">
+            <inheritdoc cref="F:GaokaoVolunteer.WPF.ViewModels.VisualizationViewModel._scoreDistributionSeries"/>
+        </member>
+        <member name="P:GaokaoVolunteer.WPF.ViewModels.VisualizationViewModel.UniversityStatsSeries">
+            <inheritdoc cref="F:GaokaoVolunteer.WPF.ViewModels.VisualizationViewModel._universityStatsSeries"/>
+        </member>
+        <member name="F:GaokaoVolunteer.WPF.ViewModels.VisualizationViewModel.refreshChartCommand">
+            <summary>The backing field for <see cref="P:GaokaoVolunteer.WPF.ViewModels.VisualizationViewModel.RefreshChartCommand"/>.</summary>
+        </member>
+        <member name="P:GaokaoVolunteer.WPF.ViewModels.VisualizationViewModel.RefreshChartCommand">
+            <summary>Gets an <see cref="T:CommunityToolkit.Mvvm.Input.IAsyncRelayCommand"/> instance wrapping <see cref="M:GaokaoVolunteer.WPF.ViewModels.VisualizationViewModel.RefreshChart"/>.</summary>
+        </member>
+        <member name="F:GaokaoVolunteer.WPF.ViewModels.VisualizationViewModel.exportChartCommand">
+            <summary>The backing field for <see cref="P:GaokaoVolunteer.WPF.ViewModels.VisualizationViewModel.ExportChartCommand"/>.</summary>
+        </member>
+        <member name="P:GaokaoVolunteer.WPF.ViewModels.VisualizationViewModel.ExportChartCommand">
+            <summary>Gets an <see cref="T:CommunityToolkit.Mvvm.Input.IRelayCommand"/> instance wrapping <see cref="M:GaokaoVolunteer.WPF.ViewModels.VisualizationViewModel.ExportChart"/>.</summary>
+        </member>
+        <member name="T:GaokaoVolunteer.WPF.Views.AdvisorView">
+            <summary>
+            AdvisorView
+            </summary>
+        </member>
+        <member name="M:GaokaoVolunteer.WPF.Views.AdvisorView.InitializeComponent">
+            <summary>
+            InitializeComponent
+            </summary>
+        </member>
+        <member name="T:GaokaoVolunteer.WPF.Views.AnalysisResultWindow">
+            <summary>
+            AnalysisResultWindow
+            </summary>
+        </member>
+        <member name="M:GaokaoVolunteer.WPF.Views.AnalysisResultWindow.SetTitle(System.String)">
+            <summary>
+            设置窗口标题
+            </summary>
+        </member>
+        <member name="M:GaokaoVolunteer.WPF.Views.AnalysisResultWindow.SetContent(System.String)">
+            <summary>
+            设置分析内容
+            </summary>
+        </member>
+        <member name="M:GaokaoVolunteer.WPF.Views.AnalysisResultWindow.OnCopyClick(System.Object,System.Windows.RoutedEventArgs)">
+            <summary>
+            复制内容到剪贴板
+            </summary>
+        </member>
+        <member name="M:GaokaoVolunteer.WPF.Views.AnalysisResultWindow.OnCloseClick(System.Object,System.Windows.RoutedEventArgs)">
+            <summary>
+            关闭窗口
+            </summary>
+        </member>
+        <member name="M:GaokaoVolunteer.WPF.Views.AnalysisResultWindow.InitializeComponent">
+            <summary>
+            InitializeComponent
+            </summary>
+        </member>
+        <member name="T:GaokaoVolunteer.WPF.Views.DashboardView">
+            <summary>
+            DashboardView
+            </summary>
+        </member>
+        <member name="M:GaokaoVolunteer.WPF.Views.DashboardView.InitializeComponent">
+            <summary>
+            InitializeComponent
+            </summary>
+        </member>
+        <member name="T:GaokaoVolunteer.WPF.Views.DataAnalysisView">
+            <summary>
+            DataAnalysisView
+            </summary>
+        </member>
+        <member name="M:GaokaoVolunteer.WPF.Views.DataAnalysisView.InitializeComponent">
+            <summary>
+            InitializeComponent
+            </summary>
+        </member>
+        <member name="T:GaokaoVolunteer.WPF.Views.DataManagementView">
+            <summary>
+            DataManagementView
+            </summary>
+        </member>
+        <member name="M:GaokaoVolunteer.WPF.Views.DataManagementView.InitializeComponent">
+            <summary>
+            InitializeComponent
+            </summary>
+        </member>
+        <member name="T:GaokaoVolunteer.WPF.Views.RecommendationView">
+            <summary>
+            RecommendationView
+            </summary>
+        </member>
+        <member name="M:GaokaoVolunteer.WPF.Views.RecommendationView.InitializeComponent">
+            <summary>
+            InitializeComponent
+            </summary>
+        </member>
+        <member name="T:GaokaoVolunteer.WPF.Views.ScoreQueryView">
+            <summary>
+            ScoreQueryView
+            </summary>
+        </member>
+        <member name="M:GaokaoVolunteer.WPF.Views.ScoreQueryView.InitializeComponent">
+            <summary>
+            InitializeComponent
+            </summary>
+        </member>
+        <member name="T:GaokaoVolunteer.WPF.Views.SettingsView">
+            <summary>
+            SettingsView
+            </summary>
+        </member>
+        <member name="M:GaokaoVolunteer.WPF.Views.SettingsView.InitializeComponent">
+            <summary>
+            InitializeComponent
+            </summary>
+        </member>
+        <member name="T:GaokaoVolunteer.WPF.Views.VisualizationView">
+            <summary>
+            VisualizationView
+            </summary>
+        </member>
+        <member name="M:GaokaoVolunteer.WPF.Views.VisualizationView.InitializeComponent">
+            <summary>
+            InitializeComponent
+            </summary>
+        </member>
+        <member name="T:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs">
+            <summary>
+            A helper type providing cached, reusable <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instances
+            for all properties generated with <see cref="T:CommunityToolkit.Mvvm.ComponentModel.ObservablePropertyAttribute"/>.
+            </summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.Score">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "Score" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.Rank">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "Rank" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.SelectedSubject">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "SelectedSubject" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.SelectedProvince">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "SelectedProvince" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.SelectedMajorCategory">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "SelectedMajorCategory" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.SelectedCityPreference">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "SelectedCityPreference" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.SelectedRiskPreference">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "SelectedRiskPreference" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.Subjects">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "Subjects" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.Provinces">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "Provinces" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.MajorCategories">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "MajorCategories" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.CityPreferences">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "CityPreferences" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.RiskPreferences">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "RiskPreferences" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.Messages">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "Messages" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.UserInput">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "UserInput" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.IsProcessing">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "IsProcessing" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.UniversityCount">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "UniversityCount" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.MajorCount">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "MajorCount" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.StudentCount">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "StudentCount" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.PlanCount">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "PlanCount" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.PhysicsCount">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "PhysicsCount" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.HistoryCount">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "HistoryCount" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.PhysicsUniversityCount">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "PhysicsUniversityCount" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.HistoryUniversityCount">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "HistoryUniversityCount" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.AdmissionLineCount">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "AdmissionLineCount" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.RecentActivities">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "RecentActivities" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.StatusMessage">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "StatusMessage" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.IsLoading">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "IsLoading" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.ComparisonModes">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "ComparisonModes" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.SelectedComparisonMode">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "SelectedComparisonMode" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.AvailableYears">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "AvailableYears" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.SelectedYear">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "SelectedYear" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.SelectedSubjectType">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "SelectedSubjectType" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.SubjectTypes">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "SubjectTypes" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.ScoreDistributionSeries">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "ScoreDistributionSeries" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.AdmissionLineSeries">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "AdmissionLineSeries" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.YearComparisonSeries">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "YearComparisonSeries" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.UniversityTypeSeries">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "UniversityTypeSeries" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.ScoreSegmentTrendSeries">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "ScoreSegmentTrendSeries" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.TotalUniversities">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "TotalUniversities" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.TotalAdmissionLines">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "TotalAdmissionLines" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.AvgAdmissionScore">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "AvgAdmissionScore" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.MaxAdmissionScore">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "MaxAdmissionScore" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.MinAdmissionScore">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "MinAdmissionScore" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.AnalysisSummary">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "AnalysisSummary" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.ImportProgress">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "ImportProgress" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.ImportStatus">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "ImportStatus" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.UniversitiesCount">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "UniversitiesCount" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.ScoreSegmentsCount">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "ScoreSegmentsCount" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.PhysicsScoreSegmentsCount">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "PhysicsScoreSegmentsCount" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.HistoryScoreSegmentsCount">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "HistoryScoreSegmentsCount" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.IsImporting">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "IsImporting" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.CurrentView">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "CurrentView" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.CurrentUserName">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "CurrentUserName" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.IsDrawerOpen">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "IsDrawerOpen" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.IsGenerating">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "IsGenerating" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.Recommendations">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "Recommendations" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.RushUniversities">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "RushUniversities" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.StableUniversities">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "StableUniversities" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.SafeUniversities">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "SafeUniversities" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.CushionUniversities">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "CushionUniversities" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.SelectedComparisonYear">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "SelectedComparisonYear" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.ComparisonHint">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "ComparisonHint" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.ComparisonResults">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "ComparisonResults" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.ComparisonSummary">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "ComparisonSummary" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.IronRuleTip">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "IronRuleTip" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.PrecisionAnalysisResult">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "PrecisionAnalysisResult" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.RiskCheckResult">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "RiskCheckResult" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.IronRuleValidationResult">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "IronRuleValidationResult" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.SelectedTabIndex">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "SelectedTabIndex" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.QueryScore">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "QueryScore" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.QueryProvince">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "QueryProvince" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.QuerySubject">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "QuerySubject" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.CalculatedRank">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "CalculatedRank" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.SameScoreCount">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "SameScoreCount" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.RankStart">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "RankStart" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.RankEnd">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "RankEnd" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.RankPercentile">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "RankPercentile" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.TotalStudents">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "TotalStudents" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.LineDifference">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "LineDifference" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.ControlLine">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "ControlLine" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.ResultDescription">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "ResultDescription" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.ScoreSegments">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "ScoreSegments" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.IsQuerying">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "IsQuerying" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.DatabasePath">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "DatabasePath" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.PythonApiUrl">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "PythonApiUrl" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.AutoUpdate">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "AutoUpdate" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.Theme">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "Theme" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.ConnectionStatus">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "ConnectionStatus" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.DatabaseSize">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "DatabaseSize" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.IsInitialized">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "IsInitialized" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.SelectedChartType">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "SelectedChartType" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.UniversityStatsSeries">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "UniversityStatsSeries" generated properties.</summary>
+        </member>
+        <member name="T:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs">
+            <summary>
+            A helper type providing cached, reusable <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instances
+            for all properties generated with <see cref="T:CommunityToolkit.Mvvm.ComponentModel.ObservablePropertyAttribute"/>.
+            </summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.Score">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "Score" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.Rank">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "Rank" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.SelectedSubject">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "SelectedSubject" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.SelectedProvince">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "SelectedProvince" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.SelectedMajorCategory">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "SelectedMajorCategory" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.SelectedCityPreference">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "SelectedCityPreference" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.SelectedRiskPreference">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "SelectedRiskPreference" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.Subjects">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "Subjects" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.Provinces">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "Provinces" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.MajorCategories">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "MajorCategories" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.CityPreferences">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "CityPreferences" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.RiskPreferences">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "RiskPreferences" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.Messages">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "Messages" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.UserInput">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "UserInput" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.IsProcessing">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "IsProcessing" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.UniversityCount">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "UniversityCount" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.MajorCount">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "MajorCount" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.StudentCount">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "StudentCount" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.PlanCount">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "PlanCount" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.PhysicsCount">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "PhysicsCount" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.HistoryCount">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "HistoryCount" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.PhysicsUniversityCount">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "PhysicsUniversityCount" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.HistoryUniversityCount">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "HistoryUniversityCount" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.AdmissionLineCount">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "AdmissionLineCount" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.RecentActivities">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "RecentActivities" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.StatusMessage">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "StatusMessage" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.IsLoading">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "IsLoading" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.ComparisonModes">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "ComparisonModes" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.SelectedComparisonMode">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "SelectedComparisonMode" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.AvailableYears">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "AvailableYears" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.SelectedYear">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "SelectedYear" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.SelectedSubjectType">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "SelectedSubjectType" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.SubjectTypes">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "SubjectTypes" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.ScoreDistributionSeries">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "ScoreDistributionSeries" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.AdmissionLineSeries">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "AdmissionLineSeries" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.YearComparisonSeries">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "YearComparisonSeries" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.UniversityTypeSeries">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "UniversityTypeSeries" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.ScoreSegmentTrendSeries">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "ScoreSegmentTrendSeries" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.TotalUniversities">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "TotalUniversities" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.TotalAdmissionLines">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "TotalAdmissionLines" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.AvgAdmissionScore">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "AvgAdmissionScore" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.MaxAdmissionScore">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "MaxAdmissionScore" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.MinAdmissionScore">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "MinAdmissionScore" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.AnalysisSummary">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "AnalysisSummary" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.ImportProgress">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "ImportProgress" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.ImportStatus">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "ImportStatus" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.UniversitiesCount">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "UniversitiesCount" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.ScoreSegmentsCount">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "ScoreSegmentsCount" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.PhysicsScoreSegmentsCount">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "PhysicsScoreSegmentsCount" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.HistoryScoreSegmentsCount">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "HistoryScoreSegmentsCount" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.IsImporting">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "IsImporting" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.CurrentView">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "CurrentView" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.CurrentUserName">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "CurrentUserName" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.IsDrawerOpen">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "IsDrawerOpen" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.IsGenerating">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "IsGenerating" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.Recommendations">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "Recommendations" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.RushUniversities">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "RushUniversities" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.StableUniversities">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "StableUniversities" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.SafeUniversities">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "SafeUniversities" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.CushionUniversities">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "CushionUniversities" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.SelectedComparisonYear">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "SelectedComparisonYear" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.ComparisonHint">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "ComparisonHint" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.ComparisonResults">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "ComparisonResults" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.ComparisonSummary">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "ComparisonSummary" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.IronRuleTip">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "IronRuleTip" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.PrecisionAnalysisResult">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "PrecisionAnalysisResult" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.RiskCheckResult">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "RiskCheckResult" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.IronRuleValidationResult">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "IronRuleValidationResult" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.SelectedTabIndex">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "SelectedTabIndex" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.QueryScore">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "QueryScore" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.QueryProvince">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "QueryProvince" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.QuerySubject">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "QuerySubject" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.CalculatedRank">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "CalculatedRank" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.SameScoreCount">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "SameScoreCount" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.RankStart">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "RankStart" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.RankEnd">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "RankEnd" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.RankPercentile">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "RankPercentile" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.TotalStudents">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "TotalStudents" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.LineDifference">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "LineDifference" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.ControlLine">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "ControlLine" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.ResultDescription">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "ResultDescription" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.ScoreSegments">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "ScoreSegments" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.IsQuerying">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "IsQuerying" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.DatabasePath">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "DatabasePath" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.PythonApiUrl">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "PythonApiUrl" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.AutoUpdate">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "AutoUpdate" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.Theme">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "Theme" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.ConnectionStatus">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "ConnectionStatus" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.DatabaseSize">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "DatabaseSize" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.IsInitialized">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "IsInitialized" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.SelectedChartType">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "SelectedChartType" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.UniversityStatsSeries">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "UniversityStatsSeries" generated properties.</summary>
+        </member>
+        <member name="T:System.Text.RegularExpressions.Generated.MyRegex_0">
+            <summary>Custom <see cref="T:System.Text.RegularExpressions.Regex"/>-derived type for the MyRegex method.</summary>
+        </member>
+        <member name="F:System.Text.RegularExpressions.Generated.MyRegex_0.Instance">
+            <summary>Cached, thread-safe singleton instance.</summary>
+        </member>
+        <member name="M:System.Text.RegularExpressions.Generated.MyRegex_0.#ctor">
+            <summary>Initializes the instance.</summary>
+        </member>
+        <member name="T:System.Text.RegularExpressions.Generated.MyRegex_0.RunnerFactory">
+            <summary>Provides a factory for creating <see cref="T:System.Text.RegularExpressions.RegexRunner"/> instances to be used by methods on <see cref="T:System.Text.RegularExpressions.Regex"/>.</summary>
+        </member>
+        <member name="M:System.Text.RegularExpressions.Generated.MyRegex_0.RunnerFactory.CreateInstance">
+            <summary>Creates an instance of a <see cref="T:System.Text.RegularExpressions.RegexRunner"/> used by methods on <see cref="T:System.Text.RegularExpressions.Regex"/>.</summary>
+        </member>
+        <member name="T:System.Text.RegularExpressions.Generated.MyRegex_0.RunnerFactory.Runner">
+            <summary>Provides the runner that contains the custom logic implementing the specified regular expression.</summary>
+        </member>
+        <member name="M:System.Text.RegularExpressions.Generated.MyRegex_0.RunnerFactory.Runner.Scan(System.ReadOnlySpan{System.Char})">
+            <summary>Scan the <paramref name="inputSpan"/> starting from base.runtextstart for the next match.</summary>
+            <param name="inputSpan">The text being scanned by the regular expression.</param>
+        </member>
+        <member name="M:System.Text.RegularExpressions.Generated.MyRegex_0.RunnerFactory.Runner.TryFindNextPossibleStartingPosition(System.ReadOnlySpan{System.Char})">
+            <summary>Search <paramref name="inputSpan"/> starting from base.runtextpos for the next location a match could possibly start.</summary>
+            <param name="inputSpan">The text being scanned by the regular expression.</param>
+            <returns>true if a possible match was found; false if no more matches are possible.</returns>
+        </member>
+        <member name="M:System.Text.RegularExpressions.Generated.MyRegex_0.RunnerFactory.Runner.TryMatchAtCurrentPosition(System.ReadOnlySpan{System.Char})">
+            <summary>Determine whether <paramref name="inputSpan"/> at base.runtextpos is a match for the regular expression.</summary>
+            <param name="inputSpan">The text being scanned by the regular expression.</param>
+            <returns>true if the regular expression matches at the current position; otherwise, false.</returns>
+        </member>
+        <member name="T:System.Text.RegularExpressions.Generated.Utilities">
+            <summary>Helper methods used by generated <see cref="T:System.Text.RegularExpressions.Regex"/>-derived implementations.</summary>
+        </member>
+        <member name="F:System.Text.RegularExpressions.Generated.Utilities.s_defaultTimeout">
+            <summary>Default timeout value set in <see cref="T:System.AppContext"/>, or <see cref="F:System.Text.RegularExpressions.Regex.InfiniteMatchTimeout"/> if none was set.</summary>
+        </member>
+        <member name="F:System.Text.RegularExpressions.Generated.Utilities.s_hasTimeout">
+            <summary>Whether <see cref="F:System.Text.RegularExpressions.Generated.Utilities.s_defaultTimeout"/> is non-infinite.</summary>
+        </member>
+        <member name="M:System.Text.RegularExpressions.Generated.Utilities.IndexOfAnyDigit(System.ReadOnlySpan{System.Char})">
+            <summary>Finds the next index of any character that matches a Unicode digit.</summary>
+        </member>
+        <member name="F:System.Text.RegularExpressions.Generated.Utilities.s_asciiExceptDigits">
+            <summary>Supports searching for characters in or not in "\0\u0001\u0002\u0003\u0004\u0005\u0006\a\b\t\n\v\f\r\u000e\u000f\u0010\u0011\u0012\u0013\u0014\u0015\u0016\u0017\u0018\u0019\u001a\u001b\u001c\u001d\u001e\u001f !\"#$%&amp;'()*+,-./:;&lt;=&gt;?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~\u007f".</summary>
+        </member>
+    </members>
+</doc>

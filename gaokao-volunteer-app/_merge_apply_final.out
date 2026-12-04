@@ -1,0 +1,6 @@
+落点版本已同步: 3.13.76 -> 3.13.77
+补全产物 : 207.3 MB
+根主数据 : 206.7 MB
+✅ 已合并写入 D:\CodeArts\gz\gaokao-volunteer-app\builtin_data.json（207.3 MB），回读校验一致
+   基线备份: D:\CodeArts\gz\gaokao-volunteer-app\builtin_data_before_merge_20260923.json
+   补全产物保留: D:\CodeArts\gz\gaokao-volunteer-app\.gaokao-volunteer\builtin_data.json

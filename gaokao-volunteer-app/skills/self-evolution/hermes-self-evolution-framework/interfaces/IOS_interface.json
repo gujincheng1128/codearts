@@ -1,0 +1,134 @@
+{
+  "layer_name": "IOS (Intent Understanding System)",
+  "layer_id": "L2",
+  "description": "意图理解系统，负责意图理解、上下文感知、歧义消除",
+  "version": "2.0.0",
+  "created_at": "2026-06-05T12:23:00+08:00",
+  "updated_at": "2026-06-05T12:23:00+08:00",
+  
+  "input": {
+    "description": "标准化响应、上下文、用户历史",
+    "parameters": {
+      "standardized_response": {
+        "type": "string",
+        "required": true,
+        "description": "来自AROS的标准化响应"
+      },
+      "context": {
+        "type": "object",
+        "required": false,
+        "description": "对话上下文信息"
+      },
+      "user_history": {
+        "type": "array",
+        "required": false,
+        "description": "用户历史记录"
+      }
+    }
+  },
+  
+  "output": {
+    "description": "意图理解结果、上下文感知结果、下一步建议",
+    "parameters": {
+      "intent_understanding_result": {
+        "type": "object",
+        "required": true,
+        "description": "意图理解结果"
+      },
+      "context_awareness_result": {
+        "type": "object",
+        "required": true,
+        "description": "上下文感知结果"
+      },
+      "next_step_suggestion": {
+        "type": "string",
+        "required": false,
+        "description": "下一步建议"
+      }
+    }
+  },
+  
+  "trigger_conditions": {
+    "description": "AROS Layer处理完成后",
+    "rules": [
+      {
+        "condition": "AROS Layer完成处理",
+        "action": "激活IOS Layer"
+      }
+    ]
+  },
+  
+  "next_layer": {
+    "description": "EROS Layer或SCOS+TPOS Layer",
+    "layer_id": ["L3", "L4"],
+    "layer_name": ["EROS (Error Recovery System)", "SCOS+TPOS (Self-Correction & Thinking Process Optimization)"],
+    "condition": "根据问题类型决定"
+  },
+  
+  "dynamic_activation": {
+    "description": "所有任务都激活",
+    "activation_condition": "always",
+    "priority": "high"
+  },
+  
+  "performance_metrics": {
+    "description": "性能指标",
+    "metrics": [
+      {
+        "name": "意图理解准确率",
+        "formula": "正确理解的意图数 / 总意图数",
+        "target_value": 0.90,
+        "current_value": 0.85
+      },
+      {
+        "name": "上下文感知准确率",
+        "formula": "正确感知的上下文数 / 总上下文数",
+        "target_value": 0.88,
+        "current_value": 0.82
+      },
+      {
+        "name": "歧义消除成功率",
+        "formula": "成功消除歧义数 / 总歧义数",
+        "target_value": 0.85,
+        "current_value": 0.78
+      }
+    ]
+  },
+  
+  "error_handling": {
+    "description": "错误处理",
+    "error_types": [
+      {
+        "type": "意图不明确",
+        "handling_strategy": "请求用户澄清"
+      },
+      {
+        "type": "上下文缺失",
+        "handling_strategy": "请求提供更多上下文"
+      },
+      {
+        "type": "系统故障",
+        "handling_strategy": "记录错误，返回通用响应"
+      }
+    ]
+  },
+  
+  "examples": [
+    {
+      "input": "今天天气怎么样？",
+      "output": {
+        "intent_understanding_result": "查询天气",
+        "context_awareness_result": "当前时间：上午10点，地点：北京",
+        "next_step_suggestion": "调用天气查询工具"
+      }
+    },
+    {
+      "input": "为什么我的Python脚本运行很慢？",
+      "output": {
+        "intent_understanding_result": "性能分析",
+        "context_awareness_result": "用户提到Python脚本，可能涉及性能问题",
+        "next_step_suggestion": "启动性能分析流程"
+      }
+    }
+  ]
+}

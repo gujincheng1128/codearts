@@ -1,0 +1,15 @@
+{
+  "results": [
+    {
+      "task_index": 1,
+      "user_input": "帮我写一个 Python 快速排序函数",
+      "quality_score": 5.0,
+      "quality_grade": "D",
+      "trigger_should_evolve": false,
+      "trigger_priority": "NOT_TRIGGERED"
+    }
+  ],
+  "total_tasks": 1,
+  "total_time_ms": 162.996,
+  "timestamp": "2026-05-10T15:53:26.960366"
+}

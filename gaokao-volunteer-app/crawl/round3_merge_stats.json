@@ -1,0 +1,16 @@
+{
+  "official_added": 202,
+  "hits_added": 0,
+  "batch_filled": 883,
+  "score_filled": 35,
+  "per_cat": {
+    "物理类": {
+      "official_before": 3575,
+      "official_after": 3683
+    },
+    "历史类": {
+      "official_before": 2019,
+      "official_after": 2113
+    }
+  }
+}

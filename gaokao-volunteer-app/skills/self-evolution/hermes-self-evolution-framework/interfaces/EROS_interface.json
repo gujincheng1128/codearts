@@ -1,0 +1,137 @@
+{
+  "layer_name": "EROS (Error Recovery System)",
+  "layer_id": "L3",
+  "description": "错误恢复系统，负责错误检测、错误恢复、自我修复",
+  "version": "2.0.0",
+  "created_at": "2026-06-05T12:24:00+08:00",
+  "updated_at": "2026-06-05T12:24:00+08:00",
+  
+  "input": {
+    "description": "意图理解结果、上下文感知结果、系统状态",
+    "parameters": {
+      "intent_understanding_result": {
+        "type": "object",
+        "required": true,
+        "description": "来自IOS的意图理解结果"
+      },
+      "context_awareness_result": {
+        "type": "object",
+        "required": true,
+        "description": "来自IOS的上下文感知结果"
+      },
+      "system_status": {
+        "type": "object",
+        "required": false,
+        "description": "系统状态信息"
+      }
+    }
+  },
+  
+  "output": {
+    "description": "错误检测结果、错误恢复结果、自我修复结果",
+    "parameters": {
+      "error_detection_result": {
+        "type": "object",
+        "required": true,
+        "description": "错误检测结果"
+      },
+      "error_recovery_result": {
+        "type": "object",
+        "required": true,
+        "description": "错误恢复结果"
+      },
+      "self_healing_result": {
+        "type": "object",
+        "required": false,
+        "description": "自我修复结果"
+      }
+    }
+  },
+  
+  "trigger_conditions": {
+    "description": "IOS Layer处理完成后，或错误检测时",
+    "rules": [
+      {
+        "condition": "IOS Layer完成处理",
+        "action": "激活EROS Layer"
+      },
+      {
+        "condition": "检测到错误",
+        "action": "立即激活EROS Layer"
+      }
+    ]
+  },
+  
+  "next_layer": {
+    "description": "SCOS+TPOS Layer",
+    "layer_id": "L4",
+    "layer_name": "SCOS+TPOS (Self-Correction & Thinking Process Optimization)"
+  },
+  
+  "dynamic_activation": {
+    "description": "仅当检测到错误时激活",
+    "activation_condition": "error_detected",
+    "priority": "high"
+  },
+  
+  "performance_metrics": {
+    "description": "性能指标",
+    "metrics": [
+      {
+        "name": "错误检测准确率",
+        "formula": "正确检测的错误数 / 总错误数",
+        "target_value": 0.92,
+        "current_value": 0.88
+      },
+      {
+        "name": "错误恢复成功率",
+        "formula": "成功恢复的错误数 / 总错误数",
+        "target_value": 0.85,
+        "current_value": 0.80
+      },
+      {
+        "name": "自我修复成功率",
+        "formula": "成功自我修复的错误数 / 总错误数",
+        "target_value": 0.75,
+        "current_value": 0.70
+      }
+    ]
+  },
+  
+  "error_handling": {
+    "description": "错误处理",
+    "error_types": [
+      {
+        "type": "无法恢复的错误",
+        "handling_strategy": "记录错误，返回错误信息"
+      },
+      {
+        "type": "系统故障",
+        "handling_strategy": "尝试重启系统"
+      },
+      {
+        "type": "数据损坏",
+        "handling_strategy": "恢复备份数据"
+      }
+    ]
+  },
+  
+  "examples": [
+    {
+      "input": "检测到错误：API调用失败",
+      "output": {
+        "error_detection_result": "API调用失败",
+        "error_recovery_result": "重试API调用",
+        "self_healing_result": "API调用成功"
+      }
+    },
+    {
+      "input": "检测到错误：数据格式错误",
+      "output": {
+        "error_detection_result": "数据格式错误",
+        "error_recovery_result": "尝试修复数据格式",
+        "self_healing_result": "数据格式修复成功"
+      }
+    }
+  ]
+}

@@ -1,0 +1,1 @@
+{"version": "1.0.0", "started": "2026-11-17 11:50:33", "stages": {"load": {"status": "done", "at": "11:50:33"}, "compare": {"status": "done", "at": "11:50:33"}, "fuse": {"status": "done", "at": "11:50:33"}, "run": {"status": "in_progress", "at": "11:50:33"}}, "plan": "references\\unified-plan.md", "findings": [], "released": true, "released_at": "2026-11-17 11:50:34"}

@@ -1,0 +1,7 @@
+落点 version=3.13.76  权威 version=3.13.77  ← --apply 时自动同步
+补全产物 : 206.8 MB
+根主数据 : 206.7 MB
+[dry-run] 将把产物字节写入 D:\CodeArts\gz\gaokao-volunteer-app\builtin_data.json
+[dry-run] 将先备份基线为 D:\CodeArts\gz\gaokao-volunteer-app\builtin_data_before_merge_20260923.json
+[dry-run] 净增 +114,746 字节
+加 --apply 实际执行

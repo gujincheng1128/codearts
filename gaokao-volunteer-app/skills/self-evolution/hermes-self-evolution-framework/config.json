@@ -1,0 +1,95 @@
+{
+  "framework": {
+    "name": "Hermes Self-Evolution Framework",
+    "version": "1.0.0",
+    "author": "云 (OpenClaw Agent)",
+    "description": "整合AROS、IOS、EROS、SCOS、提升计划、ROS、KMOS、TPOS的完整自我进化体系"
+  },
+  "performance_data": {
+    "recording_threshold": 100,
+    "description": "当收集到多少条性能数据后，更新各个系统的文档并创建新版本"
+  },
+  "simplification_rules": {
+    "execution_time_threshold": 0.1,
+    "contribution_threshold": 0.05,
+    "description": "当某个步骤的执行时间 < 此阈值(秒)，且对最终结果的贡献度 < 此阈值，则被认为是冗余"
+  },
+  "systems": {
+    "aros": {
+      "enabled": true,
+      "description": "自适应响应操作系统",
+      "correction_formulas_count": 4,
+      "layers_count": 6
+    },
+    "ios": {
+      "enabled": true,
+      "description": "意图理解操作系统",
+      "correction_formulas_count": 4,
+      "modules_count": 6
+    },
+    "eros": {
+      "enabled": true,
+      "description": "错误恢复操作系统",
+      "correction_formulas_count": 5,
+      "modules_count": 7
+    },
+    "scos": {
+      "enabled": true,
+      "description": "自我批判操作系统",
+      "correction_formulas_count": 5,
+      "modules_count": 7
+    },
+    "improvement_plan": {
+      "enabled": true,
+      "description": "3个月提升计划",
+      "correction_formulas_count": 8,
+      "shortboards_count": 8
+    },
+    "ros": {
+      "enabled": true,
+      "description": "规则优化操作系统",
+      "correction_formulas_count": 3,
+      "modules_count": 3
+    },
+    "kmos": {
+      "enabled": true,
+      "description": "知识管理操作系统",
+      "correction_formulas_count": 4,
+      "layers_count": 4
+    },
+    "tpos": {
+      "enabled": true,
+      "description": "思考步骤优化操作系统",
+      "correction_formulas_count": 6,
+      "standard_steps_count": 6,
+      "simplification_rules_count": 3,
+      "strengthening_rules_count": 3
+    }
+  },
+  "version_targets": {
+    "v1.0": {
+      "avg_response_time_ms": 2500,
+      "avg_token_consumption": 500,
+      "reasoning_error_rate": 0.12,
+      "avg_user_satisfaction": 3.9
+    },
+    "v1.1": {
+      "avg_response_time_ms": 2000,
+      "avg_token_consumption": 400,
+      "reasoning_error_rate": 0.10,
+      "avg_user_satisfaction": 4.0
+    }
+  },
+  "file_paths": {
+    "workspace_dir": "D:\\AiSof\\Qclaw\\.openclaw\\workspace",
+    "skills_dir": "C:\\Users\\Administrator\\.agents\\skills",
+    "performance_data_json": "D:\\AiSof\\Qclaw\\.openclaw\\workspace\\performance_data.json",
+    "soul_md": "D:\\AiSof\\Qclaw\\.openclaw\\workspace\\SOUL.md",
+    "thinking_process_md": "D:\\AiSof\\Qclaw\\.openclaw\\workspace\\thinking_process.md"
+  },
+  "logging": {
+    "level": "INFO",
+    "file": "D:\\AiSof\\Qclaw\\.openclaw\\workspace\\hermes_self_evolution.log",
+    "description": "框架运行日志"
+  }
+}

@@ -1,0 +1,48 @@
+page { background-color: #F5F6F7; }
+.header { padding: 32rpx 24rpx 16rpx 24rpx; }
+.title { font-size: 30rpx; font-weight: 700; color: #1F2937; }
+.subtitle { font-size: 14px; color: #6B7280; margin-top: 6rpx; }
+
+.card { margin: 16rpx 24rpx; }
+.form { display: flex; flex-direction: column; gap: 14rpx; }
+.field { display: flex; flex-direction: column; gap: 6rpx; }
+.label { font-size: 13px; color: #6B7280; }
+.picker-box {
+  background: #FFFFFF; border: 1rpx solid #E5E7EB; border-radius: 8rpx;
+  padding: 16rpx; color: #1F2937; font-size: 15px;
+}
+.btn-primary { margin-top: 4rpx; height: 50rpx; }
+
+.result-card { margin-top: 16rpx; }
+.result-title { display: flex; align-items: center; justify-content: space-between; font-size: 16px; font-weight: 600; margin-bottom: 16rpx; color: #1F2937; }
+.mode-tag { font-size: 12px; padding: 1rpx 10rpx; border-radius: 999rpx; background: #E8F0FE; color: #1A56DB; }
+
+.tiers { display: flex; gap: 12rpx; margin-bottom: 16rpx; }
+.tier { flex: 1; background: #FFFFFF; border-radius: 12rpx; overflow: hidden; box-shadow: 0 1px 3px rgba(0,0,0,0.06); }
+.tier-head { padding: 12rpx; text-align: center; font-weight: 700; font-size: 15px; color: #FFFFFF; }
+.tier.rush .tier-head { background-color: #E74C3C; }
+.tier.stable .tier-head { background-color: #27AE60; }
+.tier.safe .tier-head { background-color: #2980B9; }
+.tier-count { opacity: 0.9; font-size: 12px; margin-left: 6rpx; }
+.tier-list { padding: 10rpx; display: flex; flex-direction: column; gap: 8rpx; }
+.school-card { background: #F5F6F7; border-radius: 8rpx; padding: 12rpx; }
+.school-name { font-size: 15px; font-weight: 600; color: #1F2937; margin-bottom: 2rpx; }
+.school-meta { font-size: 12px; color: #6B7280; margin-bottom: 8rpx; }
+.school-score { display: flex; gap: 16rpx; font-size: 12px; margin-bottom: 6rpx; }
+.school-score .label { color: #6B7280; }
+.school-score .value { color: #1F2937; font-weight: 700; margin-left: 2rpx; }
+.school-major { font-size: 12px; color: #1F2937; margin-bottom: 4rpx; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.school-diff { font-size: 11px; color: #6B7280; }
+
+.tier.rush .school-diff { color: #E74C3C; font-weight: 600; }
+.tier.stable .school-diff { color: #27AE60; font-weight: 600; }
+.tier.safe .school-diff { color: #2980B9; font-weight: 600; }
+
+.risks { margin-top: 12rpx; padding: 12rpx; background: #FEF3F2; border-left: 4rpx solid #E74C3C; border-radius: 8rpx; }
+.risk-label { font-size: 13px; font-weight: 600; color: #E74C3C; display: block; margin-bottom: 6rpx; }
+
+.err-card { margin-top: 16rpx; padding: 24rpx; text-align: center; }
+.err-label { font-size: 15px; font-weight: 600; color: #E74C3C; display: block; margin-bottom: 8rpx; }
+.err-msg { font-size: 13px; color: #6B7280; }
+
+.loading { padding: 40rpx; text-align: center; color: #6B7280; }

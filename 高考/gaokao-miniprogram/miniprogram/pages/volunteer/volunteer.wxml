@@ -1,0 +1,148 @@
+<!--pages/volunteer/volunteer.wxml-->
+<view class="container">
+  <!-- 志愿表统计 -->
+  <view class="card">
+    <view class="card-title">我的志愿表</view>
+    <view class="volunteer-stats">
+      <view class="stat-item">
+        <view class="stat-value">{{totalCount}}</view>
+        <view class="stat-label">已填志愿</view>
+      </view>
+      <view class="stat-item">
+        <view class="stat-value">{{remainingSlots}}</view>
+        <view class="stat-label">剩余名额</view>
+      </view>
+      <view class="stat-item">
+        <view class="stat-value">{{riskLevel}}</view>
+        <view class="stat-label">风险等级</view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 操作按钮 -->
+  <view class="card">
+    <view class="action-grid">
+      <view class="action-item" bindtap="clearAll">
+        <view class="action-icon">🗑️</view>
+        <view class="action-text">清空志愿</view>
+      </view>
+      <view class="action-item" bindtap="sortVolunteer">
+        <view class="action-icon">📊</view>
+        <view class="action-text">智能排序</view>
+      </view>
+      <view class="action-item" bindtap="exportVolunteer">
+        <view class="action-icon">📤</view>
+        <view class="action-text">导出志愿</view>
+      </view>
+      <view class="action-item" bindtap="shareVolunteer">
+        <view class="action-icon">🔗</view>
+        <view class="action-text">分享方案</view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 志愿列表 -->
+  <view class="card">
+    <view class="card-title">
+      志愿列表
+      <text class="count-badge">{{totalCount}}/40</text>
+    </view>
+
+    <view wx:if="{{volunteerList.length > 0}}">
+      <view class="volunteer-item" wx:for="{{volunteerList}}" wx:key="universityCode">
+        <view class="volunteer-order">{{item.order}}</view>
+        <view class="volunteer-content">
+          <view class="volunteer-header">
+            <view class="volunteer-name">{{item.universityName}}</view>
+            <van-tag 
+              type="{{item.level === '冲刺' ? 'danger' : item.level === '稳妥' ? 'primary' : 'success'}}"
+            >
+              {{item.level}}
+            </van-tag>
+          </view>
+          
+          <view class="volunteer-info">
+            <view>📍 {{item.province}} · {{item.city}}</view>
+            <view>📊 去年{{item.lastYearRank}}位 · {{item.lastYearScore}}分</view>
+            <view>🎯 录取概率 {{item.probability}}%</view>
+          </view>
+
+          <view class="progress-container">
+            <van-progress 
+              percentage="{{item.probability}}" 
+              stroke-width="8rpx"
+              color="{{item.level === '冲刺' ? '#F5222D' : item.level === '稳妥' ? '#1890FF' : '#52C41A'}}"
+            />
+          </view>
+        </view>
+
+        <view class="volunteer-actions">
+          <van-icon name="arrow-up" size="20" bindtap="moveUp" data-index="{{index}}" />
+          <van-icon name="arrow-down" size="20" bindtap="moveDown" data-index="{{index}}" />
+          <van-icon name="delete" size="20" color="#F5222D" bindtap="deleteItem" data-index="{{index}}" />
+        </view>
+      </view>
+    </view>
+
+    <!-- 空状态 -->
+    <view class="empty-container" wx:if="{{volunteerList.length === 0}}">
+      <view class="empty-icon">📝</view>
+      <view class="empty-text">暂无志愿</view>
+      <van-button type="primary" size="small" bindtap="goToRecommend">
+        去智能推荐
+      </van-button>
+    </view>
+  </view>
+
+  <!-- 风险评估 -->
+  <view class="card" wx:if="{{volunteerList.length > 0}}">
+    <view class="card-title">风险评估</view>
+    
+    <view class="risk-item">
+      <view class="risk-label">冲刺院校比例</view>
+      <view class="risk-value">{{rushPercent}}%</view>
+      <van-progress 
+        percentage="{{rushPercent}}" 
+        stroke-width="12rpx"
+        color="#F5222D"
+      />
+    </view>
+
+    <view class="risk-item">
+      <view class="risk-label">稳妥院校比例</view>
+      <view class="risk-value">{{stablePercent}}%</view>
+      <van-progress 
+        percentage="{{stablePercent}}" 
+        stroke-width="12rpx"
+        color="#1890FF"
+      />
+    </view>
+
+    <view class="risk-item">
+      <view class="risk-label">保底院校比例</view>
+      <view class="risk-value">{{safePercent}}%</view>
+      <van-progress 
+        percentage="{{safePercent}}" 
+        stroke-width="12rpx"
+        color="#52C41A"
+      />
+    </view>
+
+    <view class="risk-tips">
+      <van-notice-bar
+        left-icon="info"
+        text="{{riskTip}}"
+        background="#E6F7FF"
+        color="#1890FF"
+        wrapable
+      />
+    </view>
+  </view>
+
+  <!-- 提交按钮 -->
+  <view class="submit-section" wx:if="{{volunteerList.length > 0}}">
+    <van-button type="primary" block bindtap="submitVolunteer">
+      提交志愿表
+    </van-button>
+  </view>
+</view>

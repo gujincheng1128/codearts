@@ -1,0 +1,54 @@
+# archives / packages
+*.zip
+*.7z
+*.rar
+*.tar.gz
+*.msi
+
+# databases / binaries
+*.db
+*.exe
+*.dll
+*.pkg
+*.bin
+
+# builtin data snapshots
+builtin_data*.json
+.trash/
+.codegraph/
+
+# crawled data (large)
+**/crawl/plan2026/
+**/crawl/plan2026_matched.json
+
+# build artifacts
+**/dist/
+**/dist_win7/
+**/dist_win10_v3/
+**/build/
+**/out/
+**/publish-standalone/
+**/bin/
+**/obj/
+__pycache__/
+*.egg-info/
+**/node_modules/
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+
+# agent workspace data
+.arts/
+.codeartsdoer/
+.opencode/
+.security/
+.workbuddy/
+.gaokao-volunteer/
+temp/
+codearts/
+
+# IDE
+.idea/
+.vscode/

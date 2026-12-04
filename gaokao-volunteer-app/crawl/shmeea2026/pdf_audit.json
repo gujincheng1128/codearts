@@ -1,0 +1,42 @@
+{
+ "本科普通批": {
+  "label": "本科普通批",
+  "raw_rows": 1593,
+  "parsed": 1593,
+  "dropped": 0,
+  "dropped_samples": [],
+  "watermark_chars": 11200
+ },
+ "本科普通批Q组": {
+  "label": "本科普通批Q组",
+  "raw_rows": 225,
+  "parsed": 225,
+  "dropped": 0,
+  "dropped_samples": [],
+  "watermark_chars": 1920
+ },
+ "本科第一次征求": {
+  "label": "本科第一次征求",
+  "raw_rows": 64,
+  "parsed": 64,
+  "dropped": 0,
+  "dropped_samples": [],
+  "watermark_chars": 384
+ },
+ "本科第二次征求": {
+  "label": "本科第二次征求",
+  "raw_rows": 52,
+  "parsed": 52,
+  "dropped": 0,
+  "dropped_samples": [],
+  "watermark_chars": 384
+ },
+ "专科普通批": {
+  "label": "专科普通批",
+  "raw_rows": 88,
+  "parsed": 88,
+  "dropped": 0,
+  "dropped_samples": [],
+  "watermark_chars": 384
+ }
+}

@@ -1,0 +1,114 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites><testsuite name="pytest" errors="28" failures="0" skipped="0" tests="28" time="131.382" timestamp="2026-08-31T06:05:13.771453+08:00" hostname="FQ-VSKYRMJQKBFM"><testcase classname="" name="archive.test_all_apis" time="0.000"><error message="collection failure">C:\Users\Administrator\AppData\Local\Programs\Python\Python38\lib\site-packages\_pytest\python.py:493: in importtestmodule
+    mod = import_path(
+C:\Users\Administrator\AppData\Local\Programs\Python\Python38\lib\site-packages\_pytest\pathlib.py:587: in import_path
+    importlib.import_module(module_name)
+C:\Users\Administrator\AppData\Local\Programs\Python\Python38\lib\importlib\__init__.py:127: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+&lt;frozen importlib._bootstrap&gt;:1014: in _gcd_import
+    ???
+&lt;frozen importlib._bootstrap&gt;:991: in _find_and_load
+    ???
+&lt;frozen importlib._bootstrap&gt;:975: in _find_and_load_unlocked
+    ???
+&lt;frozen importlib._bootstrap&gt;:671: in _load_unlocked
+    ???
+C:\Users\Administrator\AppData\Local\Programs\Python\Python38\lib\site-packages\_pytest\assertion\rewrite.py:176: in exec_module
+    source_stat, co = _rewrite_test(fn, self.config)
+C:\Users\Administrator\AppData\Local\Programs\Python\Python38\lib\site-packages\_pytest\assertion\rewrite.py:356: in _rewrite_test
+    tree = ast.parse(source, filename=strfn)
+C:\Users\Administrator\AppData\Local\Programs\Python\Python38\lib\ast.py:47: in parse
+    return compile(source, filename, mode, flags,
+E     File "D:\CodeArts\gz\gaokao-volunteer-app\archive\test_all_apis.py", line 91
+E       print(f'  第一项: {json.dumps(data['data'][0], ensure_ascii=False)[:300]}')
+E                                        ^
+E   SyntaxError: invalid syntax</error></testcase><testcase classname="" name="archive.test_chsi_ajaxrs2" time="0.000"><error message="collection failure">E   urllib.error.HTTPError: HTTP Error 412: Precondition Failed</error></testcase><testcase classname="" name="archive.test_chsi_detail" time="0.000"><error message="collection failure">E   urllib.error.HTTPError: HTTP Error 412: Precondition Failed</error></testcase><testcase classname="" name="archive.test_chsi_js" time="0.000"><error message="collection failure">E   urllib.error.HTTPError: HTTP Error 412: Precondition Failed</error></testcase><testcase classname="" name="archive.test_chsi_js2" time="0.000"><error message="collection failure">E   urllib.error.HTTPError: HTTP Error 412: Precondition Failed</error></testcase><testcase classname="" name="archive.test_chsi_login2" time="0.000"><error message="collection failure">E   urllib.error.HTTPError: HTTP Error 412: Precondition Failed</error></testcase><testcase classname="" name="archive.test_chsi_session" time="0.000"><error message="collection failure">E   urllib.error.HTTPError: HTTP Error 412: Precondition Failed</error></testcase><testcase classname="" name="archive.test_output.txt" time="0.000"><error message="collection failure">E   UnicodeDecodeError: 'utf-8' codec can't decode byte 0xff in position 0: invalid start byte</error></testcase><testcase classname="" name="archive.test_selenium" time="0.000"><error message="collection failure">ImportError while importing test module 'D:\CodeArts\gz\gaokao-volunteer-app\archive\test_selenium.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+C:\Users\Administrator\AppData\Local\Programs\Python\Python38\lib\importlib\__init__.py:127: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+archive\test_selenium.py:2: in &lt;module&gt;
+    from selenium import webdriver
+E   ModuleNotFoundError: No module named 'selenium'</error></testcase><testcase classname="" name="archive.test_wait_retry" time="0.000"><error message="collection failure">E   ValueError: invalid literal for int() with base 10: '-q'</error></testcase><testcase classname="" name="skills.self-evolution.huxia-core.test_integration" time="0.000"><error message="collection failure">ImportError while importing test module 'D:\CodeArts\gz\gaokao-volunteer-app\skills\self-evolution\huxia-core\test_integration.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+C:\Users\Administrator\AppData\Local\Programs\Python\Python38\lib\importlib\__init__.py:127: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+skills\self-evolution\huxia-core\test_integration.py:32: in &lt;module&gt;
+    from core.vector_retriever import VectorRetriever, get_vector_retriever
+skills\self-evolution\huxia-core\core\vector_retriever.py:28: in &lt;module&gt;
+    import numpy as np
+E   ModuleNotFoundError: No module named 'numpy'</error></testcase><testcase classname="" name="skills.self-evolution.opencode-evolution-core.scripts.test_all" time="0.000"><error message="collection failure">E   ValueError: I/O operation on closed file.</error></testcase><testcase classname="" name="skills.self-evolution.opencode-self-evolution.test_all" time="0.000"><error message="collection failure">ImportError while importing test module 'D:\CodeArts\gz\gaokao-volunteer-app\skills\self-evolution\opencode-self-evolution\test_all.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+C:\Users\Administrator\AppData\Local\Programs\Python\Python38\lib\importlib\__init__.py:127: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+skills\self-evolution\opencode-self-evolution\test_all.py:30: in &lt;module&gt;
+    from core.workflow import WorkflowEngine, SceneType, ComplexityLevel
+E   ModuleNotFoundError: No module named 'core.workflow'</error></testcase><testcase classname="" name="skills.self-evolution.unified-evolution-skill.tests.test_memory" time="0.000"><error message="collection failure">import file mismatch:
+imported module 'test_memory' has this __file__ attribute:
+  D:\CodeArts\gz\gaokao-volunteer-app\skills\self-evolution\huxia-core\test_memory.py
+which is not the same as the test file we want to collect:
+  D:\CodeArts\gz\gaokao-volunteer-app\skills\self-evolution\unified-evolution-skill\tests\test_memory.py
+HINT: remove __pycache__ / .pyc files and/or use a unique basename for your test file modules</error></testcase><testcase classname="" name="skills.self-evolution.unified-evolution-skill.unified-evolution-skill.tests.test_corrector" time="0.000"><error message="collection failure">import file mismatch:
+imported module 'test_corrector' has this __file__ attribute:
+  D:\CodeArts\gz\gaokao-volunteer-app\skills\self-evolution\unified-evolution-skill\tests\test_corrector.py
+which is not the same as the test file we want to collect:
+  D:\CodeArts\gz\gaokao-volunteer-app\skills\self-evolution\unified-evolution-skill\unified-evolution-skill\tests\test_corrector.py
+HINT: remove __pycache__ / .pyc files and/or use a unique basename for your test file modules</error></testcase><testcase classname="" name="skills.self-evolution.unified-evolution-skill.unified-evolution-skill.tests.test_memory" time="0.000"><error message="collection failure">import file mismatch:
+imported module 'test_memory' has this __file__ attribute:
+  D:\CodeArts\gz\gaokao-volunteer-app\skills\self-evolution\huxia-core\test_memory.py
+which is not the same as the test file we want to collect:
+  D:\CodeArts\gz\gaokao-volunteer-app\skills\self-evolution\unified-evolution-skill\unified-evolution-skill\tests\test_memory.py
+HINT: remove __pycache__ / .pyc files and/or use a unique basename for your test file modules</error></testcase><testcase classname="" name="skills.self-evolution.unified-evolution-skill.unified-evolution-skill.tests.test_scorer" time="0.000"><error message="collection failure">import file mismatch:
+imported module 'test_scorer' has this __file__ attribute:
+  D:\CodeArts\gz\gaokao-volunteer-app\skills\self-evolution\unified-evolution-skill\tests\test_scorer.py
+which is not the same as the test file we want to collect:
+  D:\CodeArts\gz\gaokao-volunteer-app\skills\self-evolution\unified-evolution-skill\unified-evolution-skill\tests\test_scorer.py
+HINT: remove __pycache__ / .pyc files and/or use a unique basename for your test file modules</error></testcase><testcase classname="" name="skills.self-evolution.unified-evolution-skill.unified-evolution-skill.tests.test_trigger" time="0.000"><error message="collection failure">import file mismatch:
+imported module 'test_trigger' has this __file__ attribute:
+  D:\CodeArts\gz\gaokao-volunteer-app\skills\self-evolution\unified-evolution-skill\tests\test_trigger.py
+which is not the same as the test file we want to collect:
+  D:\CodeArts\gz\gaokao-volunteer-app\skills\self-evolution\unified-evolution-skill\unified-evolution-skill\tests\test_trigger.py
+HINT: remove __pycache__ / .pyc files and/or use a unique basename for your test file modules</error></testcase><testcase classname="" name="skills.self-evolution.unified-evolution-skill.unified-evolution-skill.tests.test_workflow" time="0.000"><error message="collection failure">import file mismatch:
+imported module 'test_workflow' has this __file__ attribute:
+  D:\CodeArts\gz\gaokao-volunteer-app\skills\self-evolution\unified-evolution-skill\tests\test_workflow.py
+which is not the same as the test file we want to collect:
+  D:\CodeArts\gz\gaokao-volunteer-app\skills\self-evolution\unified-evolution-skill\unified-evolution-skill\tests\test_workflow.py
+HINT: remove __pycache__ / .pyc files and/or use a unique basename for your test file modules</error></testcase><testcase classname="" name="skills.self-evolution.yun-super-evolution-agent.tests.test_agent_core" time="0.000"><error message="collection failure">ImportError while importing test module 'D:\CodeArts\gz\gaokao-volunteer-app\skills\self-evolution\yun-super-evolution-agent\tests\test_agent_core.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+C:\Users\Administrator\AppData\Local\Programs\Python\Python38\lib\importlib\__init__.py:127: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+skills\self-evolution\yun-super-evolution-agent\tests\test_agent_core.py:16: in &lt;module&gt;
+    from core.agent_core import SuperEvolutionAgent
+E   ModuleNotFoundError: No module named 'core.agent_core'</error></testcase><testcase classname="" name="skills.self-evolution.yun-super-evolution-agent.tests.test_corrector" time="0.000"><error message="collection failure">import file mismatch:
+imported module 'test_corrector' has this __file__ attribute:
+  D:\CodeArts\gz\gaokao-volunteer-app\skills\self-evolution\unified-evolution-skill\tests\test_corrector.py
+which is not the same as the test file we want to collect:
+  D:\CodeArts\gz\gaokao-volunteer-app\skills\self-evolution\yun-super-evolution-agent\tests\test_corrector.py
+HINT: remove __pycache__ / .pyc files and/or use a unique basename for your test file modules</error></testcase><testcase classname="" name="skills.self-evolution.yun-super-evolution-agent.tests.test_memory" time="0.000"><error message="collection failure">import file mismatch:
+imported module 'test_memory' has this __file__ attribute:
+  D:\CodeArts\gz\gaokao-volunteer-app\skills\self-evolution\huxia-core\test_memory.py
+which is not the same as the test file we want to collect:
+  D:\CodeArts\gz\gaokao-volunteer-app\skills\self-evolution\yun-super-evolution-agent\tests\test_memory.py
+HINT: remove __pycache__ / .pyc files and/or use a unique basename for your test file modules</error></testcase><testcase classname="" name="skills.self-evolution.yun-super-evolution-agent.tests.test_scorer" time="0.000"><error message="collection failure">import file mismatch:
+imported module 'test_scorer' has this __file__ attribute:
+  D:\CodeArts\gz\gaokao-volunteer-app\skills\self-evolution\unified-evolution-skill\tests\test_scorer.py
+which is not the same as the test file we want to collect:
+  D:\CodeArts\gz\gaokao-volunteer-app\skills\self-evolution\yun-super-evolution-agent\tests\test_scorer.py
+HINT: remove __pycache__ / .pyc files and/or use a unique basename for your test file modules</error></testcase><testcase classname="" name="skills.self-evolution.yun-super-evolution-agent.tests.test_trigger" time="0.000"><error message="collection failure">import file mismatch:
+imported module 'test_trigger' has this __file__ attribute:
+  D:\CodeArts\gz\gaokao-volunteer-app\skills\self-evolution\unified-evolution-skill\tests\test_trigger.py
+which is not the same as the test file we want to collect:
+  D:\CodeArts\gz\gaokao-volunteer-app\skills\self-evolution\yun-super-evolution-agent\tests\test_trigger.py
+HINT: remove __pycache__ / .pyc files and/or use a unique basename for your test file modules</error></testcase><testcase classname="" name="skills.self-evolution.yun-super-evolution-agent.tests.test_workflow" time="0.000"><error message="collection failure">import file mismatch:
+imported module 'test_workflow' has this __file__ attribute:
+  D:\CodeArts\gz\gaokao-volunteer-app\skills\self-evolution\unified-evolution-skill\tests\test_workflow.py
+which is not the same as the test file we want to collect:
+  D:\CodeArts\gz\gaokao-volunteer-app\skills\self-evolution\yun-super-evolution-agent\tests\test_workflow.py
+HINT: remove __pycache__ / .pyc files and/or use a unique basename for your test file modules</error></testcase><testcase classname="" name="test_api" time="0.000"><error message="collection failure">import file mismatch:
+imported module 'test_api' has this __file__ attribute:
+  D:\CodeArts\gz\gaokao-volunteer-app\archive\test_api.py
+which is not the same as the test file we want to collect:
+  D:\CodeArts\gz\gaokao-volunteer-app\test_api.py
+HINT: remove __pycache__ / .pyc files and/or use a unique basename for your test file modules</error></testcase><testcase classname="" name="test_block" time="0.000"><error message="collection failure">E   ValueError: I/O operation on closed file.</error></testcase><testcase classname="" name="test_eol_school" time="0.000"><error message="collection failure">E   ValueError: I/O operation on closed file.</error></testcase></testsuite></testsuites>

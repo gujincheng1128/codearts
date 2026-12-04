@@ -1,0 +1,20 @@
+{
+ "tg_name_normalized": 66,
+ "mt_name_normalized": 48,
+ "mt_name_repaired": 19,
+ "mt_reassigned": 19,
+ "mt_garbage_dropped": 0,
+ "version_before": "3.13.42",
+ "after": {
+  "tg": {
+   "物理类": 7393,
+   "历史类": 3689
+  },
+  "mt": {
+   "物理类": 21545,
+   "历史类": 9490
+  },
+  "tg_total": 11082,
+  "mt_total": 31035
+ }
+}

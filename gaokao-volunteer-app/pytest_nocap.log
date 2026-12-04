@@ -1,0 +1,1608 @@
+FAIL: https://m.gaokao.cn/api/v/school/scoreline?school_id=140&pro - list index out of range
+FAIL: https://m.gaokao.cn/api/v/school/majorScoreline?school_id=14 - list index out of range
+FAIL: /www/2.0/school/140/scoreline.json - HTTP Error 404: Not Found
+OK: /www/2.0/school/140/info.json
+  Keys: ['code', 'message', 'data', 'md5', 'time']
+FAIL: /www/2.0/school/140/proscore/23.json - HTTP Error 404: Not Found
+Status: 503
+Content-Type: text/html
+Body (first 500): <!DOCTYPE HTML PUBLIC "-//IETF//DTD HTML 2.0//EN">
+<html>
+<head><title>503 Service Temporarily Unavailable</title></head>
+<body>
+<center><h1>503 Service Temporarily Unavailable</h1></center>
+<hr><center>tengine</center>
+</body>
+</html>
+
+Parse error: Expecting value: line 1 column 1 (char 0)
+=== 测试 chsi AJAX 接口 ===
+
+GET https://gaokao.chsi.com.cn/zyck/ajaxRs
+  status=400, ct=text/html, len=6250
+
+GET https://gaokao.chsi.com.cn/wap/sch/scorelist
+  status=412, ct=text/html; charset=utf-8, len=3297
+
+GET https://gaokao.chsi.com.cn/wap/sch/zyk/view?schId=734
+  status=412, ct=text/html; charset=utf-8, len=3329
+
+
+=== 测试 chsi POST 接口 ===
+POST ajaxRs: status=400, len=6196
+
+
+=== 测试录取结果公示 ===
+listlqjggs: status=412, len=3360
+
+
+=== 测试 gk100.com ===
+gk100: status=200, len=43198
+code: 0000
+API available! numFound: 10000
+[06:02:16] score_special(河北2024物理): code=0000
+[06:02:18] school_list(北京): code=0000
+[06:02:20] school_detail(清华): code=1064
+[06:02:22] score_province(北京2024): code=0000
+[06:02:24] score_special(西藏2024理科): code=0000
+[06:02:27] score_special(北京2020物理): code=0000
+=== Test 1: 黑龙江 2024 物理类 ===
+OK! total=10000, items=20
+  First: 清华大学 - 计算机类（包含计算机科学与技术、计算机科学与技术（计算机科学实验班）） min=721
+
+=== Test 2: 河北 2024 物理类 ===
+OK! total=10000
+
+=== Test 3: 山西 2024 理科 ===
+OK! total=10000
+Test1 OK! total=10000
+Test2 OK! total=10000
+Test3 OK! code=0000
+Test4 error: 'str' object has no attribute 'get'
+测试2024年:
+2024年数据:
+  code: 0000
+  message: 成功---success
+  total: None
+
+测试2025年:
+2025年数据:
+  code: 0000
+  message: 成功---success
+  total: None
+Test 1: Different Origin/Referer
+  Origin=https://www.eol.cn: code=0000
+  Origin=https://gkcx.eol.cn: code=0000
+  Origin=https://gaokao.eol.cn: code=0000
+
+Test 2: Mobile User-Agent
+  UA=Mozilla/5.0 (iPhone; CPU iPhon: code=0000
+  UA=Mozilla/5.0 (Linux; Android 13: code=0000
+
+Test 3: With login token
+  Login: code=1062
+
+Test 4: Different API format
+  code=0000
+  code=0000
+Error: HTTP Error 412: Precondition Failed
+
+--- Test 1: {"entityName": "xxkcscore", "schId": "31", "provinceId": "23", "kldm": "1", "yea ---
+FAIL test_1: HTTP Error 400: Bad Request
+
+--- Test 2: {"entityName": "xxkcscore", "schId": "31", "provinceId": "23", "kldm": "1"} ---
+FAIL test_2: HTTP Error 400: Bad Request
+
+--- Test 3: {"entityName": "schscore", "schId": "31", "provinceId": "23", "year": "2024"} ---
+FAIL test_3: HTTP Error 400: Bad Request
+
+--- Test 4: {"entityName": "schoolScore", "schoolId": "31", "provinceId": "23"} ---
+FAIL test_4: HTTP Error 400: Bad Request
+
+--- Test 5: {"entityName": "xxkcscore"} ---
+FAIL test_5: HTTP Error 400: Bad Request
+Step 1: Get schInfoId for 中央财经大学(schId=31)
+  Error: HTTP Error 412: Precondition Failed
+
+Step 2: Test /zyck/ajaxRs API
+  2024 物理类: Error HTTP Error 400: Bad Request
+  2024 历史类: Error HTTP Error 400: Bad Request
+
+Step 3: Try different province IDs
+  北京(11): Error HTTP Error 400: Bad Request
+  江苏(32): Error HTTP Error 400: Bad Request
+  广东(44): Error HTTP Error 400: Bad Request
+FAIL test 1: HTTP 400
+  body: <!DOCTYPE html>
+<html>
+    <head>
+        <meta charset="UTF-8">
+        <meta http-equiv="X-UA-Compatible" content="IE=Edge,chrome=1">
+        <meta name="viewport" content="width=device-width,u
+FAIL test 2: HTTP 400
+  body: <!DOCTYPE html>
+<html>
+    <head>
+        <meta charset="UTF-8">
+        <meta http-equiv="X-UA-Compatible" content="IE=Edge,chrome=1">
+        <meta name="viewport" content="width=device-width,u
+FAIL test 3: HTTP 400
+  body: <!DOCTYPE html>
+<html>
+    <head>
+        <meta charset="UTF-8">
+        <meta http-equiv="X-UA-Compatible" content="IE=Edge,chrome=1">
+        <meta name="viewport" content="width=device-width,u
+FAIL test 4: HTTP 400
+  body: <!DOCTYPE html>
+<html>
+    <head>
+        <meta charset="UTF-8">
+        <meta http-equiv="X-UA-Compatible" content="IE=Edge,chrome=1">
+        <meta name="viewport" content="width=device-width,u
+FAIL test 5: HTTP 400
+  body: <!DOCTYPE html>
+<html>
+    <head>
+        <meta charset="UTF-8">
+        <meta http-equiv="X-UA-Compatible" content="IE=Edge,chrome=1">
+        <meta name="viewport" content="width=device-width,u
+FAIL test 6: HTTP 400
+  body: <!DOCTYPE html>
+<html>
+    <head>
+        <meta charset="UTF-8">
+        <meta http-equiv="X-UA-Compatible" content="IE=Edge,chrome=1">
+        <meta name="viewport" content="width=device-width,u
+FAIL test 7: HTTP 400
+  body: <!DOCTYPE html>
+<html>
+    <head>
+        <meta charset="UTF-8">
+        <meta http-equiv="X-UA-Compatible" content="IE=Edge,chrome=1">
+        <meta name="viewport" content="width=device-width,u
+=== 访问zyck获取cookie ===
+  ERROR: HTTP Error 412: Precondition Failed
+
+=== 测试ajaxRs ===
+  [schId=31&provinceId=23&year=2024&type=schoolScore] => ERROR: HTTP Error 400: Bad Request
+  [schId=31&provinceId=23&year=2024&type=specialScore] => ERROR: HTTP Error 400: Bad Request
+  [schId=99617216&provinceId=23&year=2024&type=school] => ERROR: HTTP Error 400: Bad Request
+  [schId=31&provinceId=23&type=schoolScore] => ERROR: HTTP Error 400: Bad Request
+
+=== 测试zyck/stu/ ===
+  ERROR: HTTP Error 412: Precondition Failed
+
+=== 测试zyck/zyqj/rszy ===
+  ERROR: HTTP Error 412: Precondition Failed
+=== Step 1: 获取cookies ===
+  错误: HTTP Error 412: Precondition Failed
+
+=== Step 2: ajaxRs (带cookies) ===
+  HTTP 400: <!DOCTYPE html>
+<html>
+    <head>
+        <meta charset="UTF-8">
+        <meta http-equiv="X-UA-Compatible" content="IE=Edge,chrome=1">
+        <meta name="viewport" content="width=device-width,u
+
+=== Step 3: ajaxRs specialScore (带cookies) ===
+  HTTP 400: <!DOCTYPE html>
+<html>
+    <head>
+        <meta charset="UTF-8">
+        <meta http-equiv="X-UA-Compatible" content="IE=Edge,chrome=1">
+        <meta name="viewport" content="width=device-width,u
+=== 搜索北京大学获取schId ===
+  ERROR: HTTP Error 412: Precondition Failed
+
+=== 测试院校详情页 ===
+  ERROR: HTTP Error 412: Precondition Failed
+
+=== 测试zyck志愿参考 ===
+  ERROR: HTTP Error 412: Precondition Failed
+
+=== 测试zsgs录取分数API ===
+  getDtlList.do?schId=31&provinceId=23&kld: ERROR HTTP Error 412: Precondition Failed
+  getList.do?schId=31&provinceId=23: ERROR HTTP Error 412: Precondition Failed
+
+=== 测试wap端点 ===
+  score/31: ERROR HTTP Error 412: Precondition Failed
+  scorelist/31: ERROR HTTP Error 412: Precondition Failed
+  fsx/31: ERROR HTTP Error 412: Precondition Failed
+  luqu/31: ERROR HTTP Error 412: Precondition Failed
+  schinfo/31: ERROR HTTP Error 412: Precondition Failed
+  search?yxmc=%E5%8C%97%E4%BA%AC: ERROR HTTP Error 412: Precondition Failed
+=== Step 1: 获取登录token ===
+  lt: LT-4731683-B2BhGdbdGzX4CqFd0s9c1EFMAz0UAg-cas...
+  execution: 168c71cf-abe7-41de-afc7-420b27558ac6_ZXlKaGJHY2lPa...
+
+=== Step 2: 登录 ===
+  重定向到: https://account.chsi.com.cn/account/accountroadmap.action
+
+=== Step 3: 检查cookies ===
+  acw_tc=781bad5617881274506814138e00ae... domain=account.chsi.com.cn
+  aliyungf_tc=8888bdb0573a82608fca8345530493... domain=account.chsi.com.cn
+  CASPRIVACY=... domain=account.chsi.com.cn
+  CASTGC=eyJhbGciOiJIUzUxMiJ9.WlhsS2FHS... domain=account.chsi.com.cn
+  CHSICC_CLIENTFLAGPASSPORT=4b465435613d620b757cd767836ea4... domain=account.chsi.com.cn
+  JSESSIONID=FF0C00EC5026BCF8FD747F61DBF6F8... domain=account.chsi.com.cn
+
+=== Step 4: 访问zyck ===
+  ERROR: HTTP Error 412: Precondition Failed
+
+=== Step 5: 测试ajaxRs ===
+  ERROR: HTTP Error 400: Bad Request
+=== 登录 ===
+  登录重定向: 302 -> https://account.chsi.com.cn/account/accountroadmap.action
+
+=== 访问zyck/stu ===
+  ERROR: HTTP Error 412: Precondition Failed
+
+=== 测试ajaxRs (更多参数) ===
+=== wap/sch/schinfo ===
+[schinfo-31] ERROR: HTTP Error 412: Precondition Failed
+
+=== wap/sch/search ===
+[search] ERROR: HTTP Error 412: Precondition Failed
+
+=== 院校详情页分数线 ===
+[score-tab] ERROR: HTTP Error 412: Precondition Failed
+
+=== 招生章程 ===
+[zszc] ERROR: HTTP Error 412: Precondition Failed
+
+=== 批次线 ===
+[pcx] ERROR: HTTP Error 412: Precondition Failed
+
+=== 成绩查询 ===
+[cjcx] ERROR: HTTP Error 412: Precondition Failed
+
+=== 其他/sch/页面 ===
+[schId-31,categoryId-62490,mind] ERROR: HTTP Error 412: Precondition Failed
+[schId-31,categoryId-62494,mind] ERROR: HTTP Error 412: Precondition Failed
+Step 1: Visit zyck page
+1. 调用 curl.exe...
+   returncode: 0
+   stderr: 
+2. 检查文件...
+   exists: True
+   size: 9186
+   code: 0000
+   message: 成功---success
+   numFound: 10000
+   items: 10
+   first: 清华大学 - 工科试验班（自强书院）（包含交叉工程（等专业））
+3. 完成
+code: 0000
+numFound: 10000
+items on page 1: 20
+first item: {"average": "-", "doublehigh": 0, "dual_class_name": "", "first_km": 70000, "id": "gkspecialscore20252697753", "info": "（自强书院）（包含交叉工程（等专业））", "is_score_range": 2, "is_top": 2, "level2_name": "--", "level3_name": "--", "local_batch_name": "本科批", "local_province_name": "黑龙江", "local_type_name": "物理类",
+OK /api/school/score?school_id=1&province=23&year=2024
+  non-json: <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Conten
+OK /api/v1/school/scoreline?school_id=1&province=23
+  non-json: <!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="gb2312">
+<title>404-高考网</title>
+<script type="text/javascript" src="https://atth.jzb.com/jQuery.js"></script>
+<style type="text/css">
+
+ht
+OK /api/school/1/score?province=23
+  non-json: <!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="gb2312">
+<title>404-高考网</title>
+<script type="text/javascript" src="https://atth.jzb.com/jQuery.js"></script>
+<style type="text/css">
+
+ht
+gaokao.eol.cn: status=200
+Login response: code=1062
+Login failed: {"code": "1062", "message": "域名(apicenter)未上线", "data": "", "location": "", "encrydata": ""}
+Error: HTTP Error 404: Not Found
+var schobj = {
+	init:function(){
+
+	},
+	// 搜索
+	searchs:function(obj){
+		$(obj).addClass('active').siblings().removeClass('active');
+		var data = {};
+		data.sch_province = parseInt($('div[name="sch_province"] a[class="active"]').attr('v'));
+		data.sch_cate = parseInt($('div[name="sch_cate"] a[class="active"]').attr('v'));
+		data.is_985 = $('div[name="sch_level"] a[name="is_985"]').hasClass('active')?1:0;
+		data.is_211 = $('div[name="sch_level"] a[name="is_211"]').hasClass('active')?1:0;
+		data.is_syl = $('div[name="sch_level"] a[name="is_syl"]').hasClass('active')?1:0;
+		data.is_public = $('div[name="sch_level"] a[name="is_public"]').hasClass('active')?1:0;
+		data.is_private = $('div[name="sch_level"] a[name="is_private"]').hasClass('active')?1:0;
+		data.is_other = $('div[name="sch_level"] a[name="is_other"]').hasClass('active')?1:0;
+		data.is_ben = $('div[name="sch_level"] a[name="is_ben"]').hasClass('active')?1:0;
+		data.is_zhuan = $('div[name="sch_level"] a[name="is_zhuan"]').hasClass('active')?1:0;
+		data.wd = $.trim($('input[name="wd"]').val());
+		
+		var url = '/index/school/index.html';
+		var param = '';
+		if(data.sch_province>0){
+			param += '&province='+data.sch_province;
+		}
+		if(data.sch_cate>0){
+			param += '&sch_cate='+data.sch_cate;
+		}
+		if(data.is_985==1){
+			param += '&is_985='+data.is_985;
+		}
+		if(data.is_211==1){
+			param += '&is_211='+data.is_211;
+		}
+		if(data.is_syl==1){
+			param += '&is_syl='+data.is_syl;
+		}
+		if(data.is_public==1){
+			param += '&is_public='+data.is_public;
+		}
+		if(data.is_private==1){
+			param += '&is_private='+data.is_private;
+		}
+		if(data.is_other==1){
+			param += '&is_other='+data.is_other;
+		}
+		if(data.is_ben==1){
+			param += '&is_ben='+data.is_ben;
+		}
+		if(data.is_zhuan==1){
+			param += '&is_zhuan='+data.is_zhuan;
+		}
+		if(data.wd.length>0){
+			param += '&wd='+data.wd;
+		}
+		if(param.length>0){
+			url += '?'+param;
+			url = url.replace('?&','?');
+		}
+		window.location.href = url;
+	},
+	onfocus:function(obj){
+		$(obj).parent('div[class="search"]').css('border-color','#ff6345').css('border-right','none');
+	},
+	onblur:function(obj){
+		$(obj).parent('div[class="search"]').css('border-color','#d3d4d6').css('border-right','none');
+	},
+	oninput:function(obj){
+		return;
+		var wd = $.trim($(obj).val());
+		if(wd.length==0){
+			return;
+		}
+		$.post('/index/school/loadschs',{wd:wd},function(res){
+			if(res.code>0){
+				return layer.alert(res.msg,{icon:0});
+			}
+
+		},'json');
+	},
+}
+School list:
+Total: 3036
+Page: 1
+Found 10 schools
+First school: {"kzy_code": 70703, "title": "清华大学", "province": 11, "cate_id": 2, "is_ben": 1, "is_985": 1, "is_211": 1, "is_syl": 1, "edu_type": 2, "rank": 1}
+
+Getting detail for kzy_code=70703...
+School name: 清华大学
+Colleges: ['建筑学院', '经济管理学院', '土木水利学院', '公共管理学院', '环境学院', '马克思主义学院', '人文学院', '机械工程学院', '社会科学学院', '航天航空学院', '信息科学技术学院', '法学院', '新闻与传播学院', '材料学院', '电机工程与应用电子技术系', '工程物理系', '化学工程系', '数学科学系', '物理系', '化学系', '生命科学学院', '医学院', '新雅书院', '致理书院', '药学院', '日新书院', '探微书院', '行健书院', '求真书院', '为先书院']
+  建筑学院: 4 majors
+    - None
+    - None
+    - None
+    - None
+  经济管理学院: 6 majors
+    - None
+    - None
+    - None
+    - None
+    - None
+  土木水利学院: 6 majors
+    - None
+    - None
+    - None
+    - None
+    - None
+Full detail response:
+{
+  "code": 0,
+  "data": {
+    "sch": {
+      "kzy_code": 70703,
+      "title": "清华大学",
+      "province": 11,
+      "city": 110108,
+      "rank": 1,
+      "cate_id": 2,
+      "manager": "教育部",
+      "is_ben": 1,
+      "is_985": 1,
+      "is_211": 1,
+      "is_syl": 1,
+      "edu_type": 2,
+      "level": "985,211,双一流,101计划,研究生院(部),保研,国重点,部委院校,省部共建,C9,硕博点,电气五虎,机械五虎,建筑老八校,中管高校,中央高校,国家示范性微电子学院",
+      "cengci": "世界一流大学",
+      "province_title": "北京",
+      "city_title": "海淀区",
+      "cate_title": "综合",
+      "edu_type_title": "公办"
+    },
+    "sch_ext": {
+      "kzy_code": 70703,
+      "create_year": "1911",
+      "shuo_num": 68,
+      "bo_num": 64,
+      "address": "北京市海淀区双清路30号",
+      "descs": "<p>清华大学的前身清华学堂始建于1911年，1912年更名为清华学校。1928年更名为国立清华大学。1937年抗日战争全面爆发后南迁长沙，与北京大学、南开大学组建国立长沙临时大学，1938年迁至昆明改名为国立西南联合大学。1946年迁回清华园，设有文、法、理、工、农等5个学院、26个系。</p><p>2020年-成立万科公共卫生与健康学院、致理书院、日新书院、未央书院、探微书院、行健书院</p>",
+      "zs_tel": [
+        "010-62770334",
+        "62782051"
+      ],
+      "contents": "清华大学的前身清华学堂始建于1911年，1912年更名为清华学校。1928年更名为国立清华大学。1937年抗日战争全面爆发后南迁长沙，与北京大学、南开大学组建国立长沙临时大学，1938年迁至昆明改名为国立西南联合大学。1946年迁回清华园，设有文、法、理、工、农等5个学院、26个系。\n1952年全国高等学校院系调整后，清华大学成为一所多科性工业大学，重点为国家培养工程技术人才，被誉为“红色工程师的摇篮”。改革开放以来，清华大学逐步确立了建设世界一流大学的长远目标，进入了蓬勃发展的新时期。学校先后恢复或新建了理科、文科、医学学科和经济管理学科，并成立了研究生院和继续教育学院。1999年，中央工艺美术学院并入，成立清华大学美术学院。2012年，中国人民银行研究生部并入，成为清华大学五道口金融学院。在国家和社会的大力支持下，通过实施“211工程”“985工程”，开展“双一流”建设，清华大学在人才培养、科学研究、社会服务、文化传承创新、国际合作交流等方面都取得了长足进展。目前，清华大学共设32个学院、54个系、12个书院，已成为一所设有理学、工学、文学、艺术学、历史学、哲学、经济学、管理学、法学、教育学、医学和交叉学科等12个学科门类的综合性、研究型、开放式大学。\n面向未来，清华大学将秉持“自强不息、厚德载物”的校训和“行胜于言”的校风，坚持“中西融会、古今贯通、文理渗透”的办学风格和“又红又专、全面发展”的培养特色，弘扬“爱国奉献、追求卓越”传统和“人文日新”精神，以习近平新时代中国特色社会主义思想为指引，坚持把立德树人作为根本任务，把服务国家作为最高追求，把学科建设作为发展根基，把深化改革作为强大动力，把加强党的建设作为坚强保证，开拓中国特色世界一流大学高质量发展新局面，奋力迈向世界一流大学前列，努力为国家发展、人民幸福、人类文明进步作出新的更大的贡献。\n大事记\n1911年-清华学堂成立\n1912年-更名为清华学校\n1925年-设立大学部，开办国学研究院\n1928年-更名为国立清华大学\n1929年-设文学院、理学院、法学院\n1932年-设工学院\n1933年-开始招考留美公费生\n1937年-组建国立长沙临时大学\n1938年-长沙临时大学迁到昆明更名国立西南联合大学\n1946年-在清华园复员开学 设农学院\n1952年-成为多科性工业大学\n1970年-招收工农兵学员\n1977年-恢复高考招生\n1984年-设立研究生院，成立经济管理学院\n1985年-复建理学院，建立继续教育学院\n1988年-成立建筑学院\n1993年-成立人文社会科学学院\n1994年-成立信息科学技术学院\n1996年-成立机械工程学院\n1999年-复建法学院，中央工艺美术学院并入成立清华大学美术学院\n2000年-成立土木水利学院、公共管理学院\n2001年-成立医学院、软件学院\n2002年-成立新闻与传播学院\n2003年-401医院和402医院并入清华大学成为附属医院（华信医院和玉泉医院）\n2004年-成立航天航空学院\n2006年-中国协和医科大学更名为北京协和医学院－清华大学医学部\n2008年-成立马克思主义学院\n2009年-成立生命科学学院\n2011年-建校100周年 成立环境学院\n2012年-中国人民银行研究生部并入成为五道口金融学院，成立人文学院、社会科学学院、材料学院\n2014年-成立新雅书院\n2015年-成立药学院、全球创新学院、苏世民书院\n2016年-成立地球系统科学系、临床医学院\n2017年-成立科学史系\n2018年-成立深圳国际研究生院\n2019年-成立天文系、车辆与运载学院\n2020年-成立万科公共卫生与健康学院、致理书院、日新书院、未央书院、探微书院、行健书院\n2021年-成立求真书院、集成电路学院\n2022年-成立为先书院、清华大学国家卓越工程师学院\n2023年-成立秀钟书院、安全科学学院\n2024年-成立基础医学院、生物医学工程学院、心理与认知科学系、人工智能学院、笃实书院、至善书院、统计与数据科学系、医疗管理学院\n",
+      "sch_szll": "",
+      "sch_ss": "",
+      "sch_st": "",
+      "sch_jxj": "",
+      "sch_zxj": "",
+      "pointsOfShuo": [
+        {
+          "number": 68,
+          "type": "一级学科硕士点",
+          "disPlayName": "一级学科硕士点"
+        }
+      ],
+      "pointsOfBo": [
+        {
+          "number": 64,
+          "type": "一级学科博士点",
+          "disPlayName": "一级学科博士点"
+        }
+      ],
+      "pointsOfBo_number": 64,
+      "pointsOfShuo_number": 68
+    },
+    "yanInfo": {
+      "kzy_code": "70703",
+      "sxl": "80%",
+      "byl": "76%"
+    },
+    "yuanshi": 89,
+    "xiaoyou": 173,
+    "sch_zsjz": [
+      {
+        "id": 1,
+        "title": "清华大学2026年本科招生章程",
+        "updateTime": "1779954134"
+      },
+      {
+        "id": 2,
+        "title": "清华大学2026年强基计划招生简章",
+        "updateTime": "1775786548"
+      },
+      {
+        "id": 3,
+        "title": "清华大学2026年高水平运动队招生简章",
+        "updateTime": "1769476342"
+      },
+      {
+        "id": 4,
+        "title": "清华大学2026年学科竞赛保送生招生简章",
+        "updateTime": "1766623141"
+      },
+      {
+        "id": 5,
+        "title": "清华大学2026年外语类保送生招生简章",
+        "updateTime": "1766623119"
+      }
+    ],
+    "sch_ts": {
+      "国家级": [
+        {
+          "professionType": "国家级",
+          "major_name": "艺术设计",
+          "major_code": ""
+        },
+        {
+          "professionType": "国家级",
+          "major_name": "微电子学",
+          "major_code": ""
+        },
+        {
+          "professionType": "国家级",
+          "major_name": "计算机软件(设5个专业方向)",
+          "major_code": ""
+        },
+        {
+          "professionType": "国家级",
+          "major_name": "能源动力系统及自动化",
+          "major_code": ""
+        },
+        {
+          "professionType": "国家级",
+          "major_name": "建筑环境与设备工程",
+          "major_code": ""
+        },
+        {
+          "professionType": "国家级",
+          "major_name": "工程力学与航天航空工程",
+          "major_code": ""
+        },
+        {
+          "professionType": "国家级",
+          "major_name": "英语",
+          "major_code": "050201"
+        },
+        {
+          "professionType": "国家级",
+          "major_name": "新闻学",
+          "major_code": "050301"
+        },
+        {
+          "professionType": "国家级",
+          "major_name": "数学与应用数学",
+          "major_code": "070101"
+        },
+        {
+          "professionType": "国家级",
+          "major_name": "物理学",
+          "major_code": "070201"
+        },
+        {
+          "professionType": "国家级",
+          "major_name": "化学",
+          "major_code": "070301"
+        },
+        {
+          "professionType": "国家级",
+          "major_name": "生物科学",
+          "major_code": "071001"
+        },
+        {
+          "professionType": "国家级",
+          "major_name": "机械工程及自动化",
+          "major_code": "080201"
+        },
+        {
+          "professionType": "国家级",
+          "major_name": "车辆工程",
+          "major_code": "080207"
+        },
+        {
+          "professionType": "国家级",
+          "major_name": "测控技术与仪器",
+          "major_code": "080301"
+        },
+        {
+          "professionType": "国家级",
+          "major_name": "材料科学与工程",
+          "major_code": "080401"
+        },
+        {
+          "professionType": "国家级",
+          "major_name": "电气工程及其自动化",
+          "major_code": "080601"
+        },
+        {
+          "professionType": "国家级",
+          "major_name": "电子信息工程",
+          "major_code": "080701"
+        },
+        {
+          "professionType": "国家级",
+          "major_name": "自动化",
+          "major_code": "080801"
+        },
+        {
+          "professionType": "国家级",
+          "major_name": "计算机科学与技术",
+          "major_code": "080901"
+        },
+        {
+          "professionType": "国家级",
+          "major_name": "土木工程",
+          "major_code": "081001"
+        },
+        {
+          "professionType": "国家级",
+          "major_name": "建筑环境与能源应用工程",
+          "major_code": "081002"
+        },
+        {
+          "professionType": "国家级",
+          "major_name": "水利水电工程",
+          "major_code": "081101"
+        },
+        {
+          "professionType": "国家级",
+          "major_name": "化学工程与工业生物工程",
+          "major_code": "081305"
+        },
+        {
+          "professionType": "国家级",
+          "major_name": "核工程与核技术",
+          "major_code": "082201"
+        },
+        {
+          "professionType": "国家级",
+          "major_name": "环境工程",
+          "major_code": "082502"
+        },
+        {
+          "professionType": "国家级",
+          "major_name": "生物医学工程",
+          "major_code": "082601"
+        },
+        {
+          "professionType": "国家级",
+          "major_name": "建筑学",
+          "major_code": "082801"
+        },
+        {
+          "professionType": "国家级",
+          "major_name": "工程管理",
+          "major_code": "120103"
+        },
+        {
+          "professionType": "国家级",
+          "major_name": "工业工程",
+          "major_code": "120701"
+        }
+      ],
+      "省级(直辖市)": [
+        {
+          "professionType": "省级(直辖市)",
+          "major_name": "机械工程及自动化",
+          "major_code": "080201"
+        },
+        {
+          "professionType": "省级(直辖市)",
+          "major_name": "车辆工程",
+          "major_code": "080207"
+        }
+      ]
+    },
+    "xy_majors": {
+      "建筑学院": [
+        {
+          "xy_title": "建筑学院",
+          "major_code": "081002",
+          "major_name": "建筑环境与能源应用工程",
+          "is_ben": 1,
+          "levelText": "本"
+        },
+        {
+          "xy_title": "建筑学院",
+          "major_code": "082801",
+          "major_name": "建筑学",
+          "is_ben": 1,
+          "levelText": "本"
+        },
+        {
+          "xy_title": "建筑学院",
+          "major_code": "082802",
+          "major_name": "城乡规划",
+          "is_ben": 1,
+          "levelText": "本"
+        },
+        {
+          "xy_title": "建筑学院",
+          "major_code": "082803",
+          "major_name": "风景园林",
+          "is_ben": 1,
+          "levelText": "本"
+        }
+      ],
+      "经济管理学院": [
+        {
+          "xy_title": "经济管理学院",
+          "major_code": "020101",
+          "major_name": "经济学",
+          "is_ben": 1,
+          "levelText": "本"
+        },
+        {
+          "xy_title": "经济管理学院",
+          "major_code": "020301",
+          "major_name": "金融学",
+          "is_ben": 1,
+          "levelText": "本"
+        },
+        {
+          "xy_title": "经济管理学院",
+          "major_code": "020307",
+          "major_name": "经济与金融",
+          "is_ben": 1,
+          "levelText": "本"
+        },
+        {
+          "xy_title": "经济管理学院",
+          "major_code": "120102",
+          "major_name": "信息管理与信息系统",
+          "is_ben": 1,
+          "levelText": "本"
+        },
+        {
+          "xy_title": "经济管理学院",
+          "major_code": "120201",
+          "major_name": "工商管理",
+          "is_ben": 1,
+          "levelText": "本"
+        },
+        {
+          "xy_title": "经济管理学院",
+          "major_code": "120203",
+          "major_name": "会计学",
+          "is_ben": 1,
+          "levelText": "本"
+        }
+      ],
+      "土木水利学院": [
+        {
+          "xy_title": "土木水利学院",
+          "major_code": "081101",
+          "major_name": "水利水电工程",
+          "is_ben": 1,
+          "levelText": "本"
+        },
+        {
+          "xy_title": "土木水利学院",
+          "major_code": "081105",
+          "major_name": "水利科学与工程",
+          "is_ben": 1,
+          "levelText": "本"
+        },
+        {
+          "xy_title": "土木水利学院",
+          "major_code": "081001",
+          "major_name": "土木工程",
+          "is_ben": 1,
+          "levelText": "本"
+        },
+        {
+          "xy_title": "土木水利学院",
+          "major_code": "081802",
+          "major_name": "交通工程",
+          "is_ben": 1,
+          "levelText": "本"
+        },
+        {
+          "xy_title": "土木水利学院",
+          "major_code": "120103",
+          "major_name": "工程管理",
+          "is_ben": 1,
+          "levelText": "本"
+        },
+        {
+          "xy_title": "土木水利学院",
+          "major_code": "081009",
+          "major_name": "土木、水利与海洋工程",
+          "is_ben": 1,
+          "levelText": "本"
+        }
+      ],
+      "公共管理学院": [
+        {
+          "xy_title": "公共管理学院",
+          "major_code": "120402",
+          "major_name": "行政管理",
+          "is_ben": 1,
+          "levelText": "本"
+        }
+      ],
+      "环境学院": [
+        {
+          "xy_title": "环境学院",
+          "major_code": "081003",
+          "major_name": "给排水科学与工程",
+          "is_ben": 1,
+          "levelText": "本"
+        },
+        {
+          "xy_title": "环境学院",
+          "major_code": "082502",
+          "major_name": "环境工程",
+          "is_ben": 1,
+          "levelText": "本"
+        },
+        {
+          "xy_title": "环境学院",
+          "major_code": "082502",
+          "major_name": "环境工程",
+          "is_ben": 1,
+          "levelText": "本"
+        }
+      ],
+      "马克思主义学院": [
+        {
+          "xy_title": "马克思主义学院",
+          "major_code": "030504",
+          "major_name": "马克思主义理论",
+          "is_ben": 1,
+          "levelText": "本"
+        }
+      ],
+      "人文学院": [
+        {
+          "xy_title": "人文学院",
+          "major_code": "050101",
+          "major_name": "汉语言文学",
+          "is_ben": 1,
+          "levelText": "本"
+        },
+        {
+          "xy_title": "人文学院",
+          "major_code": "060109",
+          "major_name": "科学史",
+          "is_ben": 1,
+          "levelText": "本"
+        },
+        {
+          "xy_title": "人文学院",
+          "major_code": "010101",
+          "major_name": "哲学",
+          "is_ben": 1,
+          "levelText": "本"
+        },
+        {
+          "xy_title": "人文学院",
+          "major_code": "050207",
+          "major_name": "日语",
+          "is_ben": 1,
+          "levelText": "本"
+        },
+        {
+          "xy_title": "人文学院",
+          "major_code": "060101",
+          "major_name": "历史学",
+          "is_ben": 1,
+          "levelText": "本"
+        },
+        {
+          "xy_title": "人文学院",
+          "major_code": "050201",
+          "major_name": "英语",
+          "is_ben": 1,
+          "levelText": "本"
+        },
+        {
+          "xy_title": "人文学院",
+          "major_code": "050201",
+          "major_name": "英语",
+          "is_ben": 1,
+          "levelText": "本"
+        }
+      ],
+      "机械工程学院": [
+        {
+          "xy_title": "机械工程学院",
+          "major_code": "080201",
+          "major_name": "机械工程",
+          "is_ben": 1,
+          "levelText": "本"
+        },
+        {
+          "xy_title": "机械工程学院",
+          "major_code": "080207",
+          "major_name": "车辆工程",
+          "is_ben": 1,
+          "levelText": "本"
+        },
+        {
+          "xy_title": "机械工程学院",
+          "major_code": "080301",
+          "major_name": "测控技术与仪器",
+          "is_ben": 1,
+          "levelText": "本"
+        },
+        {
+          "xy_title": "机械工程学院",
+          "major_code": "080501",
+          "major_name": "能源与动力工程",
+          "is_ben": 1,
+          "levelText": "本"
+        },
+        {
+          "xy_title": "机械工程学院",
+          "major_code": "120701",
+          "major_name": "工业工程",
+          "is_ben": 1,
+          "levelText": "本"
+        }
+      ],
+      "社会科学学院": [
+        {
+          "xy_title": "社会科学学院",
+          "major_code": "020101",
+          "major_name": "经济学",
+          "is_ben": 1,
+          "levelText": "本"
+        },
+        {
+          "xy_title": "社会科学学院",
+          "major_code": "030201",
+          "major_name": "政治学与行政学",
+          "is_ben": 1,
+          "levelText": "本"
+        },
+        {
+          "xy_title": "社会科学学院",
+          "major_code": "030202",
+          "major_name": "国际政治",
+          "is_ben": 1,
+          "levelText": "本"
+        },
+        {
+          "xy_title": "社会科学学院",
+          "major_code": "071101",
+          "major_name": "心理学",
+          "is_ben": 1,
+          "levelText": "本"
+        },
+        {
+          "xy_title": "社会科学学院",
+          "major_code": "030202",
+          "major_name": "国际政治",
+          "is_ben": 1,
+          "levelText": "本"
+        },
+        {
+          "xy_title": "社会科学学院",
+          "major_code": "030301",
+          "major_name": "社会学",
+          "is_ben": 1,
+          "levelText": "本"
+        }
+      ],
+      "航天航空学院": [
+        {
+          "xy_title": "航天航空学院",
+          "major_code": "080102",
+          "major_name": "工程力学",
+          "is_ben": 1,
+          "levelText": "本"
+        },
+        {
+          "xy_title": "航天航空学院",
+          "major_code": "080501",
+          "major_name": "能源与动力工程",
+          "is_ben": 1,
+          "levelText": "本"
+        },
+        {
+          "xy_title": "航天航空学院",
+          "major_code": "082001",
+          "major_name": "航空航天工程",
+          "is_ben": 1,
+          "levelText": "本"
+        },
+        {
+          "xy_title": "航天航空学院",
+          "major_code": "082001",
+          "major_name": "航空航天工程",
+          "is_ben": 1,
+          "levelText": "本"
+        }
+      ],
+      "信息科学技术学院": [
+        {
+          "xy_title": "信息科学技术学院",
+          "major_code": "080704",
+          "major_name": "微电子科学与工程",
+          "is_ben": 1,
+          "levelText": "本"
+        },
+        {
+          "xy_title": "信息科学技术学院",
+          "major_code": "080714",
+          "major_name": "电子信息科学与技术",
+          "is_ben": 1,
+          "levelText": "本"
+        },
+        {
+          "xy_title": "信息科学技术学院",
+          "major_code": "080801",
+          "major_name": "自动化",
+          "is_ben": 1,
+          "levelText": "本"
+        },
+        {
+          "xy_title": "信息科学技术学院",
+          "major_code": "080901",
+          "major_name": "计算机科学与技术",
+          "is_ben": 1,
+          "levelText": "本"
+        },
+        {
+          "xy_title": "信息科学技术学院",
+          "major_code": "080902",
+          "major_name": "软件工程",
+          "is_ben": 1,
+          "levelText": "本"
+        }
+      ],
+      "法学院": [
+        {
+          "xy_title": "法学院",
+          "major_code": "030101",
+          "major_name": "法学",
+          "is_ben": 1,
+          "levelText": "本"
+        },
+        {
+          "xy_title": "法学院",
+          "major_code": "030101",
+          "major_name": "法学",
+          "is_ben": 1,
+          "levelText": "本"
+        }
+      ],
+      "新闻与传播学院": [
+        {
+          "xy_title": "新闻与传播学院",
+          "major_code": "050301",
+          "major_name": "新闻学",
+          "is_ben": 1,
+          "levelText": "本"
+        }
+      ],
+      "材料学院": [
+        {
+          "xy_title": "材料学院",
+          "major_code": "080401",
+          "major_name": "材料科学与工程",
+          "is_ben": 1,
+          "levelText": "本"
+        }
+      ],
+      "电机工程与应用电子技术系": [
+        {
+          "xy_title": "电机工程与应用电子技术系",
+          "major_code": "080601",
+          "major_name": "电气工程及其自动化",
+          "is_ben": 1,
+          "levelText": "本"
+        }
+      ],
+      "工程物理系": [
+        {
+          "xy_title": "工程物理系",
+          "major_code": "082201",
+          "major_name": "核工程与核技术",
+          "is_ben": 1,
+          "levelText": "本"
+        },
+        {
+          "xy_title": "工程物理系",
+          "major_code": "082203",
+          "major_name": "工程物理",
+          "is_ben": 1,
+          "levelText": "本"
+        },
+        {
+          "xy_title": "工程物理系",
+          "major_code": "082203",
+          "major_name": "工程物理",
+          "is_ben": 1,
+          "levelText": "本"
+        }
+      ],
+      "化学工程系": [
+        {
+          "xy_title": "化学工程系",
+          "major_code": "080407",
+          "major_name": "高分子材料与工程",
+          "is_ben": 1,
+          "levelText": "本"
+        },
+        {
+          "xy_title": "化学工程系",
+          "major_code": "081305",
+          "major_name": "化学工程与工业生物工程",
+          "is_ben": 1,
+          "levelText": "本"
+        }
+      ],
+      "数学科学系": [
+        {
+          "xy_title": "数学科学系",
+          "major_code": "070101",
+          "major_name": "数学与应用数学",
+          "is_ben": 1,
+          "levelText": "本"
+        }
+      ],
+      "物理系": [
+        {
+          "xy_title": "物理系",
+          "major_code": "070103",
+          "major_name": "数理基础科学",
+          "is_ben": 1,
+          "levelText": "本"
+        },
+        {
+          "xy_title": "物理系",
+          "major_code": "070202",
+          "major_name": "应用物理学",
+          "is_ben": 1,
+          "levelText": "本"
+        },
+        {
+          "xy_title": "物理系",
+          "major_code": "070201",
+          "major_name": "物理学",
+          "is_ben": 1,
+          "levelText": "本"
+        }
+      ],
+      "化学系": [
+        {
+          "xy_title": "化学系",
+          "major_code": "070301",
+          "major_name": "化学",
+          "is_ben": 1,
+          "levelText": "本"
+        },
+        {
+          "xy_title": "化学系",
+          "major_code": "070303",
+          "major_name": "化学生物学",
+          "is_ben": 1,
+          "levelText": "本"
+        }
+      ],
+      "生命科学学院": [
+        {
+          "xy_title": "生命科学学院",
+          "major_code": "071001",
+          "major_name": "生物科学",
+          "is_ben": 1,
+          "levelText": "本"
+        },
+        {
+          "xy_title": "生命科学学院",
+          "major_code": "071002",
+          "major_name": "生物技术",
+          "is_ben": 1,
+          "levelText": "本"
+        }
+      ],
+      "医学院": [
+        {
+          "xy_title": "医学院",
+          "major_code": "082601",
+          "major_name": "生物医学工程",
+          "is_ben": 1,
+          "levelText": "本"
+        },
+        {
+          "xy_title": "医学院",
+          "major_code": "100201",
+          "major_name": "临床医学",
+          "is_ben": 1,
+          "levelText": "本"
+        }
+      ],
+      "新雅书院": [
+        {
+          "xy_title": "新雅书院",
+          "major_code": "030205",
+          "major_name": "政治学、经济学与哲学",
+          "is_ben": 1,
+          "levelText": "本"
+        },
+        {
+          "xy_title": "新雅书院",
+          "major_code": "080808",
+          "major_name": "智能工程与创意设计",
+          "is_ben": 1,
+          "levelText": "本"
+        }
+      ],
+      "致理书院": [
+        {
+          "xy_title": "致理书院",
+          "major_code": "070102",
+          "major_name": "信息与计算科学",
+          "is_ben": 1,
+          "levelText": "本"
+        },
+        {
+          "xy_title": "致理书院",
+          "major_code": "070103",
+          "major_name": "数理基础科学",
+          "is_ben": 1,
+          "levelText": "本"
+        },
+        {
+          "xy_title": "致理书院",
+          "major_code": "070301",
+          "major_name": "化学",
+          "is_ben": 1,
+          "levelText": "本"
+        },
+        {
+          "xy_title": "致理书院",
+          "major_code": "070303",
+          "major_name": "化学生物学",
+          "is_ben": 1,
+          "levelText": "本"
+        },
+        {
+          "xy_title": "致理书院",
+          "major_code": "071001",
+          "major_name": "生物科学",
+          "is_ben": 1,
+          "levelText": "本"
+        },
+        {
+          "xy_title": "致理书院",
+          "major_code": "070101",
+          "major_name": "数学与应用数学",
+          "is_ben": 1,
+          "levelText": "本"
+        },
+        {
+          "xy_title": "致理书院",
+          "major_code": "070201",
+          "major_name": "物理学",
+          "is_ben": 1,
+          "levelText": "本"
+        }
+      ],
+      "药学院": [
+        {
+          "xy_title": "药学院",
+          "major_code": "100701",
+          "major_name": "药学",
+          "is_ben": 1,
+          "levelText": "本"
+        }
+      ],
+      "日新书院": [
+        {
+          "xy_title": "日新书院",
+          "major_code": "010101",
+          "major_name": "哲学",
+          "is_ben": 1,
+          "levelText": "本"
+        },
+        {
+          "xy_title": "日新书院",
+          "major_code": "050101",
+          "major_name": "汉语言文学",
+          "is_ben": 1,
+          "levelText": "本"
+        },
+        {
+          "xy_title": "日新书院",
+          "major_code": "060101",
+          "major_name": "历史学",
+          "is_ben": 1,
+          "levelText": "本"
+        }
+      ],
+      "探微书院": [
+        {
+          "xy_title": "探微书院",
+          "major_code": "070303",
+          "major_name": "化学生物学",
+          "is_ben": 1,
+          "levelText": "本"
+        }
+      ],
+      "行健书院": [
+        {
+          "xy_title": "行健书院",
+          "major_code": "080101",
+          "major_name": "理论与应用力学",
+          "is_ben": 1,
+          "levelText": "本"
+        }
+      ],
+      "求真书院": [
+        {
+          "xy_title": "求真书院",
+          "major_code": "070101",
+          "major_name": "数学与应用数学",
+          "is_ben": 1,
+          "levelText": "本"
+        },
+        {
+          "xy_title": "求真书院",
+          "major_code": "070101",
+          "major_name": "数学与应用数学",
+          "is_ben": 1,
+          "levelText": "本"
+        }
+      ],
+      "为先书院": [
+        {
+          "xy_title": "为先书院",
+          "major_code": "082601",
+          "major_name": "生物医学工程",
+          "is_ben": 1,
+          "levelText": "本"
+        },
+        {
+          "xy_title": "为先书院",
+          "major_code": "080301",
+          "major_name": "测控技术与仪器",
+          "is_ben": 1,
+          "levelText": "本"
+        },
+        {
+          "xy_title": "为先书院",
+          "major_code": "080401",
+          "major_name": "材料科学与工程",
+          "is_ben": 1,
+          "levelText": "本"
+        }
+      ]
+    },
+    "jybgList": [
+      {
+        "id": 1,
+        "kzy_code": "70703",
+        "title": "清华大学2023届毕业生生源信息(本科生)",
+        "website": "https://career.tsinghua.edu.cn/info/1017/4714.htm",
+        "tags": "[]"
+      },
+      {
+        "id": 2,
+        "kzy_code": "70703",
+        "title": "清华大学2023届毕业生生源信息(研究生)",
+        "website": "https://career.tsinghua.edu.cn/info/1017/4715.htm",
+        "tags": "[]"
+      },
+      {
+        "id": 3,
+        "kzy_code": "70703",
+        "title": "清华大学2022年毕业生就业质量报告",
+        "website": "https://career.tsinghua.edu.cn/__local/E/20/76/2B9F9D2BDE5C9FB3F1436218F4D_FCD98D0B_483A2F.pdf",
+        "tags": "[{\"name\":\"\\u6e05\\u534e\\u5927\\u5b662022\\u5e74\\u6bd5\\u4e1a\\u751f\\u5c31\\u4e1a\\u8d28\\u91cf\\u62a5\\u544a.pdf\",\"type\":\"pdf\",\"url\":\"http:\\/\\/toc.cn-bj.ufileos.com\\/media\\/files\\/20220614\\/b9738cb5.pdf\"}]"
+      },
+      {
+        "id": 4,
+        "kzy_code": "70703",
+        "title": "清华大学2022届毕业生生源信息(本科生)",
+        "website": "https://career.tsinghua.edu.cn/info/1017/4505.htm",
+        "tags": "[]"
+      },
+      {
+        "id": 5,
+        "kzy_code": "70703",
+        "title": "清华大学2022届毕业生生源信息(研究生)",
+        "website": "https://career.tsinghua.edu.cn/info/1017/4504.htm",
+        "tags": "[]"
+      }
+    ],
+    "myshoucang": []
+  }
+}
+data keys: ['sch', 'sch_ext', 'yanInfo', 'yuanshi', 'xiaoyou', 'sch_zsjz', 'sch_ts', 'xy_majors', 'jybgList', 'myshoucang']
+
+sch:
+  keys: ['kzy_code', 'title', 'province', 'city', 'rank', 'cate_id', 'manager', 'is_ben', 'is_985', 'is_211', 'is_syl', 'edu_type', 'level', 'cengci', 'province_title', 'city_title', 'cate_title', 'edu_type_title']
+
+sch_ext:
+  keys: ['kzy_code', 'create_year', 'shuo_num', 'bo_num', 'address', 'descs', 'zs_tel', 'contents', 'sch_szll', 'sch_ss', 'sch_st', 'sch_jxj', 'sch_zxj', 'pointsOfShuo', 'pointsOfBo', 'pointsOfBo_number', 'pointsOfShuo_number']
+
+yanInfo:
+  keys: ['kzy_code', 'sxl', 'byl']
+
+yuanshi: 89
+
+xiaoyou: 173
+
+sch_zsjz:
+  length: 5
+  first item keys: ['id', 'title', 'updateTime']
+
+sch_ts:
+  keys: ['国家级', '省级(直辖市)']
+
+xy_majors:
+  keys: ['建筑学院', '经济管理学院', '土木水利学院', '公共管理学院', '环境学院', '马克思主义学院', '人文学院', '机械工程学院', '社会科学学院', '航天航空学院', '信息科学技术学院', '法学院', '新闻与传播学院', '材料学院', '电机工程与应用电子技术系', '工程物理系', '化学工程系', '数学科学系', '物理系', '化学系', '生命科学学院', '医学院', '新雅书院', '致理书院', '药学院', '日新书院', '探微书院', '行健书院', '求真书院', '为先书院']
+
+jybgList:
+  length: 5
+  first item keys: ['id', 'kzy_code', 'title', 'website', 'tags']
+
+myshoucang:
+  length: 0
+xy_majors structure:
+
+学院: 建筑学院
+第一条专业数据结构:
+{
+  "xy_title": "建筑学院",
+  "major_code": "081002",
+  "major_name": "建筑环境与能源应用工程",
+  "is_ben": 1,
+  "levelText": "本"
+}
+https://www.kzhiyuan.com/index/school/index.html: len=34549, links=20
+  
+				: code=70703
+  
+				: code=3108
+  
+				: code=67635
+  
+				: code=33706
+  
+				: code=63006
+  detail links: 41
+  sample: ['/index/school/detail.html?kzy_code=70703', '/index/school/detail.html?kzy_code=70703', '/index/school/detail.html?kzy_code=3108']
+https://www.kzhiyuan.com/index/school/index.html?page=1: len=34549, links=20
+  
+				: code=70703
+  
+				: code=3108
+  
+				: code=67635
+  
+				: code=33706
+  
+				: code=63006
+  detail links: 41
+  sample: ['/index/school/detail.html?kzy_code=70703', '/index/school/detail.html?kzy_code=70703', '/index/school/detail.html?kzy_code=3108']
+https://www.kzhiyuan.com/index/school/index.html?page=2: len=34410, links=20
+  
+				: code=53286
+  
+				: code=60061
+  
+				: code=60467
+  
+				: code=53254
+  
+				: code=52004
+  detail links: 41
+  sample: ['/index/school/detail.html?kzy_code=53286', '/index/school/detail.html?kzy_code=53286', '/index/school/detail.html?kzy_code=60061']
+
+=== 从 builtin_data 获取 kzy_code ===
+有code字段的记录: 92393
+  哈尔滨师范大学: code=2601
+  哈尔滨师范大学: code=2601
+  哈尔滨师范大学: code=2601
+  哈尔滨师范大学: code=2601
+  哈尔滨师范大学: code=2601
+
+=== 测试用现有code访问 ===
+Error: HTTP Error 500: Internal Server Error
+Table: <tbody>
+							</tbody>
+		</table>
+	</div>
+</div>
+<style type="text/css">
+	.kzytips{background: #fff;box-shadow: 0 2px 12px 0 rgba(0, 0, 0, 0.1);padding: 20px;border-radius: 8px;margin-top: 30px;margin-bottom: 30px;display: flex;justify-content: space-between;}
+	.kzytips .lefts{color: gray;}
+	.kzytips .lefts .title{font-size: 20px;color: #333;margin-bottom: 20px;}
+	.kzytips .lefts .tip{margin:10px 0px;}
+	.kzytips .qrcodes img{width: 120px;height: 120px;}
+	.footer{text-align: center;padding
+code: 0000
+message: 成功---success
+data type: <class 'dict'>
+items: 20
+第一个: 清华大学 计算机类（包含计算机科学与技术、计算机科学与技术（计算机科学实验班））
+测试2024年数据范围:
+  第1页: 20条, numFound=10000
+  第50页: 20条, numFound=10000
+  第100页: 20条, numFound=10000
+  第150页: 20条, numFound=10000
+  第180页: 20条, numFound=10000
+  第190页: 20条, numFound=10000
+  第195页: 20条, numFound=10000
+  第199页: 20条, numFound=10000
+  第200页: 20条, numFound=10000
+  第201页: 0条, numFound=empty_list
+  第202页: 0条, numFound=empty_list
+  第250页: 0条, numFound=empty_list
+  第300页: 0条, numFound=empty_list
+  第500页: 0条, numFound=empty_list
+
+测试2025年数据范围:
+  第1页: 20条, numFound=10000
+  第50页: 20条, numFound=10000
+  第100页: 20条, numFound=10000
+  第150页: 20条, numFound=10000
+  第200页: 20条, numFound=10000
+  第250页: 0条, numFound=empty_list
+  第300页: 0条, numFound=empty_list
+FAIL: /www/2.0/school/140/special_score.json - HTTP Error 404: Not Found
+FAIL: /www/2.0/school/140/score.json - HTTP Error 404: Not Found
+FAIL: /www/2.0/school/140/pc_score.json - HTTP Error 404: Not Found
+FAIL: /www/2.0/school/140/province_score.json - HTTP Error 404: Not Found
+FAIL: /www/2.0/school/140/detail.json - HTTP Error 404: Not Found
+FAIL: /www/2.0/school/140/province/23/score.json - HTTP Error 404: Not Found
+FAIL: /www/2.0/school/140/province/23.json - HTTP Error 404: Not Found
+FAIL: /www/2.0/school/140/special/23.json - HTTP Error 404: Not Found
+code: 0000
+message: 成功---success
+记录数: 20
+numFound: 10000
+Traceback (most recent call last):
+  File "C:\Users\Administrator\AppData\Local\Programs\Python\Python38\lib\site-packages\_pytest\config\__init__.py", line 175, in main
+    ret: ExitCode | int = config.hook.pytest_cmdline_main(config=config)
+  File "C:\Users\Administrator\AppData\Local\Programs\Python\Python38\lib\site-packages\pluggy\_hooks.py", line 513, in __call__
+    return self._hookexec(self.name, self._hookimpls.copy(), kwargs, firstresult)
+  File "C:\Users\Administrator\AppData\Local\Programs\Python\Python38\lib\site-packages\pluggy\_manager.py", line 120, in _hookexec
+    return self._inner_hookexec(hook_name, methods, kwargs, firstresult)
+  File "C:\Users\Administrator\AppData\Local\Programs\Python\Python38\lib\site-packages\pluggy\_callers.py", line 139, in _multicall
+    raise exception.with_traceback(exception.__traceback__)
+  File "C:\Users\Administrator\AppData\Local\Programs\Python\Python38\lib\site-packages\pluggy\_callers.py", line 103, in _multicall
+    res = hook_impl.function(*args)
+  File "C:\Users\Administrator\AppData\Local\Programs\Python\Python38\lib\site-packages\_pytest\main.py", line 330, in pytest_cmdline_main
+    return wrap_session(config, _main)
+  File "C:\Users\Administrator\AppData\Local\Programs\Python\Python38\lib\site-packages\_pytest\main.py", line 318, in wrap_session
+    config.hook.pytest_sessionfinish(
+  File "C:\Users\Administrator\AppData\Local\Programs\Python\Python38\lib\site-packages\pluggy\_hooks.py", line 513, in __call__
+    return self._hookexec(self.name, self._hookimpls.copy(), kwargs, firstresult)
+  File "C:\Users\Administrator\AppData\Local\Programs\Python\Python38\lib\site-packages\pluggy\_manager.py", line 120, in _hookexec
+    return self._inner_hookexec(hook_name, methods, kwargs, firstresult)
+  File "C:\Users\Administrator\AppData\Local\Programs\Python\Python38\lib\site-packages\pluggy\_callers.py", line 139, in _multicall
+    raise exception.with_traceback(exception.__traceback__)
+  File "C:\Users\Administrator\AppData\Local\Programs\Python\Python38\lib\site-packages\pluggy\_callers.py", line 122, in _multicall
+    teardown.throw(exception)  # type: ignore[union-attr]
+  File "C:\Users\Administrator\AppData\Local\Programs\Python\Python38\lib\site-packages\_pytest\logging.py", line 868, in pytest_sessionfinish
+    return (yield)
+  File "C:\Users\Administrator\AppData\Local\Programs\Python\Python38\lib\site-packages\pluggy\_callers.py", line 124, in _multicall
+    teardown.send(result)  # type: ignore[union-attr]
+  File "C:\Users\Administrator\AppData\Local\Programs\Python\Python38\lib\site-packages\_pytest\terminal.py", line 894, in pytest_sessionfinish
+    self._tw.line("")
+  File "C:\Users\Administrator\AppData\Local\Programs\Python\Python38\lib\site-packages\_pytest\_io\terminalwriter.py", line 181, in line
+    self.write("\n")
+  File "C:\Users\Administrator\AppData\Local\Programs\Python\Python38\lib\site-packages\_pytest\_io\terminalwriter.py", line 165, in write
+    self._file.write(msg)
+ValueError: I/O operation on closed file.
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\Administrator\AppData\Local\Programs\Python\Python38\lib\runpy.py", line 194, in _run_module_as_main
+    return _run_code(code, main_globals, None,
+  File "C:\Users\Administrator\AppData\Local\Programs\Python\Python38\lib\runpy.py", line 87, in _run_code
+    exec(code, run_globals)
+  File "C:\Users\Administrator\AppData\Local\Programs\Python\Python38\lib\site-packages\pytest\__main__.py", line 9, in <module>
+    raise SystemExit(pytest.console_main())
+  File "C:\Users\Administrator\AppData\Local\Programs\Python\Python38\lib\site-packages\_pytest\config\__init__.py", line 201, in console_main
+    code = main()
+  File "C:\Users\Administrator\AppData\Local\Programs\Python\Python38\lib\site-packages\_pytest\config\__init__.py", line 181, in main
+    config._ensure_unconfigure()
+  File "C:\Users\Administrator\AppData\Local\Programs\Python\Python38\lib\site-packages\_pytest\config\__init__.py", line 1123, in _ensure_unconfigure
+    self.hook.pytest_unconfigure(config=self)
+  File "C:\Users\Administrator\AppData\Local\Programs\Python\Python38\lib\site-packages\pluggy\_hooks.py", line 513, in __call__
+    return self._hookexec(self.name, self._hookimpls.copy(), kwargs, firstresult)
+  File "C:\Users\Administrator\AppData\Local\Programs\Python\Python38\lib\site-packages\pluggy\_manager.py", line 120, in _hookexec
+    return self._inner_hookexec(hook_name, methods, kwargs, firstresult)
+  File "C:\Users\Administrator\AppData\Local\Programs\Python\Python38\lib\site-packages\pluggy\_callers.py", line 139, in _multicall
+    raise exception.with_traceback(exception.__traceback__)
+  File "C:\Users\Administrator\AppData\Local\Programs\Python\Python38\lib\site-packages\pluggy\_callers.py", line 103, in _multicall
+    res = hook_impl.function(*args)
+  File "C:\Users\Administrator\AppData\Local\Programs\Python\Python38\lib\site-packages\_pytest\terminal.py", line 936, in pytest_unconfigure
+    self._report_keyboardinterrupt()
+  File "C:\Users\Administrator\AppData\Local\Programs\Python\Python38\lib\site-packages\_pytest\terminal.py", line 943, in _report_keyboardinterrupt
+    self.write_sep("!", msg)
+  File "C:\Users\Administrator\AppData\Local\Programs\Python\Python38\lib\site-packages\_pytest\terminal.py", line 531, in write_sep
+    self._tw.sep(sep, title, fullwidth, **markup)
+  File "C:\Users\Administrator\AppData\Local\Programs\Python\Python38\lib\site-packages\_pytest\_io\terminalwriter.py", line 152, in sep
+    self.line(line, **markup)
+  File "C:\Users\Administrator\AppData\Local\Programs\Python\Python38\lib\site-packages\_pytest\_io\terminalwriter.py", line 180, in line
+    self.write(s, **markup)
+  File "C:\Users\Administrator\AppData\Local\Programs\Python\Python38\lib\site-packages\_pytest\_io\terminalwriter.py", line 165, in write
+    self._file.write(msg)
+ValueError: I/O operation on closed file.

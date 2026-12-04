@@ -1,0 +1,39 @@
+{
+  "added_tg": 7,
+  "rank_filled": 0,
+  "dup_kept": 3688,
+  "conflict": 2402,
+  "conflict_cases": [
+    "北京大学: 现有min=692 vs eol=670 (sec=359)",
+    "北京大学医学部: 现有min=680 vs eol=665 (sec=505)",
+    "北京大学: 现有min=692 vs eol=663 (sec=561)",
+    "复旦大学: 现有min=683 vs eol=658 (sec=754)",
+    "北京大学医学部: 现有min=680 vs eol=647 (sec=1294)",
+    "浙江大学: 现有min=680 vs eol=645 (sec=1429)",
+    "北京航空航天大学: 现有min=663 vs eol=645 (sec=1429)",
+    "浙江大学: 现有min=680 vs eol=642 (sec=1627)",
+    "同济大学: 现有min=652 vs eol=642 (sec=1627)",
+    "北京航空航天大学: 现有min=663 vs eol=639 (sec=1849)",
+    "同济大学: 现有min=652 vs eol=638 (sec=1937)",
+    "北京理工大学: 现有min=662 vs eol=637 (sec=2021)"
+  ],
+  "added_mt": 0,
+  "per_cat": {
+    "物理类": {
+      "tg_before": 3572,
+      "tg_after": 3575,
+      "added": 3,
+      "rank_filled": 0,
+      "dup": 2269,
+      "conflict": 1760
+    },
+    "历史类": {
+      "tg_before": 2015,
+      "tg_after": 2019,
+      "added": 4,
+      "rank_filled": 0,
+      "dup": 1419,
+      "conflict": 642
+    }
+  }
+}

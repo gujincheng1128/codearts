@@ -1,0 +1,30 @@
+line-length = 220
+
+[lint]
+select = ["E", "F", "I", "C", "B"]
+ignore = ["F405"]
+
+
+[lint.isort]
+known-first-party = ["gaokao_app"]
+
+[lint.mccabe]
+max-complexity = 50
+
+[format]
+indent-style = "space"
+quote-style = "double"
+
+[lint.per-file-ignores]
+# E402：测试文件需先 sys.path.insert 项目根再导入 gaokao_app，属合理模式
+"tests/*" = ["B018", "C901", "E402"]
+"archive/**" = ["ALL"]
+"build/**" = ["ALL"]
+"dist/**" = ["ALL"]
+"dist_win10_v3/**" = ["ALL"]
+"dist_win7_v3/**" = ["ALL"]
+"_internal/**" = ["ALL"]
+"_libs/**" = ["ALL"]
+".git/**" = ["ALL"]
+".venv/**" = ["ALL"]
+".workbuddy/**" = ["ALL"]

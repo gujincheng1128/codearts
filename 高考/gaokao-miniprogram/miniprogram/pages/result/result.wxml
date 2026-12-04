@@ -1,0 +1,108 @@
+<!--pages/result/result.wxml-->
+<view class="container">
+  <!-- 院校基本信息 -->
+  <view class="card">
+    <view class="university-header">
+      <view class="university-name">{{university.name}}</view>
+      <view class="university-tags">
+        <van-tag wx:if="{{university.is985}}" type="danger">985</van-tag>
+        <van-tag wx:if="{{university.is211}}" type="warning">211</van-tag>
+        <van-tag wx:if="{{university.isDoubleFirst}}" type="primary">双一流</van-tag>
+      </view>
+    </view>
+    
+    <view class="university-meta">
+      <view class="meta-item">
+        <text class="meta-label">所在地：</text>
+        <text>{{university.province}} · {{university.city}}</text>
+      </view>
+      <view class="meta-item">
+        <text class="meta-label">院校类型：</text>
+        <text>{{university.type}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 录取概率 -->
+  <view class="card">
+    <view class="card-title">录取概率分析</view>
+    <view class="probability-section">
+      <view class="probability-circle">
+        <view class="probability-value">{{probability}}</view>
+        <view class="probability-unit">%</view>
+      </view>
+      <view class="probability-label">{{probabilityLevel}}</view>
+    </view>
+    <view class="probability-detail">
+      <view class="detail-item">
+        <text class="detail-label">你的位次</text>
+        <text class="detail-value">{{studentRank}}</text>
+      </view>
+      <view class="detail-item">
+        <text class="detail-label">去年最低位次</text>
+        <text class="detail-value">{{university.lastYearRank}}</text>
+      </view>
+      <view class="detail-item">
+        <text class="detail-label">位次差距</text>
+        <text class="detail-value {{rankGapClass}}">{{rankGapText}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 历年分数线 -->
+  <view class="card">
+    <view class="card-title">历年分数线</view>
+    <view class="chart-container">
+      <canvas canvas-id="lineChart" class="chart-canvas" id="lineChart"></canvas>
+    </view>
+    <view class="score-table">
+      <view class="table-row table-header">
+        <view class="table-cell">年份</view>
+        <view class="table-cell">最低分</view>
+        <view class="table-cell">最低位次</view>
+        <view class="table-cell">线差</view>
+      </view>
+      <view class="table-row" wx:for="{{historyScores}}" wx:key="year">
+        <view class="table-cell">{{item.year}}</view>
+        <view class="table-cell">{{item.minScore}}</view>
+        <view class="table-cell">{{item.minRank}}</view>
+        <view class="table-cell">{{item.lineGap}}</view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 特色专业 -->
+  <view class="card">
+    <view class="card-title">特色专业</view>
+    <view class="major-list">
+      <view class="major-item" wx:for="{{featuredMajors}}" wx:key="*this">
+        <van-icon name="certificate" color="#1890FF" />
+        <text class="major-name">{{item}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 趋势分析 -->
+  <view class="card">
+    <view class="card-title">趋势分析</view>
+    <view class="trend-analysis">
+      <van-notice-bar
+        left-icon="info"
+        text="{{trendAnalysis}}"
+        background="#E6F7FF"
+        color="#1890FF"
+        wrapable
+      />
+    </view>
+  </view>
+
+  <!-- 操作按钮 -->
+  <view class="action-buttons">
+    <van-button type="primary" block bindtap="addToVolunteer">
+      添加到志愿表
+    </van-button>
+    <van-button type="default" block bindtap="compareUniversities" custom-style="margin-top: 20rpx;">
+      对比其他院校
+    </van-button>
+  </view>
+</view>

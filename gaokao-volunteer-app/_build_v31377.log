@@ -1,0 +1,126 @@
+
+[1/5] 环境校验
+  Python: 3.13.12  (C:\Users\Administrator\.workbuddy\binaries\python\envs\gaokao-tk\Scripts\python.exe)
+  [警告] 当前非 Python 3.8，产出的 EXE 无法在 Windows 7 上运行！
+  [OK] 内置数据: 206.7 MB
+
+[2/5] 注入 safe-delete 绕过
+  [OK] 已注入
+
+[3/5] PyInstaller 打包（onedir，内置 ~160MB 数据，耗时较长）
+1445 INFO: PyInstaller: 6.22.2, contrib hooks: 2026.6
+1446 INFO: Python: 3.13.12
+1637 INFO: Platform: Windows-10-10.0.19045-SP0
+1638 INFO: Python environment: C:\Users\Administrator\.workbuddy\binaries\python\envs\gaokao-tk
+1691 INFO: Removing temporary files and cleaning cache in C:\Users\Administrator\AppData\Local\pyinstaller
+1754 INFO: Module search paths (PYTHONPATH):
+['D:\\CodeArts\\gz\\gaokao-volunteer-app',
+ 'D:\\AiSof\\WorkBuddy\\WorkBuddy\\resources\\app.asar.unpacked\\cli\\vendor\\shim',
+ 'D:\\ruanjian\\python\\python3.13\\python313.zip',
+ 'D:\\ruanjian\\python\\python3.13\\DLLs',
+ 'D:\\ruanjian\\python\\python3.13\\Lib',
+ 'D:\\ruanjian\\python\\python3.13',
+ 'C:\\Users\\Administrator\\.workbuddy\\binaries\\python\\envs\\gaokao-tk',
+ 'C:\\Users\\Administrator\\.workbuddy\\binaries\\python\\envs\\gaokao-tk\\Lib\\site-packages',
+ 'D:\\CodeArts\\gz\\gaokao-volunteer-app']
+3657 INFO: Appending 'datas' from .spec
+3658 INFO: checking Analysis
+3658 INFO: Building Analysis because Analysis-00.toc is non existent
+3659 INFO: Looking for Python shared library...
+3659 INFO: Using Python shared library: D:\ruanjian\python\python3.13\python313.dll
+3659 INFO: Running Analysis Analysis-00.toc
+3659 INFO: Target bytecode optimization level: 0
+3659 INFO: Initializing module dependency graph...
+3664 INFO: Initializing module graph hook caches...
+4034 INFO: Analyzing modules for base_library.zip ...
+9813 INFO: Processing standard module hook 'hook-encodings.py' from 'C:\\Users\\Administrator\\.workbuddy\\binaries\\python\\envs\\gaokao-tk\\Lib\\site-packages\\PyInstaller\\hooks'
+11723 INFO: Processing standard module hook 'hook-math.py' from 'C:\\Users\\Administrator\\.workbuddy\\binaries\\python\\envs\\gaokao-tk\\Lib\\site-packages\\PyInstaller\\hooks'
+14521 INFO: Processing standard module hook 'hook-pickle.py' from 'C:\\Users\\Administrator\\.workbuddy\\binaries\\python\\envs\\gaokao-tk\\Lib\\site-packages\\PyInstaller\\hooks'
+17024 INFO: Processing standard module hook 'hook-heapq.py' from 'C:\\Users\\Administrator\\.workbuddy\\binaries\\python\\envs\\gaokao-tk\\Lib\\site-packages\\PyInstaller\\hooks'
+18155 INFO: Caching module dependency graph...
+18244 INFO: Analyzing D:\CodeArts\gz\gaokao-volunteer-app\main.py
+18343 INFO: Processing standard module hook 'hook-orjson.py' from 'C:\\Users\\Administrator\\.workbuddy\\binaries\\python\\envs\\gaokao-tk\\Lib\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks'
+19419 INFO: Processing standard module hook 'hook-customtkinter.py' from 'C:\\Users\\Administrator\\.workbuddy\\binaries\\python\\envs\\gaokao-tk\\Lib\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks'
+20187 INFO: Processing pre-find-module-path hook 'hook-tkinter.py' from 'C:\\Users\\Administrator\\.workbuddy\\binaries\\python\\envs\\gaokao-tk\\Lib\\site-packages\\PyInstaller\\hooks\\pre_find_module_path'
+20256 INFO: TclTkInfo: initializing cached Tcl/Tk info...
+22209 INFO: Processing standard module hook 'hook-_tkinter.py' from 'C:\\Users\\Administrator\\.workbuddy\\binaries\\python\\envs\\gaokao-tk\\Lib\\site-packages\\PyInstaller\\hooks'
+22463 INFO: Processing standard module hook 'hook-platform.py' from 'C:\\Users\\Administrator\\.workbuddy\\binaries\\python\\envs\\gaokao-tk\\Lib\\site-packages\\PyInstaller\\hooks'
+22603 INFO: Processing standard module hook 'hook-sysconfig.py' from 'C:\\Users\\Administrator\\.workbuddy\\binaries\\python\\envs\\gaokao-tk\\Lib\\site-packages\\PyInstaller\\hooks'
+22638 INFO: Processing standard module hook 'hook-_ctypes.py' from 'C:\\Users\\Administrator\\.workbuddy\\binaries\\python\\envs\\gaokao-tk\\Lib\\site-packages\\PyInstaller\\hooks'
+22670 INFO: Processing pre-safe-import-module hook 'hook-packaging.py' from 'C:\\Users\\Administrator\\.workbuddy\\binaries\\python\\envs\\gaokao-tk\\Lib\\site-packages\\PyInstaller\\hooks\\pre_safe_import_module'
+22696 INFO: SetuptoolsInfo: initializing cached setuptools info...
+26497 INFO: Processing pre-safe-import-module hook 'hook-typing_extensions.py' from 'C:\\Users\\Administrator\\.workbuddy\\binaries\\python\\envs\\gaokao-tk\\Lib\\site-packages\\PyInstaller\\hooks\\pre_safe_import_module'
+27246 INFO: Processing standard module hook 'hook-multiprocessing.util.py' from 'C:\\Users\\Administrator\\.workbuddy\\binaries\\python\\envs\\gaokao-tk\\Lib\\site-packages\\PyInstaller\\hooks'
+27988 INFO: Processing standard module hook 'hook-xml.py' from 'C:\\Users\\Administrator\\.workbuddy\\binaries\\python\\envs\\gaokao-tk\\Lib\\site-packages\\PyInstaller\\hooks'
+30314 INFO: Processing standard module hook 'hook-PIL.py' from 'C:\\Users\\Administrator\\.workbuddy\\binaries\\python\\envs\\gaokao-tk\\Lib\\site-packages\\PyInstaller\\hooks'
+30650 INFO: Processing standard module hook 'hook-PIL.Image.py' from 'C:\\Users\\Administrator\\.workbuddy\\binaries\\python\\envs\\gaokao-tk\\Lib\\site-packages\\PyInstaller\\hooks'
+32773 INFO: Processing standard module hook 'hook-xml.etree.cElementTree.py' from 'C:\\Users\\Administrator\\.workbuddy\\binaries\\python\\envs\\gaokao-tk\\Lib\\site-packages\\PyInstaller\\hooks'
+33199 INFO: Processing standard module hook 'hook-PIL.ImageFilter.py' from 'C:\\Users\\Administrator\\.workbuddy\\binaries\\python\\envs\\gaokao-tk\\Lib\\site-packages\\PyInstaller\\hooks'
+34659 INFO: Processing standard module hook 'hook-docx.py' from 'C:\\Users\\Administrator\\.workbuddy\\binaries\\python\\envs\\gaokao-tk\\Lib\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks'
+35860 INFO: Processing standard module hook 'hook-lxml.py' from 'C:\\Users\\Administrator\\.workbuddy\\binaries\\python\\envs\\gaokao-tk\\Lib\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks'
+37963 INFO: Processing standard module hook 'hook-lxml.etree.py' from 'C:\\Users\\Administrator\\.workbuddy\\binaries\\python\\envs\\gaokao-tk\\Lib\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks'
+40470 INFO: Analyzing hidden import 'PIL._tkinter_finder'
+40474 INFO: Processing module hooks (post-graph stage)...
+40829 INFO: Processing standard module hook 'hook-difflib.py' from 'C:\\Users\\Administrator\\.workbuddy\\binaries\\python\\envs\\gaokao-tk\\Lib\\site-packages\\PyInstaller\\hooks'
+41598 INFO: Processing standard module hook 'hook-webbrowser.py' from 'C:\\Users\\Administrator\\.workbuddy\\binaries\\python\\envs\\gaokao-tk\\Lib\\site-packages\\PyInstaller\\hooks'
+42540 INFO: Processing standard module hook 'hook-charset_normalizer.py' from 'C:\\Users\\Administrator\\.workbuddy\\binaries\\python\\envs\\gaokao-tk\\Lib\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks'
+43675 INFO: Processing standard module hook 'hook-lxml.isoschematron.py' from 'C:\\Users\\Administrator\\.workbuddy\\binaries\\python\\envs\\gaokao-tk\\Lib\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks'
+44017 INFO: Processing standard module hook 'hook-zoneinfo.py' from 'C:\\Users\\Administrator\\.workbuddy\\binaries\\python\\envs\\gaokao-tk\\Lib\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks'
+44123 WARNING: Hidden import "tzdata" not found!
+44878 INFO: Processing standard module hook 'hook-PIL.SpiderImagePlugin.py' from 'C:\\Users\\Administrator\\.workbuddy\\binaries\\python\\envs\\gaokao-tk\\Lib\\site-packages\\PyInstaller\\hooks'
+45010 INFO: Processing standard module hook 'hook-_tkinter.py' from 'C:\\Users\\Administrator\\.workbuddy\\binaries\\python\\envs\\gaokao-tk\\Lib\\site-packages\\PyInstaller\\hooks'
+45014 INFO: Processing standard module hook 'hook-lxml.objectify.py' from 'C:\\Users\\Administrator\\.workbuddy\\binaries\\python\\envs\\gaokao-tk\\Lib\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks'
+45036 INFO: Performing binary vs. data reclassification (971 entries)
+46244 INFO: Looking for ctypes DLLs
+46349 WARNING: Ignoring AppKit.framework/AppKit imported from C:\Users\Administrator\.workbuddy\binaries\python\envs\gaokao-tk\Lib\site-packages\darkdetect\_mac_detect.py - only basenames are supported with ctypes imports!
+46418 INFO: Analyzing run-time hooks ...
+46421 INFO: Including run-time hook 'pyi_rth_inspect.py' from 'C:\\Users\\Administrator\\.workbuddy\\binaries\\python\\envs\\gaokao-tk\\Lib\\site-packages\\PyInstaller\\hooks\\rthooks'
+46438 INFO: Including run-time hook 'pyi_rth_pkgutil.py' from 'C:\\Users\\Administrator\\.workbuddy\\binaries\\python\\envs\\gaokao-tk\\Lib\\site-packages\\PyInstaller\\hooks\\rthooks'
+46447 INFO: Including run-time hook 'pyi_rth_multiprocessing.py' from 'C:\\Users\\Administrator\\.workbuddy\\binaries\\python\\envs\\gaokao-tk\\Lib\\site-packages\\PyInstaller\\hooks\\rthooks'
+46452 INFO: Including run-time hook 'pyi_rth__tkinter.py' from 'C:\\Users\\Administrator\\.workbuddy\\binaries\\python\\envs\\gaokao-tk\\Lib\\site-packages\\PyInstaller\\hooks\\rthooks'
+46503 INFO: Creating base_library.zip...
+46562 INFO: Looking for dynamic libraries
+50060 INFO: Extra DLL search directories (AddDllDirectory): []
+50060 INFO: Extra DLL search directories (PATH): []
+54794 INFO: Warnings written to C:\Users\Administrator\AppData\Local\Temp\gaokao_build_win7\work\gaokao_app\warn-gaokao_app.txt
+54868 INFO: Graph cross-reference written to C:\Users\Administrator\AppData\Local\Temp\gaokao_build_win7\work\gaokao_app\xref-gaokao_app.html
+54963 INFO: checking PYZ
+54963 INFO: Building PYZ because PYZ-00.toc is non existent
+54963 INFO: Building PYZ (ZlibArchive) C:\Users\Administrator\AppData\Local\Temp\gaokao_build_win7\work\gaokao_app\PYZ-00.pyz
+55867 INFO: Building PYZ (ZlibArchive) C:\Users\Administrator\AppData\Local\Temp\gaokao_build_win7\work\gaokao_app\PYZ-00.pyz completed successfully.
+55907 INFO: checking PKG
+55908 INFO: Building PKG because PKG-00.toc is non existent
+55908 INFO: Building PKG (CArchive) gaokao_volunteer.pkg
+55963 INFO: Building PKG (CArchive) gaokao_volunteer.pkg completed successfully.
+55966 INFO: Bootloader C:\Users\Administrator\.workbuddy\binaries\python\envs\gaokao-tk\Lib\site-packages\PyInstaller\bootloader\Windows-64bit-intel\runw.exe
+55966 INFO: checking EXE
+55966 INFO: Building EXE because EXE-00.toc is non existent
+55966 INFO: Building EXE from EXE-00.toc
+55983 INFO: Copying bootloader EXE to C:\Users\Administrator\AppData\Local\Temp\gaokao_build_win7\work\gaokao_app\gaokao_volunteer.exe
+56013 INFO: Copying icon to EXE
+56034 INFO: Copying 0 resources to EXE
+56034 INFO: Embedding manifest in EXE
+56043 INFO: Appending PKG archive to EXE
+56052 INFO: Fixing EXE headers
+56167 WARNING: Execution of 'update_exe_pe_checksum' failed on attempt #1 / 20: PermissionError(13, 'Permission denied'). Retrying in 0.05 second(s)...
+56232 WARNING: Execution of 'update_exe_pe_checksum' failed on attempt #2 / 20: PermissionError(13, 'Permission denied'). Retrying in 0.06 second(s)...
+56305 INFO: Building EXE from EXE-00.toc completed successfully.
+56320 INFO: checking COLLECT
+56321 INFO: Building COLLECT because COLLECT-00.toc is non existent
+56324 INFO: Building COLLECT COLLECT-00.toc
+62268 INFO: Building COLLECT COLLECT-00.toc completed successfully.
+62293 INFO: Build complete! The results are available in: C:\Users\Administrator\AppData\Local\Temp\gaokao_build_win7\dist
+  [OK] PyInstaller 完成
+
+[4/5] 复制产物
+  [提示] 旧产物已避让至 高考志愿填报助手.old9
+  [OK] EXE 已重命名: gaokao_volunteer.exe -> 高考志愿填报助手.exe
+  [OK] 产物目录: D:/CodeArts/gz/gaokao-volunteer-app\dist\高考志愿填报助手
+
+[5/5] 产物自检
+  EXE: D:/CodeArts/gz/gaokao-volunteer-app\dist\高考志愿填报助手\高考志愿填报助手.exe  (5.0 MB)
+  内置数据: 206.7 MB
+  目录总大小: 480.1 MB
+  版本校验：请运行 verify_win7_exe.py（解包 PYZ 取常量，权威）
+
+BUILD_DONE D:/CodeArts/gz/gaokao-volunteer-app\dist\高考志愿填报助手\高考志愿填报助手.exe

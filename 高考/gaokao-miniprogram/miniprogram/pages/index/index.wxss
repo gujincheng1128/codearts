@@ -1,0 +1,71 @@
+/* pages/index/index.wxss */
+.welcome-section {
+  background: linear-gradient(135deg, #1890FF 0%, #0050B3 100%);
+  color: #fff;
+  padding: 60rpx 24rpx;
+  border-radius: 0 0 32rpx 32rpx;
+  margin: -24rpx -24rpx 24rpx -24rpx;
+  text-align: center;
+}
+
+.welcome-title {
+  font-size: 48rpx;
+  font-weight: bold;
+  margin-bottom: 16rpx;
+  letter-spacing: 2rpx;
+}
+
+.welcome-subtitle {
+  font-size: 26rpx;
+  opacity: 0.9;
+}
+
+.input-section {
+  margin-top: 24rpx;
+}
+
+.input-label {
+  font-size: 28rpx;
+  color: #666;
+  margin-bottom: 12rpx;
+}
+
+.score-input {
+  width: 100%;
+  height: 80rpx;
+  background: #f5f7fa;
+  border-radius: 12rpx;
+  padding: 0 24rpx;
+  font-size: 36rpx;
+  font-weight: bold;
+  color: #333;
+  box-sizing: border-box;
+}
+
+.density-info {
+  margin-top: 20rpx;
+}
+
+.quick-action {
+  background: #f9fafb;
+  border-radius: 16rpx;
+  padding: 32rpx 24rpx;
+  text-align: center;
+  transition: all 0.3s;
+}
+
+.quick-action:active {
+  transform: scale(0.95);
+  background: #E6F7FF;
+}
+
+.action-icon {
+  font-size: 56rpx;
+  margin-bottom: 12rpx;
+}
+
+.action-text {
+  font-size: 26rpx;
+  color: #333;
+  font-weight: 500;
+}

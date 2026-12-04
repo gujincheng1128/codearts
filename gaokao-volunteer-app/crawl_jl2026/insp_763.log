@@ -1,0 +1,14 @@
+keys: ['id', 'channelId', 'channelName', 'topicId', 'frontChannelLevelVos', 'instance', 'isCanEdit', 'modelId', 'orgId', 'orgName', 'publishUserId', 'siteId', 'title', 'shortTitle', 'secretId', 'status', 'bornType', 'sortNum', 'isTop', 'topTime', 'createTime', 'createTimeStr', 'publishTime', 'isPublishPc', 'isPublishWap', 'isPublishApp', 'isPublishApplet', 'hasStatic', 'collectType', 'likes', 'comments', 'views', 'visitors', 'favorites', 'contentSourceName', 'contentSourceLink', 'openNewWindow', 'url', 'previewUrl', 'enclosureUpload', 'textLibrary', 'textLibraryDownCnt', 'publishTimeStr', 'author', 'summary', 'headImag', 'indexNum', 'tagWord', 'keyWord', 'outLink', 'workInstanceId', 'submitUser', 'auditNodes', 'isLike', 'txts']
+title: 吉林省2026年高考征集志愿：本科批征集志愿（第一轮）考生须知
+channelId: 10327
+  level: 6716 考试项目 
+  level: 9942 普通高考 
+  level: 10227 资讯栏目 
+  level: 10327 通知公告 
+  level: 202763 详情 
+
+frontChannelLevelVos: {"id": 6716, "channelName": "考试项目", "path": "ksxm", "url": "https://www.jleea.com.cn/front/channel/6716"}
+
+content len: 0
+
+text: 

@@ -1,0 +1,14 @@
+总行数 436
+  80| def log(msg):
+  90| def fetch(pid, cat, sid, page=1):
+  91|     """返回 (code, items, numFound, message)。
+ 110|     return code, (d.get('item') or []), d.get('numFound'), ''
+ 113| def to_rec(item, prov_name, cat):
+ 153| def save_land(data):
+ 177| def load_state():
+ 190| def save_state(st):
+ 197| def derive_targets(data):
+ 215| def build_pool(data, t):
+ 242| def wait_rate_limit(tag):
+ 253| def selfcheck():
+ 278| def main():

@@ -1,0 +1,42 @@
+== _build74.log ==
+  
+  [1/5] 环境校验
+    Python: 3.8.10  (D:\ruanjian\python38\python.exe)
+    [OK] Python 3.8 —— win7 兼容基线
+    [OK] 内置数据: 173.9 MB
+  
+  [2/5] 注入 safe-delete 绕过
+    [OK] 已注入
+  >>   Python: 3.8.10  (D:\ruanjian\python38\python.exe)
+  >> 1807 INFO: Python: 3.8.10
+  >> 7884 INFO: Looking for Python shared library...
+  >> 7884 INFO: Using Python shared library: D:\ruanjian\python38\python38.dll
+
+== _build75.log ==
+  
+  [1/5] 环境校验
+    Python: 3.8.10  (D:\ruanjian\python38\python.exe)
+    [OK] Python 3.8 —— win7 兼容基线
+    [OK] 内置数据: 173.9 MB
+  
+  [2/5] 注入 safe-delete 绕过
+    [OK] 已注入
+  >>   Python: 3.8.10  (D:\ruanjian\python38\python.exe)
+  >> 662 INFO: Python: 3.8.10
+  >> 3321 INFO: Looking for Python shared library...
+  >> 3321 INFO: Using Python shared library: D:\ruanjian\python38\python38.dll
+
+== _build76.log ==
+  
+  [1/5] 环境校验
+    Python: 3.8.10  (D:\ruanjian\python38\python.exe)
+    [OK] Python 3.8 —— win7 兼容基线
+    [OK] 内置数据: 186.3 MB
+  
+  [2/5] 注入 safe-delete 绕过
+    [OK] 已注入
+  >>   Python: 3.8.10  (D:\ruanjian\python38\python.exe)
+  >> 705 INFO: Python: 3.8.10
+  >> 3422 INFO: Looking for Python shared library...
+  >> 3422 INFO: Using Python shared library: D:\ruanjian\python38\python38.dll
+

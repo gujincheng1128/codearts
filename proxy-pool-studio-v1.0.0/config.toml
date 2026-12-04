@@ -1,0 +1,244 @@
+#:schema ./config-schema.json
+
+# Log why each individual proxy failed. Very verbose.
+debug = false
+
+[output]
+# Where results are written. Ignored in Docker, which always uses the ./out volume.
+path = "./out"
+
+# true = fastest first, measured as the time to complete the whole check request.
+# false = by protocol, IP and port, which is stable between runs.
+sort_by_speed = true
+
+# proxies/all.txt (with protocol prefix) plus one file per protocol (without).
+# The proxies/ directory is replaced on every run that has something to write.
+# At least one of [output.txt] and [output.json] must stay enabled.
+[output.txt]
+enabled = true
+
+# proxies.json and proxies_pretty.json.
+[output.json]
+enabled = true
+
+# The ASN and geolocation databases are GeoLite Data created by MaxMind, available
+# from https://www.maxmind.com, under https://www.maxmind.com/en/geolite2/eula.
+#
+# A failed download doesn't stop the run. The copy from an earlier run is used, and
+# without one the field stays null in the output.
+
+# Network owner of the exit IP. Offline database (~9 MB), downloaded on the first run
+# and again only when a newer one is published. Only works if check_url reveals the
+# exit IP (see below).
+include_asn = true
+
+# Country, city and coordinates of the exit IP. Offline database (~50 MB), downloaded
+# on the first run and again only when a newer one is published. Only works if
+# check_url reveals the exit IP (see below).
+include_geolocation = true
+
+[checking]
+# URL every proxy must successfully fetch. Prefer https: the certificate is verified,
+# so the response cannot be faked by the proxy.
+#
+# The response body must be the exit IP for exit_ip, include_asn and
+# include_geolocation to work. Two shapes are understood:
+#   "1.2.3.4"                    the whole body is the address, e.g. ipv4.icanhazip.com
+#   {"origin": "1.2.3.4"}        httpbin-style JSON, e.g. httpbin.org/ip
+# Any other page (https://google.com, say) still proves the proxy works, but leaves
+# exit_ip, asn and geolocation null no matter what is enabled above.
+#
+# Set to "" to skip checking entirely and output everything scraped. The ASN and
+# geolocation databases are then not downloaded.
+check_url = "https://ipv4.icanhazip.com"
+
+# How many proxies to check at once. A run takes roughly
+# total_proxies / max_concurrent_checks * connect_timeout.
+# Raise it to finish sooner, lower it if your network gets unstable mid-run.
+# Automatically capped by the operating system's open-file limit.
+max_concurrent_checks = 512
+
+# Total seconds per check, covering the connection and the whole response. A proxy only
+# counts as working if it delivers the entire response within this, so one that connects
+# and then stalls is rejected rather than reported as working. Checks are never retried.
+timeout = 10.0
+
+# Seconds allowed to connect. Nearly every proxy in a public list is dead and costs
+# exactly this before being dropped, so this value decides how long a run takes far
+# more than `timeout` does. Lower it to finish sooner and keep only fast proxies.
+connect_timeout = 5.0
+
+# Sent to check_url. Some sites reject unknown or empty User-Agents.
+user_agent = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 Safari/537.36"
+
+# Classify every working proxy as 超级匿名 (elite) / 匿名 (anonymous) / 透明
+# (transparent). SOCKS proxies never modify headers, so they are always
+# elite. Our own public IP is fetched once to anchor the transparency test.
+anonymity = true
+
+# For an exact 匿名/超级匿名 split the response body must echo request
+# headers (Via, X-Forwarded-For, ...). Leave empty to analyze the check_url
+# body; set a header-echoing URL (e.g. an azenv mirror) here for precision.
+anonymity_check_url = ""
+
+[pool]
+# Every verified proxy (with anonymity level, response time, exit IP,
+# country/city/ASN) is stored in this SQLite database, and unchecked
+# imports can be added through the GUI's 快速导入.
+enabled = true
+path = "proxy_pool.db"
+
+[scraping]
+# Discard a source that yields more than this many proxies (0 = no limit). The whole
+# source is dropped, not truncated. Keep it above 65534 so a /16 CIDR still fits.
+# A reply over 1 KiB per proxy allowed here is dropped as well, while it downloads.
+max_proxies_per_source = 100000
+
+# Seconds to fetch one source, connection included. Sources are fetched in parallel, and
+# one that fails to connect or answers 408, 429, 500, 502, 503 or 504 is retried up to
+# twice. The ASN and geolocation downloads have no such limit: they only give up after a
+# minute without data.
+timeout = 10.0
+
+# Seconds allowed to connect to a source.
+connect_timeout = 5.0
+
+# Fetch sources and the ASN and geolocation databases through this proxy, e.g.
+# "socks5://user:pass@host:port". Has no effect on proxy checking. Leave empty to connect
+# directly, or through the system's proxy settings (such as HTTPS_PROXY) if it has any.
+proxy = ""
+
+# Sent when fetching sources.
+user_agent = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 Safari/537.36"
+
+# Sources are grouped by protocol. The group decides the protocol, unless an entry
+# carries its own scheme. Setting enabled = false on a group skips its sources and
+# also discards proxies of that scheme found in the other groups.
+#
+# Duplicates are removed across all sources, so overlapping lists are fine.
+#
+# Any text format works as long as host and port stay together, since proxies are
+# pattern-matched out, so HTML and JSON need no cleanup. Recognized forms:
+#   1.2.3.4:8080
+#   proxy.example.com:8080
+#   socks5://1.2.3.4:1080
+#   user:pass@1.2.3.4:8080
+#   1.2.3.0/24:8080          CIDR, /16 to /32, expanded to every host
+
+[scraping.http]
+enabled = true
+urls = [
+  # Local files work too:
+  #   "./my_http_proxies.txt",
+  #   "C:/Users/user/Desktop/my_http_proxies.txt",
+  #   "file:///home/user/my_http_proxies.txt",
+  #
+  # Sources needing authentication or custom headers take the long form:
+  #   { url = "https://some.api/endpoint", basic_auth = { username = "user", password = "password123" } },
+  #   { url = "https://some.api/endpoint", headers = { Authorization = "Bearer YOUR_API_KEY" } },
+
+  "https://api.proxyscrape.com/v2/?request=displayproxies&protocol=http",
+  "https://api.proxyscrape.com/v3/free-proxy-list/get?request=displayproxies&proxy_format=protocolipport&format=text",
+  "https://proxyspace.pro/https.txt",
+  "https://raw.githubusercontent.com/6yyn/free-proxy-list/refs/heads/main/http.txt",
+  "https://raw.githubusercontent.com/Bes-js/public-proxy-list/refs/heads/main/proxies.txt",
+  "https://raw.githubusercontent.com/EDT-Pages/Proxy-List/refs/heads/main/data/http.json",
+  "https://raw.githubusercontent.com/Tianndev/free-proxy/refs/heads/main/proxy/http.txt",
+  "https://raw.githubusercontent.com/anutmagang/Free-HighQuality-Proxy-Socks/refs/heads/main/results/all.txt",
+  "https://raw.githubusercontent.com/databay-labs/free-proxy-list/refs/heads/master/http.txt",
+  "https://raw.githubusercontent.com/dinoz0rg/proxy-list/refs/heads/main/checked_proxies/http.txt",
+  "https://raw.githubusercontent.com/hproxy-com/free-proxy-list/refs/heads/main/http.txt",
+  "https://raw.githubusercontent.com/hproxy-com/free-proxy-list/refs/heads/main/https.txt",
+  "https://raw.githubusercontent.com/maximilianfeix/free-proxy-list/refs/heads/main/https.txt",
+  "https://raw.githubusercontent.com/mmpx12/proxy-list/refs/heads/master/http.txt",
+  "https://raw.githubusercontent.com/proxmint/free-proxy-list/refs/heads/main/proxies/http.txt",
+  "https://raw.githubusercontent.com/stormsia/proxy-list/refs/heads/main/http.txt",
+  "https://raw.githubusercontent.com/vmheaven/VMHeaven.io-Free-Proxy-List/refs/heads/main/https.txt",
+  "https://raw.githubusercontent.com/watchttvv/free-proxy-list/refs/heads/main/proxy.txt",
+  "https://raw.githubusercontent.com/xyzs996/free-proxy-health-list/refs/heads/main/proxies/protocols/http/data.txt",
+  "https://raw.githubusercontent.com/xyzs996/free-proxy-health-list/refs/heads/main/proxies/protocols/https/data.txt",
+  "https://raw.githubusercontent.com/zloi-user/hideip.me/refs/heads/main/connect.txt",
+
+  # ---- jsDelivr CDN 镜像（raw.githubusercontent 被污染时的可靠通道，2026-11-20 实测存活）----
+  "https://cdn.jsdelivr.net/gh/MADEVAL/free-proxy-list@main/mix.txt",
+  "https://cdn.jsdelivr.net/gh/MADEVAL/free-proxy-list@main/http.txt",
+  "https://cdn.jsdelivr.net/gh/MADEVAL/free-proxy-list@main/https.txt",
+  "https://cdn.jsdelivr.net/gh/MuRongPIG/Proxy-Master@main/http.txt",
+  "https://cdn.jsdelivr.net/gh/Anonym0usWork1221/Free-Proxies@main/proxy_files/http_proxies.txt",
+  "https://cdn.jsdelivr.net/gh/proxifly/free-proxy-list@main/proxies/protocols/http/data.txt",
+  "https://cdn.jsdelivr.net/gh/TheSpeedX/PROXY-List@master/http.txt",
+  "https://cdn.jsdelivr.net/gh/TheSpeedX/SOCKS-List@master/http.txt",
+  "https://cdn.jsdelivr.net/gh/jetkai/proxy-list@main/online-proxies/txt/proxies-https.txt",
+  "https://cdn.jsdelivr.net/gh/jetkai/proxy-list@main/online-proxies/txt/proxies-http.txt",
+  "https://cdn.jsdelivr.net/gh/sunny9577/proxy-scraper@master/generated/http_proxies.txt",
+  "https://cdn.jsdelivr.net/gh/ProxyScrape/free-proxy-list@main/proxies/protocols/http/data.txt",
+  "https://cdn.jsdelivr.net/gh/ALIILAPRO/Proxy@main/http.txt",
+  "https://cdn.jsdelivr.net/gh/monosans/proxy-list@main/proxies/http.txt",
+  "https://cdn.jsdelivr.net/gh/zloi-user/hideip.me@main/https.txt",
+  "https://cdn.jsdelivr.net/gh/clarketm/proxy-list@master/proxy-list-raw.txt",
+  "https://cdn.jsdelivr.net/gh/zloi-user/hideip.me@main/http.txt",
+  "https://cdn.jsdelivr.net/gh/mmpx12/proxy-list@master/https.txt",
+  "https://cdn.jsdelivr.net/gh/roosterkid/openproxylist@main/HTTPS_RAW.txt",
+  "https://proxyspace.pro/http.txt",
+  "https://api.openproxylist.xyz/http.txt",
+]
+
+[scraping.socks4]
+enabled = true
+urls = [
+  "https://api.proxyscrape.com/v2/?request=displayproxies&protocol=socks4",
+  "https://raw.githubusercontent.com/Anonym0usWork1221/Free-Proxies/refs/heads/main/proxy_files/socks4_proxies.txt",
+  "https://raw.githubusercontent.com/databay-labs/free-proxy-list/refs/heads/master/socks4.txt",
+  "https://raw.githubusercontent.com/hproxy-com/free-proxy-list/refs/heads/main/socks4.txt",
+  "https://raw.githubusercontent.com/proxio-io/proxy-list/refs/heads/main/socks4.txt",
+  "https://raw.githubusercontent.com/proxmint/free-proxy-list/refs/heads/main/proxies/socks4.txt",
+  "https://raw.githubusercontent.com/sunny9577/proxy-scraper/refs/heads/master/generated/socks4_proxies.txt",
+  "https://raw.githubusercontent.com/vmheaven/VMHeaven.io-Free-Proxy-List/refs/heads/main/socks4.txt",
+
+  # ---- jsDelivr CDN 镜像（2026-11-20 实测存活）----
+  "https://cdn.jsdelivr.net/gh/MADEVAL/free-proxy-list@main/socks4.txt",
+  "https://cdn.jsdelivr.net/gh/TheSpeedX/SOCKS-List@master/socks4.txt",
+  "https://cdn.jsdelivr.net/gh/mmpx12/proxy-list@master/socks4.txt",
+  "https://cdn.jsdelivr.net/gh/monosans/proxy-list@main/proxies/socks4.txt",
+  "https://cdn.jsdelivr.net/gh/proxifly/free-proxy-list@main/proxies/protocols/socks4/data.txt",
+  "https://cdn.jsdelivr.net/gh/zloi-user/hideip.me@main/socks4.txt",
+  "https://cdn.jsdelivr.net/gh/ProxyScrape/free-proxy-list@main/proxies/protocols/socks4/data.txt",
+  "https://cdn.jsdelivr.net/gh/roosterkid/openproxylist@main/SOCKS4_RAW.txt",
+]
+
+[scraping.socks5]
+enabled = true
+urls = [
+  "https://api.proxyscrape.com/v2/?request=displayproxies&protocol=socks5",
+  "https://raw.githubusercontent.com/EDT-Pages/Proxy-List/refs/heads/main/data/socks5.json",
+  "https://raw.githubusercontent.com/ProxyScrape/free-proxy-list/refs/heads/main/proxies/protocols/socks5/data.txt",
+  "https://raw.githubusercontent.com/Tianndev/free-proxy/refs/heads/main/proxy/socks5.txt",
+  "https://raw.githubusercontent.com/TuanMinPay/live-proxy/refs/heads/master/socks5.txt",
+  "https://raw.githubusercontent.com/VPSLabCloud/VPSLab-Free-Proxy-List/refs/heads/main/socks5_all.txt",
+  "https://raw.githubusercontent.com/databay-labs/free-proxy-list/refs/heads/master/socks5.txt",
+  "https://raw.githubusercontent.com/dinoz0rg/proxy-list/refs/heads/main/checked_proxies/socks5.txt",
+  "https://raw.githubusercontent.com/dpangestuw/Free-Proxy/refs/heads/main/socks5_proxies.txt",
+  "https://raw.githubusercontent.com/elliottophellia/proxylist/refs/heads/master/results/socks5/global/socks5_checked.txt",
+  "https://raw.githubusercontent.com/hproxy-com/free-proxy-list/refs/heads/main/socks5.txt",
+  "https://raw.githubusercontent.com/iplocate/free-proxy-list/refs/heads/main/protocols/socks5.txt",
+  "https://raw.githubusercontent.com/litportnet/free-proxy-list/refs/heads/main/proxies/socks5.txt",
+  "https://raw.githubusercontent.com/maximilianfeix/free-proxy-list/refs/heads/main/socks5.txt",
+  "https://raw.githubusercontent.com/nguyenduytan/NDT-Proxy-Scraper/refs/heads/main/socks5.txt",
+  "https://raw.githubusercontent.com/proxifly/free-proxy-list/refs/heads/main/proxies/protocols/socks5/data.txt",
+  "https://raw.githubusercontent.com/proxy-free/free-proxy-list/refs/heads/main/socks5.txt",
+  "https://raw.githubusercontent.com/stormsia/proxy-list/refs/heads/main/socks5.txt",
+  "https://raw.githubusercontent.com/sunny9577/proxy-scraper/refs/heads/master/generated/socks5_proxies.txt",
+  "https://raw.githubusercontent.com/vmheaven/VMHeaven.io-Free-Proxy-List/refs/heads/main/socks5.txt",
+  "https://raw.githubusercontent.com/wyattowalsh/proxywhirl/refs/heads/main/web/public/proxy-lists/socks5.txt",
+  "https://raw.githubusercontent.com/z3a4/free-proxy-list/refs/heads/main/proxies/unchecked/socks5-proxies.txt",
+  "https://raw.githubusercontent.com/zloi-user/hideip.me/refs/heads/main/socks5.txt",
+
+  # ---- jsDelivr CDN 镜像（2026-11-20 实测存活）----
+  "https://cdn.jsdelivr.net/gh/MADEVAL/free-proxy-list@main/socks5.txt",
+  "https://cdn.jsdelivr.net/gh/Anonym0usWork1221/Free-Proxies@main/proxy_files/socks5_proxies.txt",
+  "https://cdn.jsdelivr.net/gh/TheSpeedX/SOCKS-List@master/socks5.txt",
+  "https://cdn.jsdelivr.net/gh/TheSpeedX/PROXY-List@master/socks5.txt",
+  "https://cdn.jsdelivr.net/gh/jetkai/proxy-list@main/online-proxies/txt/proxies-socks5.txt",
+  "https://cdn.jsdelivr.net/gh/mmpx12/proxy-list@master/socks5.txt",
+  "https://cdn.jsdelivr.net/gh/monosans/proxy-list@main/proxies/socks5.txt",
+]

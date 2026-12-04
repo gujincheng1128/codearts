@@ -1,0 +1,11 @@
+=== python 进程（按内存降序）===
+   PID 23392    1070.4       MB  D:\ruanjian\python\python3.13\python.exe
+   PID 7080     18.3         MB  D:\AiSof\WorkBuddy\.workbuddy\binaries\python\versions\3.13.12\python.exe
+   PID 10172    18.0         MB  D:\AiSof\WorkBuddy\.workbuddy\binaries\python\versions\3.13.12\python.exe
+   PID 16108    6.8          MB  D:\AiSof\WorkBuddy\.workbuddy\binaries\python\envs\gaokao-tk\Scripts\python.exe
+
+=== 双采样（25s）===
+   PID 23392    dOtherOps=91         dWriteTx=828          dReadTx=1160         ws=1070.5 MB
+   PID 7080     dOtherOps=144        dWriteTx=0            dReadTx=452814050    ws=28.4 MB
+   PID 10172    dOtherOps=0          dWriteTx=0            dReadTx=0            ws=18.0 MB
+   PID 16108    dOtherOps=1          dWriteTx=0            dReadTx=0            ws=6.8 MB

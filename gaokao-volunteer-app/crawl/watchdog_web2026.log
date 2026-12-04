@@ -1,0 +1,70 @@
+[2026-08-29 09:14:31] === watchdog 启动 (target=2952) ===
+[2026-08-29 09:14:31] 健康 pid=19824 hb_age=0.2min processed=1920/2952 (65.0%)
+[2026-08-29 09:15:31] 健康 pid=19824 hb_age=0.9min processed=1920/2952 (65.0%)
+[2026-08-29 09:16:31] 健康 pid=19824 hb_age=1.9min processed=1920/2952 (65.0%)
+[2026-08-29 09:17:31] 健康 pid=19824 hb_age=0.1min processed=1925/2952 (65.2%)
+[2026-08-29 09:18:31] 健康 pid=19824 hb_age=0.7min processed=1935/2952 (65.5%)
+[2026-08-29 09:19:31] 健康 pid=19824 hb_age=1.7min processed=1935/2952 (65.5%)
+[2026-08-29 09:20:31] 健康 pid=19824 hb_age=0.5min processed=1935/2952 (65.5%)
+[2026-08-29 09:21:31] 健康 pid=19824 hb_age=1.5min processed=1935/2952 (65.5%)
+[2026-08-29 09:22:31] 健康 pid=19824 hb_age=0.1min processed=1945/2952 (65.9%)
+[2026-08-29 09:23:31] 健康 pid=19824 hb_age=0.8min processed=1950/2952 (66.1%)
+[2026-08-29 09:24:31] 健康 pid=19824 hb_age=1.8min processed=1950/2952 (66.1%)
+[2026-08-29 09:25:31] 健康 pid=19824 hb_age=0.1min processed=1950/2952 (66.1%)
+[2026-08-29 09:26:31] 健康 pid=19824 hb_age=0.7min processed=1960/2952 (66.4%)
+[2026-08-29 09:27:31] 健康 pid=19824 hb_age=1.7min processed=1960/2952 (66.4%)
+[2026-08-29 09:28:31] 健康 pid=19824 hb_age=1.0min processed=1965/2952 (66.6%)
+[2026-08-29 09:29:31] 健康 pid=19824 hb_age=2.0min processed=1965/2952 (66.6%)
+[2026-08-29 11:40:28] === watchdog 启动 (target=2952) ===
+[2026-08-29 11:40:28] 健康 pid=19824 hb_age=0.4min processed=2385/2952 (80.8%)
+[2026-08-29 11:41:28] 健康 pid=19824 hb_age=1.4min processed=2385/2952 (80.8%)
+[2026-08-29 11:42:29] 健康 pid=19824 hb_age=2.4min processed=2385/2952 (80.8%)
+[2026-08-29 11:43:29] 健康 pid=19824 hb_age=0.0min processed=2395/2952 (81.1%)
+[2026-08-29 11:44:29] 健康 pid=19824 hb_age=0.5min processed=2400/2952 (81.3%)
+[2026-08-29 11:45:29] 健康 pid=19824 hb_age=1.5min processed=2400/2952 (81.3%)
+[2026-08-29 11:46:29] 健康 pid=19824 hb_age=2.5min processed=2400/2952 (81.3%)
+[2026-08-29 11:47:29] 健康 pid=19824 hb_age=3.5min processed=2400/2952 (81.3%)
+[2026-08-29 11:48:29] 健康 pid=19824 hb_age=0.5min processed=2405/2952 (81.5%)
+[2026-08-29 11:49:29] 健康 pid=19824 hb_age=1.5min processed=2405/2952 (81.5%)
+[2026-08-29 11:50:29] 健康 pid=19824 hb_age=0.4min processed=2405/2952 (81.5%)
+[2026-08-29 11:51:29] 健康 pid=19824 hb_age=1.4min processed=2405/2952 (81.5%)
+[2026-08-29 11:52:29] 健康 pid=19824 hb_age=0.4min processed=2405/2952 (81.5%)
+[2026-08-29 11:53:29] 健康 pid=19824 hb_age=1.4min processed=2405/2952 (81.5%)
+[2026-08-29 11:54:29] 健康 pid=19824 hb_age=0.1min processed=2410/2952 (81.6%)
+[2026-08-29 11:55:29] 健康 pid=19824 hb_age=1.1min processed=2410/2952 (81.6%)
+[2026-08-29 11:56:29] 健康 pid=19824 hb_age=2.1min processed=2410/2952 (81.6%)
+[2026-08-29 11:57:29] 健康 pid=19824 hb_age=0.8min processed=2415/2952 (81.8%)
+[2026-08-29 11:58:29] 健康 pid=19824 hb_age=1.8min processed=2415/2952 (81.8%)
+[2026-08-29 17:22:22] === watchdog 启动 (target=2952) ===
+[2026-08-29 17:22:22] [进程死亡] pid=None alive=False hb_age=113.0min processed=2946/2952 -> 重启
+[2026-08-29 17:22:22] worker 已拉起 (第1次)
+[2026-08-29 17:24:02] 健康 pid=8880 hb_age=1.5min processed=2946/2952 (99.8%)
+[2026-08-29 17:25:02] 健康 pid=8880 hb_age=2.5min processed=2946/2952 (99.8%)
+[2026-08-29 17:26:02] 健康 pid=8880 hb_age=3.5min processed=2946/2952 (99.8%)
+[2026-08-29 17:27:02] [进程死亡] pid=8880 alive=False hb_age=4.5min processed=2946/2952 -> 重启
+[2026-08-29 17:27:02] 清PID失败: [safe-delete][SAFE_DELETE_FAIL_CLOSED] {"target": "D:\\CodeArts\\gz\\gaokao-volunteer-app\\crawl\\crawl_web2026.pid", "reason": "windows-sandbox-recycle-bin-unavailable"}
+[2026-08-29 17:27:02] worker 已拉起 (第2次)
+[2026-08-29 17:28:42] 健康 pid=10784 hb_age=1.6min processed=2946/2952 (99.8%)
+[2026-08-29 17:29:42] 健康 pid=10784 hb_age=2.6min processed=2946/2952 (99.8%)
+[2026-08-29 17:30:42] 健康 pid=10784 hb_age=3.6min processed=2946/2952 (99.8%)
+[2026-08-29 17:31:42] [进程死亡] pid=10784 alive=False hb_age=4.6min processed=2946/2952 -> 重启
+[2026-08-29 17:31:42] 清PID失败: [safe-delete][SAFE_DELETE_FAIL_CLOSED] {"target": "D:\\CodeArts\\gz\\gaokao-volunteer-app\\crawl\\crawl_web2026.pid", "reason": "windows-sandbox-recycle-bin-unavailable"}
+[2026-08-29 17:31:42] worker 已拉起 (第3次)
+[2026-08-29 17:33:22] 健康 pid=9192 hb_age=1.6min processed=2946/2952 (99.8%)
+[2026-08-29 17:34:22] 健康 pid=9192 hb_age=2.6min processed=2946/2952 (99.8%)
+[2026-08-29 17:35:22] 健康 pid=9192 hb_age=3.6min processed=2946/2952 (99.8%)
+[2026-08-29 17:36:22] 健康 pid=9192 hb_age=4.6min processed=2946/2952 (99.8%)
+[2026-08-29 17:37:22] [进程死亡] pid=9192 alive=False hb_age=5.6min processed=2946/2952 -> 重启
+[2026-08-29 17:37:22] 清PID失败: [safe-delete][SAFE_DELETE_FAIL_CLOSED] {"target": "D:\\CodeArts\\gz\\gaokao-volunteer-app\\crawl\\crawl_web2026.pid", "reason": "windows-sandbox-recycle-bin-unavailable"}
+[2026-08-29 17:37:23] worker 已拉起 (第4次)
+[2026-08-29 17:39:03] [进程死亡] pid=636 alive=False hb_age=1.6min processed=2946/2952 -> 重启
+[2026-08-29 17:39:03] 清PID失败: [safe-delete][SAFE_DELETE_FAIL_CLOSED] {"target": "D:\\CodeArts\\gz\\gaokao-volunteer-app\\crawl\\crawl_web2026.pid", "reason": "windows-sandbox-recycle-bin-unavailable"}
+[2026-08-29 17:39:03] worker 已拉起 (第5次)
+[2026-08-29 17:40:43] [进程死亡] pid=1256 alive=False hb_age=1.6min processed=2946/2952 -> 重启
+[2026-08-29 17:40:43] 清PID失败: [safe-delete][SAFE_DELETE_FAIL_CLOSED] {"target": "D:\\CodeArts\\gz\\gaokao-volunteer-app\\crawl\\crawl_web2026.pid", "reason": "windows-sandbox-recycle-bin-unavailable"}
+[2026-08-29 17:40:43] worker 已拉起 (第6次)
+[2026-08-29 17:42:23] [进程死亡] pid=9020 alive=False hb_age=1.6min processed=2946/2952 -> 重启
+[2026-08-29 17:42:23] 清PID失败: [safe-delete][SAFE_DELETE_FAIL_CLOSED] {"target": "D:\\CodeArts\\gz\\gaokao-volunteer-app\\crawl\\crawl_web2026.pid", "reason": "windows-sandbox-recycle-bin-unavailable"}
+[2026-08-29 17:42:23] worker 已拉起 (第7次)
+[2026-08-29 17:44:03] 健康 pid=10016 hb_age=1.6min processed=2946/2952 (99.8%)
+[2026-08-29 17:45:03] 健康 pid=10016 hb_age=2.6min processed=2946/2952 (99.8%)

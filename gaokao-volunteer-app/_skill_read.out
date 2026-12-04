@@ -1,0 +1,62 @@
+总长 61171
+---
+name: "gaokao-volunteer-exe-build"
+description: |
+  高考志愿填报助手（gaokao-volunteer-app）Win7 独立 EXE 构建与重构流水线技能。
+  当用户要求对本软件做"重构/加固/测试/打包 EXE/版本递增/入库"时使用。
+  覆盖：架构总览、Win7 打包环境（Python 3.8 + PyInstaller onedir）、版本号六处同步规则、
+  测试套件运行与 headless / basetemp 护栏陷阱、数据治理铁律（判重键完整集、group_code 非唯一键、
+  官方空白 vs 数据空洞、覆盖率报数口径）、gk100 数据源卫星状态与饱和判定协议、
+  **省考试院官网 PDF 数据源通用打法（水印净化 / 简称映射 / 量纲隔离 / 自校验锚点）**、
+  eol / zjzw / gaokao.cn 三源硬约束与占位值陷阱、
+  verify_win7_exe 校验（含 marshal 解释器兼容铁律）、知识库沉淀。
+version: "1.5.3"
+author: "星空有你 / 龙儿"
+agent_created: true
+tags: [gaokao, build, pyinstaller, win7, exe, refactor, data-governance, gk100, mixin-split]
+created: 2026-09-02
+updated: 2026-09-23
+---
+
+# 高考志愿填报助手 — Win7 EXE 构建与重构流水线
+
+## 何时使用
+- 用户要求重构/加固 `gaokao_app` 代码并重新出包
+- 用户要求"打包 Win7 可独立运行的 EXE"、"版本号递增"、"加入知识库"
+- 任何涉及 `dist/高考志愿填报助手.exe` 产出的任务
+
+## 工程位置
+- 源码: `D:/CodeArts/gz/gaokao-volunteer-app`
+- 主包: `gaokao_app/`（`config_paths.py` 定义 `__version__`，唯一源）
+- 入口: `main.py`
+- 打包脚本: `build_win7.py`（python38 + PyInstaller onedir）
+- 打包配置: `gaokao_app.spec`
+- 校验脚本: `verify_win7_exe.py`（解包 PYZ 取常量，权威版本校验）
+- 测试: `tests/`（pytest；`conftest.py` 自动跳过 `network`/`gui` 标记用例）
+- 数据: `builtin_data.json`（~167MB，运行时内置）
+
+## 模块架构（gaokao_app/）
+- `config_paths.py` — 版本号常量 `__version__`（唯一源）、路径
+- `config.py` — 配置项
+- `models.py` — 数据模型、`SearchParams`/`PlanParams`、`ValidationError`/`GaokaoError`
+- `engine.py` — 核心业务逻辑（查询/生成方案/校验），~1880 行
+- `gui.py` — CustomTkinter 界面，~4080 行（最大模块；`_show_error` 会真实构建 Tab）
+- `data_loader.py` — 内置数据加载
+- `data_updater.
+...
+agent_created 位置: 504 ）、gk100 数据源卫星状态与饱和判定协议、
+  **省考试院官网 PDF 数据源通用打法（水印净化 / 简称映射 / 量纲隔离 / 自校验锚点）**、
+  eol / zjzw / gaokao.cn 三源硬约束与占位值陷阱、
+  verify_win7_exe 校验（含 marshal 解释器兼容铁律）、知识库沉淀。
+version: "1.5.3"
+author: "星空有你 / 龙儿"
+agent_created: true
+tags: [gaokao, build, pyinstaller, win7, exe, refactor, data-governance, gk100, mixin-split]
+created: 2026-09-02
+updated: 2026-09-23
+---
+
+# 高考志愿填报助手 — Win7 EXE 构建与重构流水线
+
+## 何时使用
+- 

@@ -1,0 +1,194 @@
+<UserControl x:Class="GaokaoVolunteer.WPF.Views.DataAnalysisView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:lvc="clr-namespace:LiveChartsCore.SkiaSharpView.WPF;assembly=LiveChartsCore.SkiaSharpView.WPF"
+             mc:Ignorable="d" 
+             d:DesignHeight="700" d:DesignWidth="1200">
+    <Grid Margin="20">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+        
+        <!-- 标题 -->
+        <TextBlock Grid.Row="0" Text="📊 数据分析" FontSize="24" FontWeight="Bold" Margin="0,0,0,15"/>
+        
+        <!-- 筛选栏 -->
+        <Border Grid.Row="1" Background="#F5F5F5" CornerRadius="8" Padding="15" Margin="0,0,0,15">
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+                <TextBlock Text="对比模式：" VerticalAlignment="Center" FontWeight="Medium"/>
+                <ComboBox ItemsSource="{Binding ComparisonModes}"
+                          SelectedItem="{Binding SelectedComparisonMode}"
+                          Width="120" Margin="0,0,20,0"/>
+                
+                <TextBlock Text="年份：" VerticalAlignment="Center" FontWeight="Medium"/>
+                <ComboBox ItemsSource="{Binding AvailableYears}"
+                          SelectedItem="{Binding SelectedYear}"
+                          Width="80" Margin="0,0,20,0"/>
+                
+                <TextBlock Text="科类：" VerticalAlignment="Center" FontWeight="Medium"/>
+                <ComboBox ItemsSource="{Binding SubjectTypes}"
+                          SelectedItem="{Binding SelectedSubjectType}"
+                          Width="100" Margin="0,0,20,0"/>
+                
+                <Button Content="🔄 刷新数据" 
+                        Command="{Binding RefreshAnalysisCommand}"
+                        Padding="15,8" Background="#2196F3" Foreground="White"
+                        FontWeight="Medium"/>
+            </StackPanel>
+        </Border>
+        
+        <!-- 内容区 -->
+        <Grid Grid.Row="2">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="2*"/>
+                <ColumnDefinition Width="1*"/>
+            </Grid.ColumnDefinitions>
+            
+            <!-- 左侧图表区 -->
+            <TabControl Grid.Column="0" Margin="0,0,15,0">
+                <!-- 分数分布 -->
+                <TabItem Header="📊 分数分布">
+                    <Grid>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="*"/>
+                        </Grid.RowDefinitions>
+                        <TextBlock Grid.Row="0" 
+                                   Text="{Binding SelectedYear, StringFormat='{}{0}年一分段分数分布'}"
+                                   FontSize="14" FontWeight="Medium" Margin="10"/>
+                        <lvc:CartesianChart Grid.Row="1" 
+                                           Series="{Binding ScoreDistributionSeries}" 
+                                           XAxes="{Binding XAxes}" 
+                                           YAxes="{Binding YAxes}"
+                                           Margin="10"/>
+                    </Grid>
+                </TabItem>
+                
+                <!-- 投档线分布 -->
+                <TabItem Header="📈 投档线分布">
+                    <Grid>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="*"/>
+                        </Grid.RowDefinitions>
+                        <TextBlock Grid.Row="0" 
+                                   Text="{Binding SelectedYear, StringFormat='{}{0}年投档线分布'}"
+                                   FontSize="14" FontWeight="Medium" Margin="10"/>
+                        <lvc:CartesianChart Grid.Row="1" 
+                                           Series="{Binding AdmissionLineSeries}"
+                                           Margin="10"/>
+                    </Grid>
+                </TabItem>
+                
+                <!-- 多年对比 -->
+                <TabItem Header="📉 多年对比">
+                    <Grid>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="*"/>
+                        </Grid.RowDefinitions>
+                        <TextBlock Grid.Row="0" 
+                                   Text="{Binding SelectedComparisonMode, StringFormat='{}{0}趋势'}"
+                                   FontSize="14" FontWeight="Medium" Margin="10"/>
+                        <lvc:CartesianChart Grid.Row="1" 
+                                           Series="{Binding YearComparisonSeries}"
+                                           Margin="10"/>
+                    </Grid>
+                </TabItem>
+                
+                <!-- 高分趋势 -->
+                <TabItem Header="🔥 高分趋势">
+                    <Grid>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="*"/>
+                        </Grid.RowDefinitions>
+                        <TextBlock Grid.Row="0" 
+                                   Text="近5年600分以上人数趋势"
+                                   FontSize="14" FontWeight="Medium" Margin="10"/>
+                        <lvc:CartesianChart Grid.Row="1" 
+                                           Series="{Binding ScoreSegmentTrendSeries}"
+                                           Margin="10"/>
+                    </Grid>
+                </TabItem>
+            </TabControl>
+            
+            <!-- 右侧统计区 -->
+            <Grid Grid.Column="1">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                </Grid.RowDefinitions>
+                
+                <!-- 统计摘要 -->
+                <Border Grid.Row="0" Background="#E3F2FD" CornerRadius="8" Padding="15" Margin="0,0,0,15">
+                    <StackPanel>
+                        <TextBlock Text="📋 数据摘要" FontSize="16" FontWeight="Bold" Margin="0,0,0,10"/>
+                        <TextBlock Text="{Binding AnalysisSummary}" 
+                                   TextWrapping="Wrap" 
+                                   LineHeight="22"
+                                   FontSize="13"/>
+                    </StackPanel>
+                </Border>
+                
+                <!-- 关键指标 -->
+                <Border Grid.Row="1" Background="#FFF3E0" CornerRadius="8" Padding="15" Margin="0,0,0,15">
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                        </Grid.RowDefinitions>
+                        
+                        <StackPanel Grid.Row="0" Grid.Column="0" Margin="0,0,10,10">
+                            <TextBlock Text="平均投档分" FontSize="11" Foreground="#666"/>
+                            <TextBlock Text="{Binding AvgAdmissionScore}" 
+                                       FontSize="24" FontWeight="Bold" Foreground="#FF9800"/>
+                        </StackPanel>
+                        
+                        <StackPanel Grid.Row="0" Grid.Column="1" Margin="10,0,0,10">
+                            <TextBlock Text="投档线记录" FontSize="11" Foreground="#666"/>
+                            <TextBlock Text="{Binding TotalAdmissionLines}" 
+                                       FontSize="24" FontWeight="Bold" Foreground="#4CAF50"/>
+                        </StackPanel>
+                        
+                        <StackPanel Grid.Row="1" Grid.Column="0" Margin="0,0,10,0">
+                            <TextBlock Text="最高分" FontSize="11" Foreground="#666"/>
+                            <TextBlock Text="{Binding MaxAdmissionScore}" 
+                                       FontSize="20" FontWeight="Bold" Foreground="#2196F3"/>
+                        </StackPanel>
+                        
+                        <StackPanel Grid.Row="1" Grid.Column="1" Margin="10,0,0,0">
+                            <TextBlock Text="最低分" FontSize="11" Foreground="#666"/>
+                            <TextBlock Text="{Binding MinAdmissionScore}" 
+                                       FontSize="20" FontWeight="Bold" Foreground="#F44336"/>
+                        </StackPanel>
+                    </Grid>
+                </Border>
+                
+                <!-- 院校类型饼图 -->
+                <Border Grid.Row="2" Background="#F3E5F5" CornerRadius="8" Padding="15">
+                    <Grid>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="*"/>
+                        </Grid.RowDefinitions>
+                        <TextBlock Grid.Row="0" Text="🏫 院校类型分布" 
+                                   FontSize="14" FontWeight="Medium" Margin="0,0,0,10"/>
+                        <lvc:PieChart Grid.Row="1" 
+                                     Series="{Binding UniversityTypeSeries}"
+                                     LegendPosition="Right"/>
+                    </Grid>
+                </Border>
+            </Grid>
+        </Grid>
+    </Grid>
+</UserControl>

@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>2026年黑龙江省院校官网招生录取数据爬取 · 最终报告</title>
+<style>
+  body{font-family:-apple-system,"Microsoft YaHei",sans-serif;margin:0;background:#f5f6f8;color:#1f2329;padding:32px;}
+  .wrap{max-width:960px;margin:0 auto;background:#fff;border-radius:12px;padding:32px 40px;box-shadow:0 2px 12px rgba(0,0,0,.08);}
+  h1{font-size:24px;margin:0 0 4px;color:#0b5cad;}
+  .sub{color:#8a9099;font-size:13px;margin-bottom:24px;}
+  h2{font-size:17px;margin:28px 0 12px;padding-left:10px;border-left:4px solid #0b5cad;color:#0b5cad;}
+  table{width:100%;border-collapse:collapse;font-size:13px;margin:8px 0 16px;}
+  th,td{border:1px solid #e3e6eb;padding:8px 10px;text-align:left;vertical-align:top;}
+  th{background:#f0f4f8;font-weight:600;}
+  .ok{color:#1a7f37;font-weight:700;}
+  .warn{color:#b8860b;font-weight:700;}
+  .bad{color:#c0392b;font-weight:700;}
+  .num{font-size:30px;font-weight:800;color:#0b5cad;}
+  .grid{display:flex;gap:16px;flex-wrap:wrap;margin:12px 0;}
+  .card{flex:1;min-width:140px;background:#f7f9fc;border:1px solid #e3e6eb;border-radius:8px;padding:14px 16px;}
+  .card .k{font-size:12px;color:#8a9099;}
+  .card .v{font-size:22px;font-weight:700;margin-top:4px;}
+  code{background:#eef1f4;padding:1px 5px;border-radius:4px;font-size:12px;}
+  .note{background:#fff8e6;border:1px solid #ffe08a;border-radius:8px;padding:12px 16px;font-size:13px;line-height:1.7;}
+  .foot{margin-top:28px;color:#8a9099;font-size:12px;}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>2026年黑龙江省院校官网招生录取数据爬取</h1>
+  <div class="sub">最终报告 · 生成时间 2026-08-29 21:15 · 数据目录 D:\CodeArts\gz\gaokao-volunteer-app</div>
+
+  <h2>一、任务完成度</h2>
+  <div class="grid">
+    <div class="card"><div class="k">已处理院校</div><div class="v num">2952<span style="font-size:14px;color:#8a9099">/2952</span></div></div>
+    <div class="card"><div class="k">完成率</div><div class="v ok">100%</div></div>
+    <div class="card"><div class="k">官网命中</div><div class="v">26 条</div></div>
+    <div class="card"><div class="k">入库索引</div><div class="v">8 所</div></div>
+  </div>
+  <p>逐校访问 xls 名单全部 2952 所院校官网，检测其发布的"2026年在黑招生录取"信息。有官网的 2946 所已全部访问；其中 6 所因<strong>官网补全阶段缺失官网地址</strong>（website 为空）按设计跳过，已标记 <code>no_website</code> 计为完成。</p>
+
+  <h2>二、官网命中分类（共 26 条）</h2>
+  <table>
+    <tr><th>类别</th><th>条数</th><th>说明</th><th>是否入库</th></tr>
+    <tr><td class="ok">real_hit（真实命中）</td><td>6</td><td>官网确发布 2026 黑龙江招生录取信息</td><td class="ok">是</td></tr>
+    <tr><td class="warn">partial（部分命中）</td><td>2</td><td>含黑龙江招生录取公告但非逐专业录取线</td><td class="ok">是</td></tr>
+    <tr><td class="bad">false_positive（误判）</td><td>18</td><td>他省招生/政府网/官网栏目误命中</td><td class="bad">否</td></tr>
+    <tr><td>needs_review（待审）</td><td>0</td><td>已全部归档清零</td><td>-</td></tr>
+  </table>
+
+  <h3>real_hit（6 所，已入库）</h3>
+  <table>
+    <tr><th>official_code</th><th>院校</th><th>官网招生信息</th></tr>
+    <tr><td>4123013303</td><td>哈尔滨剑桥学院</td><td>2026年黑龙江省全国普通高等学校招生计划</td></tr>
+    <tr><td>4123014425</td><td>哈尔滨幼儿师范高等专科学校</td><td>2026年黑龙江省艺术类、体育类专科批</td></tr>
+    <tr><td>4123012908</td><td>大兴安岭职业学院</td><td>2026年普通高校招生第一批通知书已发出（黑龙江等10省市）</td></tr>
+    <tr><td>4121013207</td><td>大连科技学院</td><td>2026年四川专科、辽宁、广西、青海专科征集志愿录取公告</td></tr>
+    <tr><td>4123011446</td><td>黑龙江东方学院</td><td>2026年黑龙江省普通专升本录取分数</td></tr>
+    <tr><td>4123012728</td><td>黑龙江司法警官职业学院</td><td>2026年招生政治…（招生相关）</td></tr>
+  </table>
+
+  <h3>partial（2 所，已入库）</h3>
+  <table>
+    <tr><th>official_code</th><th>院校</th><th>官网招生信息</th></tr>
+    <tr><td>4123013451</td><td>哈尔滨城市职业学院</td><td>黑龙江省普通高校招生录取控制分数线公告（省控线）</td></tr>
+    <tr><td>4123010228</td><td>黑龙江中医药大学</td><td>关闭2026年本科招生录取期间咨询电话的通知</td></tr>
+  </table>
+
+  <h3>false_positive（18 所，仅归档不入库，节选）</h3>
+  <table>
+    <tr><th>official_code</th><th>院校</th><th>误判依据</th></tr>
+    <tr><td>4123014108</td><td>哈尔滨科学技术职业学院</td><td>电商培训活动非招生</td></tr>
+    <tr><td>4145014170</td><td>广西理工职业技术学院</td><td>广西2026录取，页面含"黑龙江"仅省份列表</td></tr>
+    <tr><td>4114014901</td><td>大同数据科技职业学院</td><td>他省（四川）招生通知非黑龙江</td></tr>
+    <tr><td>4121012730/4121013959/4121013958</td><td>三所大连职业学院</td><td>官网错识别为大连市政府网 dl.gov.cn</td></tr>
+    <tr><td>4113013402</td><td>河北外国语学院</td><td>河北省录取时间安排</td></tr>
+    <tr><td>4142014356</td><td>湖北体育职业学院</td><td>湖北体育局新闻</td></tr>
+    <tr><td>4151014767</td><td>甘孜职业学院</td><td>官网错识别为 gzz.gov.cn 政府网 + 李强黑龙江农业调研</td></tr>
+    <tr><td>4135013470</td><td>福州大学至诚学院</td><td>福建省专升本招生</td></tr>
+    <tr><td>4144012059</td><td>广东培正学院</td><td>官网"录取快讯"栏目标题无黑龙江证据</td></tr>
+    <tr><td>4150010618</td><td>重庆交通大学</td><td>海南/青海录取</td></tr>
+    <tr><td>4150014267</td><td>重庆交通职业学院</td><td>同海南/青海 + 官网错识别为 cqjtu 招生网</td></tr>
+    <tr><td>4123013732</td><td>黑龙江能源职业学院</td><td>教学成果奖公示非招生</td></tr>
+    <tr><td>4123014912</td><td>齐齐哈尔立德健康职业学院</td><td>"双师型"教师认定公示非招生</td></tr>
+    <tr><td colspan="3">其余 5 条见 web2026_hits_reviewed.json</td></tr>
+  </table>
+
+  <h2>三、入库成果</h2>
+  <p>主数据 <code>builtin_data.json</code> 中 <strong>8 所</strong>院校已写入 <code>hlj_2026_web_admission</code> 字段（官方招生信息链接索引，非结构化录取线）。结构化录取线仍来自省考试院源（major_toudang 物理20072+历史8881 条投档线）。</p>
+
+  <h2>四、数据质量提示（待修正项）</h2>
+  <div class="note">
+    <strong>1. 官网补全错识别（3 所大连职业学院）</strong>：4121012730 大连商务职业学院 / 4121013959 大连翻译职业学院 / 4121013958 大连软件职业学院 官网被补全为大连市政府网 dl.gov.cn，属上游数据错误，建议人工订正为各校真实官网。<br>
+    <strong>2. 官网补全缺失（6 所无官网）</strong>：4121014077 辽河石油职院、4132013981 南京中医药翰林学院、4133014916 湖州健康职院、4136014960 景德镇卫生健康职院、4143014817 长沙文创艺术职院、4152014538 毕节幼儿师范高专——website 为空，本次标记为 no_website，建议补全官网地址后重爬。<br>
+    <strong>3. 黑龙江中医药大学</strong>判 partial（片段含新疆本科招生，未明证黑龙江录取线），如官网确有黑龙江录取数据可改判 real_hit。
+  </div>
+
+  <h2>五、过程问题与修复</h2>
+  <table>
+    <tr><th>问题</th><th>根因</th><th>修复</th></tr>
+    <tr><td>进度死卡 2946/2952</td><td>worker 预过滤无官网学校，看门狗以 2952 为分母误判未完成而反复重启</td><td>标记 6 所 no_website + 去掉 worker 官网过滤；重跑验证 DONE=2952</td></tr>
+    <tr><td>进程频繁被系统回收</td><td>Windows 沙箱回收后台进程</td><td>看门狗（PID+心跳 staleness）自动续跑，本次累计回收重启 7 次</td></tr>
+    <tr><td>merge 漏新增 3 条</td><td>提取条件过严 + 依赖 raw 原始命中</td><td>增强 merge：优先用条目 url/snippet，放宽"招生/录取"条件</td></tr>
+  </table>
+
+  <h2>六、备份文件清单</h2>
+  <table>
+    <tr><th>文件</th><th>用途</th></tr>
+    <tr><td>crawl_state_web2026.json.bak_noWebsite_2026-08-29_*</td><td>标记 6 所前快照备份</td></tr>
+    <tr><td>web2026_raw.json.bak_noWebsite_2026-08-29_*</td><td>标记 6 所前原始命中备份</td></tr>
+    <tr><td>web2026_hits_reviewed.json.bak_archive_2026-08-29_172518</td><td>归档 7 条前审阅文件备份</td></tr>
+    <tr><td>builtin_data.json.bak_web2026links_2026-08-29</td><td>合并入库前主数据备份</td></tr>
+  </table>
+
+  <div class="foot">爬虫任务已正式结束（2952/2952 100%）。后续如需补全 6 所无官网院校，补全 website 字段后重跑 crawl_web2026.py 即可（修复后逻辑会正常计入）。</div>
+</div>
+</body>
+</html>

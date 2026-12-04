@@ -1,0 +1,469 @@
+{
+ "generated_at": "2026-09-16 14:07:41",
+ "mode": "apply",
+ "fill_flags": false,
+ "kzy_index_size": 3004,
+ "kzy_name_conflicts": [],
+ "matched": 2979,
+ "unmatched": [
+  {
+   "name": "公安消防部队高等专科学校",
+   "has_gaokao_id": false,
+   "school_status": "无数据"
+  },
+  {
+   "name": "北京师范大学珠海分校",
+   "has_gaokao_id": false,
+   "school_status": "已停办"
+  },
+  {
+   "name": "华北电力大学",
+   "has_gaokao_id": false,
+   "school_status": "活校·待拆分"
+  },
+  {
+   "name": "南京大学金陵学院",
+   "has_gaokao_id": false,
+   "school_status": "已停办"
+  },
+  {
+   "name": "大连翻译职业学院",
+   "has_gaokao_id": false,
+   "school_status": "无数据"
+  },
+  {
+   "name": "天津师范大学津沽学院",
+   "has_gaokao_id": false,
+   "school_status": "已停办"
+  },
+  {
+   "name": "天津开发区职业技术学院",
+   "has_gaokao_id": false,
+   "school_status": "无数据"
+  },
+  {
+   "name": "定西师范高等专科学校",
+   "has_gaokao_id": false,
+   "school_status": "无数据"
+  },
+  {
+   "name": "广东青年职业学院",
+   "has_gaokao_id": false,
+   "school_status": "无数据"
+  },
+  {
+   "name": "广西中远职业学院",
+   "has_gaokao_id": false,
+   "school_status": "无数据"
+  },
+  {
+   "name": "新疆农业大学科学技术学院",
+   "has_gaokao_id": false,
+   "school_status": "已停办"
+  },
+  {
+   "name": "新疆机电职业技术学院",
+   "has_gaokao_id": false,
+   "school_status": "无数据"
+  },
+  {
+   "name": "江西经济管理职业学院",
+   "has_gaokao_id": false,
+   "school_status": "无数据"
+  },
+  {
+   "name": "沈阳工业大学工程学院",
+   "has_gaokao_id": false,
+   "school_status": "已停办"
+  },
+  {
+   "name": "沈阳航空航天大学北方科技学院",
+   "has_gaokao_id": false,
+   "school_status": "已停办"
+  },
+  {
+   "name": "河北大学工商学院",
+   "has_gaokao_id": false,
+   "school_status": "已停办"
+  },
+  {
+   "name": "河北石油职业技术学院",
+   "has_gaokao_id": false,
+   "school_status": "已更名"
+  },
+  {
+   "name": "浙江电力职业技术学院",
+   "has_gaokao_id": false,
+   "school_status": "无数据"
+  },
+  {
+   "name": "湖南冶金职业技术学院",
+   "has_gaokao_id": false,
+   "school_status": "无数据"
+  },
+  {
+   "name": "湖南税务高等专科学校",
+   "has_gaokao_id": false,
+   "school_status": "无数据"
+  },
+  {
+   "name": "西安电子科技大学长安学院",
+   "has_gaokao_id": false,
+   "school_status": "已停办"
+  },
+  {
+   "name": "赤峰职业技术学院",
+   "has_gaokao_id": false,
+   "school_status": "无数据"
+  },
+  {
+   "name": "辽宁税务高等专科学校",
+   "has_gaokao_id": false,
+   "school_status": "无数据"
+  },
+  {
+   "name": "青海大学昆仑学院",
+   "has_gaokao_id": false,
+   "school_status": "已停办"
+  },
+  {
+   "name": "香港大学",
+   "has_gaokao_id": true,
+   "school_status": ""
+  },
+  {
+   "name": "香港演艺学院",
+   "has_gaokao_id": true,
+   "school_status": ""
+  },
+  {
+   "name": "澳门理工大学",
+   "has_gaokao_id": true,
+   "school_status": ""
+  },
+  {
+   "name": "香港理工大学",
+   "has_gaokao_id": true,
+   "school_status": ""
+  },
+  {
+   "name": "香港教育大学",
+   "has_gaokao_id": true,
+   "school_status": ""
+  },
+  {
+   "name": "岭南大学",
+   "has_gaokao_id": true,
+   "school_status": ""
+  },
+  {
+   "name": "空军勤务学院",
+   "has_gaokao_id": true,
+   "school_status": ""
+  },
+  {
+   "name": "香港浸会大学",
+   "has_gaokao_id": true,
+   "school_status": ""
+  },
+  {
+   "name": "澳门科技大学",
+   "has_gaokao_id": true,
+   "school_status": ""
+  },
+  {
+   "name": "澳门大学",
+   "has_gaokao_id": true,
+   "school_status": ""
+  },
+  {
+   "name": "澳门旅游大学",
+   "has_gaokao_id": true,
+   "school_status": ""
+  },
+  {
+   "name": "陕西省建筑工程总公司职工大学",
+   "has_gaokao_id": true,
+   "school_status": ""
+  },
+  {
+   "name": "武警指挥学院",
+   "has_gaokao_id": true,
+   "school_status": ""
+  },
+  {
+   "name": "北京理工大学国际教育学院",
+   "has_gaokao_id": true,
+   "school_status": ""
+  },
+  {
+   "name": "香港都会大学",
+   "has_gaokao_id": true,
+   "school_status": ""
+  },
+  {
+   "name": "香港珠海学院",
+   "has_gaokao_id": true,
+   "school_status": ""
+  },
+  {
+   "name": "厦门大学国际学院",
+   "has_gaokao_id": true,
+   "school_status": ""
+  },
+  {
+   "name": "香港树仁大学",
+   "has_gaokao_id": true,
+   "school_status": ""
+  },
+  {
+   "name": "澳门城市大学",
+   "has_gaokao_id": true,
+   "school_status": ""
+  },
+  {
+   "name": "南昌大学抚州医学院",
+   "has_gaokao_id": true,
+   "school_status": ""
+  },
+  {
+   "name": "中国人民武装警察部队特种警察学院",
+   "has_gaokao_id": true,
+   "school_status": ""
+  },
+  {
+   "name": "海军勤务学院",
+   "has_gaokao_id": true,
+   "school_status": ""
+  },
+  {
+   "name": "中国人民解放军海军士官学校",
+   "has_gaokao_id": true,
+   "school_status": ""
+  },
+  {
+   "name": "香港恒生大学",
+   "has_gaokao_id": true,
+   "school_status": ""
+  },
+  {
+   "name": "重庆移通学院德国工程学院",
+   "has_gaokao_id": true,
+   "school_status": ""
+  },
+  {
+   "name": "集美大学海外教育学院",
+   "has_gaokao_id": true,
+   "school_status": ""
+  },
+  {
+   "name": "西南大学西塔学院",
+   "has_gaokao_id": true,
+   "school_status": ""
+  },
+  {
+   "name": "重庆医科大学莱斯特大学联合学院",
+   "has_gaokao_id": true,
+   "school_status": ""
+  },
+  {
+   "name": "贵州大学北阿拉巴马国际工程技术学院",
+   "has_gaokao_id": true,
+   "school_status": ""
+  },
+  {
+   "name": "华北水利水电大学乌拉尔学院",
+   "has_gaokao_id": true,
+   "school_status": ""
+  },
+  {
+   "name": "海南医科大学西英格兰学院",
+   "has_gaokao_id": true,
+   "school_status": ""
+  },
+  {
+   "name": "安徽大学纽约石溪学院",
+   "has_gaokao_id": true,
+   "school_status": ""
+  },
+  {
+   "name": "琼台师范学院北安普顿国际学院",
+   "has_gaokao_id": true,
+   "school_status": ""
+  },
+  {
+   "name": "汕头大学医学院",
+   "has_gaokao_id": true,
+   "school_status": ""
+  },
+  {
+   "name": "天津理工大学伯恩茅斯学院",
+   "has_gaokao_id": true,
+   "school_status": ""
+  },
+  {
+   "name": "海南热带海洋学院国际学院",
+   "has_gaokao_id": true,
+   "school_status": ""
+  },
+  {
+   "name": "重庆师范大学重庆柴可夫斯基音乐学院",
+   "has_gaokao_id": true,
+   "school_status": ""
+  },
+  {
+   "name": "耀中幼教学院",
+   "has_gaokao_id": true,
+   "school_status": ""
+  },
+  {
+   "name": "聊城大学哈瓦那学院",
+   "has_gaokao_id": true,
+   "school_status": ""
+  },
+  {
+   "name": "海南经贸职业大学乌拉尔学院",
+   "has_gaokao_id": true,
+   "school_status": ""
+  },
+  {
+   "name": "香港中文大学",
+   "has_gaokao_id": true,
+   "school_status": ""
+  },
+  {
+   "name": "香港城市大学",
+   "has_gaokao_id": true,
+   "school_status": ""
+  },
+  {
+   "name": "香港科技大学",
+   "has_gaokao_id": true,
+   "school_status": ""
+  }
+ ],
+ "kzy_not_in_lib": [
+  "上海大学·上海温哥华电影学院",
+  "中国人民武装警察部队后勤学院",
+  "中国人民武装警察部队士官学校",
+  "中国人民武装警察部队指挥学院",
+  "中国人民解放军国防大学",
+  "中国人民解放军国防大学军事文化学院",
+  "中国人民解放军国防大学联合作战学院",
+  "中国人民解放军空军哈尔滨飞行学院",
+  "中国人民解放军空军工程大学航空机务士官学校",
+  "中国人民解放军空军指挥学院",
+  "中国人民解放军空军石家庄飞行学院",
+  "中国人民解放军空军空降兵学院",
+  "中国人民解放军空军西安飞行学院",
+  "中国人民解放军陆军指挥学院",
+  "中国人民解放军陆军航空兵学院",
+  "北京航空航天大学中法航空学院",
+  "北京邮电大学(宏福校区)",
+  "哈密职业技术学院",
+  "国防科技大学",
+  "安徽机电职业技术学院",
+  "山东大学威海分校",
+  "山东科技职业学院",
+  "新疆轻工职业技术学院",
+  "武警特种警察学院",
+  "江西开放大学人民武装学院",
+  "海军大连舰艇学院",
+  "海军潜艇学院",
+  "湖北青年职业学院",
+  "电子科技大学(沙河校区)",
+  "空军军医大学",
+  "空军工程大学",
+  "西南大学(荣昌校区)",
+  "防灾科技学院",
+  "陆军军医大学",
+  "陆军步兵学院",
+  "陆军特种作战学院",
+  "陆军边海防学院",
+  "陕西省建筑职工大学"
+ ],
+ "lib_total": 3046,
+ "touched": 3022,
+ "match_via_exact": 2966,
+ "match_via_mil_prefix": [
+  {
+   "lib": "中国人民解放军空军军医大学",
+   "kzhiyuan": "空军军医大学",
+   "kzy_code": 58924
+  },
+  {
+   "lib": "中国人民解放军国防科技大学",
+   "kzhiyuan": "国防科技大学",
+   "kzy_code": 53286
+  },
+  {
+   "lib": "中国人民解放军陆军军医大学",
+   "kzhiyuan": "陆军军医大学",
+   "kzy_code": 54342
+  },
+  {
+   "lib": "中国人民解放军空军工程大学",
+   "kzhiyuan": "空军工程大学",
+   "kzy_code": 68860
+  },
+  {
+   "lib": "解放军陆军航空兵学院",
+   "kzhiyuan": "中国人民解放军陆军航空兵学院",
+   "kzy_code": 39627
+  },
+  {
+   "lib": "中国人民解放军海军大连舰艇学院",
+   "kzhiyuan": "海军大连舰艇学院",
+   "kzy_code": 53793
+  },
+  {
+   "lib": "陆军指挥学院",
+   "kzhiyuan": "中国人民解放军陆军指挥学院",
+   "kzy_code": 86601
+  },
+  {
+   "lib": "中国人民解放军陆军步兵学院",
+   "kzhiyuan": "陆军步兵学院",
+   "kzy_code": 22830
+  },
+  {
+   "lib": "中国人民解放军海军潜艇学院",
+   "kzhiyuan": "海军潜艇学院",
+   "kzy_code": 22933
+  },
+  {
+   "lib": "空军指挥学院",
+   "kzhiyuan": "中国人民解放军空军指挥学院",
+   "kzy_code": 46691
+  },
+  {
+   "lib": "中国人民解放军陆军边海防学院",
+   "kzhiyuan": "陆军边海防学院",
+   "kzy_code": 14598
+  },
+  {
+   "lib": "中国人民解放军陆军特种作战学院",
+   "kzhiyuan": "陆军特种作战学院",
+   "kzy_code": 51663
+  },
+  {
+   "lib": "山东大学（威海）",
+   "kzhiyuan": "山东大学威海分校",
+   "kzy_code": 24741,
+   "via": "alias"
+  }
+ ],
+ "coverage": {
+  "kzy_code": 2979,
+  "kzy_rank": 1400,
+  "kzy_tags": 162,
+  "founded_year": 1572,
+  "city": 1581
+ },
+ "kzy_not_in_lib_count": 38,
+ "unmatched_count": 67,
+ "flag_conflict_count": 0,
+ "flag_fill_count": 0,
+ "flag_conflicts": [],
+ "flag_fill_candidates": []
+}

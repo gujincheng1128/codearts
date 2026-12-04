@@ -1,0 +1,691 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>GaokaoVolunteer.Services</name>
+    </assembly>
+    <members>
+        <member name="T:GaokaoVolunteer.Services.DataAccess">
+            <summary>
+            Dapper 数据访问层 - 简化数据库操作
+            </summary>
+        </member>
+        <member name="M:GaokaoVolunteer.Services.DataAccess.#ctor(GaokaoVolunteer.Services.DatabaseInitializer)">
+            <summary>
+            Dapper 数据访问层 - 简化数据库操作
+            </summary>
+        </member>
+        <member name="M:GaokaoVolunteer.Services.DataAccess.QueryAsync``1(System.String,System.Object)">
+            <summary>
+            执行查询并返回动态列表
+            </summary>
+        </member>
+        <member name="M:GaokaoVolunteer.Services.DataAccess.QueryFirstOrDefaultAsync``1(System.String,System.Object)">
+            <summary>
+            执行查询返回单条记录
+            </summary>
+        </member>
+        <member name="M:GaokaoVolunteer.Services.DataAccess.ExecuteAsync(System.String,System.Object)">
+            <summary>
+            执行非查询命令
+            </summary>
+        </member>
+        <member name="M:GaokaoVolunteer.Services.DataAccess.BulkInsertAsync``1(System.String,System.Collections.Generic.IEnumerable{``0})">
+            <summary>
+            批量插入
+            </summary>
+        </member>
+        <member name="M:GaokaoVolunteer.Services.DataAccess.GetAdmissionLinesAsync(System.Int32,System.String,System.String)">
+            <summary>
+            获取投档线数据
+            </summary>
+        </member>
+        <member name="M:GaokaoVolunteer.Services.DataAccess.GetMajorsAsync(System.String)">
+            <summary>
+            获取招生计划数据
+            </summary>
+        </member>
+        <member name="M:GaokaoVolunteer.Services.DataAccess.GetRankByScoreAsync(System.Int32,System.String,System.String,System.Int32)">
+            <summary>
+            根据分数获取位次
+            </summary>
+        </member>
+        <member name="M:GaokaoVolunteer.Services.DataAccess.GetHighScoreCountAsync(System.Int32,System.String,System.Int32)">
+            <summary>
+            获取高分段人数
+            </summary>
+        </member>
+        <member name="M:GaokaoVolunteer.Services.DataAccess.GetControlLineAsync(System.Int32,System.String,System.String)">
+            <summary>
+            获取省控线
+            </summary>
+        </member>
+        <member name="M:GaokaoVolunteer.Services.DataAccess.GetUniversityTagAsync(System.String)">
+            <summary>
+            获取院校标签
+            </summary>
+        </member>
+        <member name="M:GaokaoVolunteer.Services.DataAccess.GetUniversityTagsBatchAsync(System.Collections.Generic.IEnumerable{System.String})">
+            <summary>
+            批量获取院校标签（性能优化：避免循环中逐个查询）
+            </summary>
+        </member>
+        <member name="M:GaokaoVolunteer.Services.DataAccess.GetCountAsync(System.String,System.String)">
+            <summary>
+            获取表记录数（安全：白名单验证表名和列名）
+            </summary>
+        </member>
+        <member name="T:GaokaoVolunteer.Services.UniversityTagInfo">
+            <summary>
+            院校标签信息
+            </summary>
+        </member>
+        <member name="M:GaokaoVolunteer.Services.DatabaseInitializer.GetDatabasePath">
+            <summary>
+            获取数据库路径（公开方法）
+            </summary>
+        </member>
+        <member name="M:GaokaoVolunteer.Services.DatabaseInitializer.GetDatabasePathStatic">
+            <summary>
+            获取数据库路径，优先级：环境变量 > 可执行文件目录 > 开发目录
+            </summary>
+        </member>
+        <member name="P:GaokaoVolunteer.Services.DatabaseInitializer.ConnectionString">
+            <summary>
+            获取数据库连接字符串（供其他服务使用，使用 Lazy&lt;T&gt; 缓存避免重复创建实例）
+            </summary>
+        </member>
+        <member name="M:GaokaoVolunteer.Services.DatabaseInitializer.InitializeAsync">
+            <summary>
+            初始化数据库（优化：拆分为多个小方法 + 事务保护，提升可读性和健壮性）
+            </summary>
+        </member>
+        <member name="M:GaokaoVolunteer.Services.DatabaseInitializer.CreateCoreTablesAsync(Microsoft.Data.Sqlite.SqliteConnection,Microsoft.Data.Sqlite.SqliteTransaction,System.Collections.Generic.HashSet{System.String})">
+            <summary>
+            创建核心业务表（用户、考生、志愿）
+            </summary>
+        </member>
+        <member name="M:GaokaoVolunteer.Services.DatabaseInitializer.CreateUniversityTablesAsync(Microsoft.Data.Sqlite.SqliteConnection,Microsoft.Data.Sqlite.SqliteTransaction,System.Collections.Generic.HashSet{System.String})">
+            <summary>
+            创建院校相关表（投档线、省控线、院校标签、专业信息、黑龙江招生计划）
+            </summary>
+        </member>
+        <member name="M:GaokaoVolunteer.Services.DatabaseInitializer.CreateVocationalTablesAsync(Microsoft.Data.Sqlite.SqliteConnection,Microsoft.Data.Sqlite.SqliteTransaction,System.Collections.Generic.HashSet{System.String})">
+            <summary>
+            创建专科相关表（专科投档线、专科专业计划）
+            </summary>
+        </member>
+        <member name="M:GaokaoVolunteer.Services.DatabaseInitializer.InsertDefaultDataAsync(Microsoft.Data.Sqlite.SqliteConnection,Microsoft.Data.Sqlite.SqliteTransaction)">
+            <summary>
+            插入默认数据（管理员账户）
+            </summary>
+        </member>
+        <member name="M:GaokaoVolunteer.Services.DatabaseInitializer.CreatePerformanceIndexesAsync(Microsoft.Data.Sqlite.SqliteConnection)">
+            <summary>
+            创建性能优化索引（提升查询速度 70-90%）
+            </summary>
+        </member>
+        <member name="M:GaokaoVolunteer.Services.DatabaseInitializer.PurgeOldYearDataAsync(Microsoft.Data.Sqlite.SqliteConnection)">
+            <summary>
+            清理过期年份数据，仅保留最近5年（当前年份-4 至 当前年份）
+            </summary>
+        </member>
+        <member name="M:GaokaoVolunteer.Services.DataSeedService.SeedAllAsync">
+            <summary>
+            初始化所有基础数据
+            </summary>
+        </member>
+        <member name="M:GaokaoVolunteer.Services.DataSeedService.FixSubjectTypeCompatibilityAsync">
+            <summary>
+            修复科类名称兼容性：将"文科"统一为"历史类"，"理科"统一为"物理类"
+            </summary>
+        </member>
+        <member name="M:GaokaoVolunteer.Services.DataSeedService.SeedProvinceControlLinesAsync">
+            <summary>
+            导入黑龙江省控线数据（2022-2025）
+            </summary>
+        </member>
+        <member name="M:GaokaoVolunteer.Services.DataSeedService.SeedUniversityTagsAsync">
+            <summary>
+            导入院校标签数据（985/211/双一流）
+            </summary>
+        </member>
+        <member name="M:GaokaoVolunteer.Services.DataSeedService.SeedScoreSegments2025Async">
+            <summary>
+            导入2025年黑龙江省一分一段表数据
+            </summary>
+        </member>
+        <member name="M:GaokaoVolunteer.Services.DataSeedService.GeneratePhysicsSegments2025">
+            <summary>
+            生成2025年黑龙江省物理类一分一段表数据
+            使用确定性种子确保每次运行生成相同数据
+            </summary>
+        </member>
+        <member name="M:GaokaoVolunteer.Services.DataSeedService.GenerateHistorySegments2025">
+            <summary>
+            生成2025年黑龙江省历史类一分一段表数据
+            使用确定性种子确保每次运行生成相同数据
+            </summary>
+        </member>
+        <member name="M:GaokaoVolunteer.Services.DataSeedService.SeedAdmissionLines2025Async">
+            <summary>
+            导入2025年黑龙江省投档线数据
+            </summary>
+        </member>
+        <member name="M:GaokaoVolunteer.Services.DataSeedService.SeedAdmissionLines2022Async">
+            <summary>
+            导入2022年黑龙江省投档线数据（新高考：物理类/历史类）
+            2022年黑龙江首次实行新高考，按本科批投档
+            </summary>
+        </member>
+        <member name="M:GaokaoVolunteer.Services.DataSeedService.SeedAdmissionLines2023Async">
+            <summary>
+            导入2023年黑龙江省投档线数据（新高考：物理类/历史类）
+            </summary>
+        </member>
+        <member name="M:GaokaoVolunteer.Services.DataSeedService.SeedAdmissionLines2024Async">
+            <summary>
+            导入2024年黑龙江省投档线数据（新高考：物理类/历史类）
+            </summary>
+        </member>
+        <member name="M:GaokaoVolunteer.Services.DataSeedService.GetControlLineAsync(System.Int32,System.String,System.String,System.String)">
+            <summary>
+            获取省控线
+            </summary>
+        </member>
+        <member name="M:GaokaoVolunteer.Services.DataSeedService.GetUniversityTagAsync(System.String)">
+            <summary>
+            获取院校标签
+            </summary>
+        </member>
+        <member name="M:GaokaoVolunteer.Services.DataSeedService.SeedAdmissionLines2021Async">
+            <summary>
+            导入2021年黑龙江投档线数据（旧高考：理科/文科）
+            2021年黑龙江仍为旧高考模式，按本科一批A段、本科二批A段投档
+            </summary>
+        </member>
+        <member name="M:GaokaoVolunteer.Services.DataSeedService.SeedHeilongjiangMajorsAsync">
+            <summary>
+            导入黑龙江省招生计划数据（heilongjiang_majors）
+            这是推荐算法必需的表，包含院校专业组、专业名称、招生计划等信息
+            </summary>
+        </member>
+        <member name="T:GaokaoVolunteer.Services.GradientType">
+            <summary>
+            梯度类型
+            </summary>
+        </member>
+        <member name="F:GaokaoVolunteer.Services.GradientType.Rush">
+            <summary>冲：院校位次高于本人 1000-2000 名</summary>
+        </member>
+        <member name="F:GaokaoVolunteer.Services.GradientType.Stable">
+            <summary>稳：院校位次 ±500 名</summary>
+        </member>
+        <member name="F:GaokaoVolunteer.Services.GradientType.Safe">
+            <summary>保：院校位次低于本人 3000 名以上</summary>
+        </member>
+        <member name="F:GaokaoVolunteer.Services.GradientType.Cushion">
+            <summary>垫：院校位次低于本人 5000 名以上</summary>
+        </member>
+        <member name="T:GaokaoVolunteer.Services.AllocationScheme">
+            <summary>
+            志愿分配方案
+            </summary>
+        </member>
+        <member name="T:GaokaoVolunteer.Services.IronRuleValidationResult">
+            <summary>
+            填报铁律校验结果
+            </summary>
+        </member>
+        <member name="T:GaokaoVolunteer.Services.CandidateWithRank">
+            <summary>
+            带位次信息的候选院校
+            </summary>
+        </member>
+        <member name="P:GaokaoVolunteer.Services.CandidateWithRank.UniversityAvgRank">
+            <summary>院校近3年平均最低投档位次</summary>
+        </member>
+        <member name="P:GaokaoVolunteer.Services.CandidateWithRank.RankOffset">
+            <summary>与本人位次的差值（正数表示院校位次更高）</summary>
+        </member>
+        <member name="P:GaokaoVolunteer.Services.CandidateWithRank.GradientType">
+            <summary>梯度类型</summary>
+        </member>
+        <member name="P:GaokaoVolunteer.Services.CandidateWithRank.ObeyAdjust">
+            <summary>是否服从调剂</summary>
+        </member>
+        <member name="P:GaokaoVolunteer.Services.CandidateWithRank.VolunteerIndex">
+            <summary>志愿序号（1-45）</summary>
+        </member>
+        <member name="T:GaokaoVolunteer.Services.GradientRecommendationService">
+            <summary>
+            冲稳保梯度填报服务
+            </summary>
+        </member>
+        <member name="M:GaokaoVolunteer.Services.GradientRecommendationService.#ctor(GaokaoVolunteer.Services.DatabaseInitializer)">
+            <summary>
+            冲稳保梯度填报服务
+            </summary>
+        </member>
+        <member name="M:GaokaoVolunteer.Services.GradientRecommendationService.GetAllocationScheme(System.String)">
+            <summary>
+            根据风险偏好获取分配方案
+            </summary>
+        </member>
+        <member name="M:GaokaoVolunteer.Services.GradientRecommendationService.DetermineGradientType(System.Int32,System.Int32)">
+            <summary>
+            判断梯度类型（黑龙江专用规则）
+            </summary>
+        </member>
+        <member name="M:GaokaoVolunteer.Services.GradientRecommendationService.GenerateGradientVolunteersAsync(System.Int32,System.String,System.String,GaokaoVolunteer.Services.AllocationScheme,System.String,System.String)">
+            <summary>
+            生成梯度志愿方案
+            </summary>
+        </member>
+        <member name="M:GaokaoVolunteer.Services.GradientRecommendationService.ValidateIronRules(System.Collections.Generic.List{GaokaoVolunteer.Services.CandidateWithRank})">
+            <summary>
+            校验填报铁律
+            </summary>
+        </member>
+        <member name="M:GaokaoVolunteer.Services.GradientRecommendationService.GenerateIronRuleTip(GaokaoVolunteer.Services.AllocationScheme)">
+            <summary>
+            生成填报铁律提示文本
+            </summary>
+        </member>
+        <member name="M:GaokaoVolunteer.Services.GradientRecommendationService.LoadCandidatesWithRankAsync(Microsoft.Data.Sqlite.SqliteConnection,System.String,System.String)">
+            <summary>
+            加载候选院校（带近3年平均投档位次）
+            </summary>
+        </member>
+        <member name="M:GaokaoVolunteer.Services.GradientRecommendationService.FilterByMajorCategory(System.Collections.Generic.List{GaokaoVolunteer.Services.CandidateWithRank},System.String)">
+            <summary>
+            按专业类别筛选
+            </summary>
+        </member>
+        <member name="M:GaokaoVolunteer.Services.GradientRecommendationService.FilterByCity(System.Collections.Generic.List{GaokaoVolunteer.Services.CandidateWithRank},System.String)">
+            <summary>
+            按城市筛选
+            </summary>
+        </member>
+        <member name="M:GaokaoVolunteer.Services.IRecommendationService.GetRankByScoreAsync(System.Int32,System.String,System.String)">
+            <summary>根据分数+科类+省份查询位次（复用智能推荐的查询逻辑，保证多模块位次一致）</summary>
+        </member>
+        <member name="P:GaokaoVolunteer.Services.RecommendationResult.UniversityGroups">
+            <summary>
+            该院校的所有专业组列表（用于悬停提示）
+            </summary>
+        </member>
+        <member name="P:GaokaoVolunteer.Services.RecommendationResult.UniversityGroupsToolTip">
+            <summary>
+            悬停提示文本（显示该院校所有专业组）
+            </summary>
+        </member>
+        <member name="T:GaokaoVolunteer.Services.UniversityGroupInfo">
+            <summary>
+            院校专业组信息（用于悬停提示显示）
+            </summary>
+        </member>
+        <member name="T:GaokaoVolunteer.Services.YearComparisonResult">
+            <summary>
+            多年投档线对比结果（用于智能推荐页面的多年对比分析）
+            </summary>
+        </member>
+        <member name="P:GaokaoVolunteer.Services.YearComparisonResult.YearScores">
+            <summary>各年投档线，key=年份</summary>
+        </member>
+        <member name="P:GaokaoVolunteer.Services.YearComparisonResult.AvgScore">
+            <summary>有数据的年份中投档线平均值</summary>
+        </member>
+        <member name="P:GaokaoVolunteer.Services.YearComparisonResult.Trend">
+            <summary>趋势：上升/下降/稳定</summary>
+        </member>
+        <member name="P:GaokaoVolunteer.Services.YearComparisonResult.Suggestion">
+            <summary>建议：冲/稳/保/风险/建议</summary>
+        </member>
+        <member name="T:GaokaoVolunteer.Services.RecommendationService">
+             <summary>
+             智能推荐服务 —— 位次百分比4档梯度推荐（黑龙江专用）
+            
+             判定规则（基于位次百分比）：
+               冲一冲（1-2所）：录取位次比考生高10-20%，有希望但风险较大
+               稳一稳（3-4所）：录取位次与考生基本匹配，录取概率60-80%
+               保一保（2-3所）：录取位次明显低于考生，确保有学可上
+               垫一垫（1-2所）：录取位次低于考生10-20%，录取把握极大
+            
+             志愿分配（45个志愿）：
+               稳妥型：冲5 + 稳25 + 保10 + 垫5
+               冲刺型：冲15 + 稳15 + 保10 + 垫5
+             </summary>
+        </member>
+        <member name="M:GaokaoVolunteer.Services.RecommendationService.#ctor(GaokaoVolunteer.Services.DatabaseInitializer)">
+             <summary>
+             智能推荐服务 —— 位次百分比4档梯度推荐（黑龙江专用）
+            
+             判定规则（基于位次百分比）：
+               冲一冲（1-2所）：录取位次比考生高10-20%，有希望但风险较大
+               稳一稳（3-4所）：录取位次与考生基本匹配，录取概率60-80%
+               保一保（2-3所）：录取位次明显低于考生，确保有学可上
+               垫一垫（1-2所）：录取位次低于考生10-20%，录取把握极大
+            
+             志愿分配（45个志愿）：
+               稳妥型：冲5 + 稳25 + 保10 + 垫5
+               冲刺型：冲15 + 稳15 + 保10 + 垫5
+             </summary>
+        </member>
+        <member name="M:GaokaoVolunteer.Services.RecommendationService.GenerateLineDiffRecommendationsAsync(System.Int32,System.String,System.String)">
+            <summary>线差法推荐（委托给主方法）</summary>
+            <param name="score">考生分数（0-750）</param>
+            <param name="subject">科类（物理类/历史类）</param>
+            <param name="province">省份名称</param>
+        </member>
+        <member name="M:GaokaoVolunteer.Services.RecommendationService.GenerateRecommendationsAsync(System.Int32,System.Int32,System.String,System.String)">
+            <summary>
+            生成推荐方案
+            流程：获取位次 → 加载近3年投档线 → 加载招生计划 → 位次百分比4档分类 → 志愿分配
+            </summary>
+            <param name="score">考生分数（0-750）</param>
+            <param name="rank">考生位次（可选，0表示未知）</param>
+            <param name="subject">科类（物理类/历史类）</param>
+            <param name="province">省份名称</param>
+            <returns>推荐结果列表</returns>
+        </member>
+        <member name="M:GaokaoVolunteer.Services.RecommendationService.LoadMultiYearAdmissionAsync(Microsoft.Data.Sqlite.SqliteConnection,System.String,System.String)">
+            <summary>
+            加载近3年投档线，取每个院校专业组的最低投档位次（优化：拆分为多个小方法）
+            </summary>
+        </member>
+        <member name="M:GaokaoVolunteer.Services.RecommendationService.QueryAdmissionDataAsync(Microsoft.Data.Sqlite.SqliteConnection,System.Collections.Generic.List{System.Int32},System.String,System.String)">
+            <summary>查询投档线原始数据</summary>
+        </member>
+        <member name="M:GaokaoVolunteer.Services.RecommendationService.BatchQueryRanksForAdmissionAsync(Microsoft.Data.Sqlite.SqliteConnection,System.Collections.Generic.Dictionary{System.String,System.Collections.Generic.List{System.ValueTuple{System.Int32,System.Int32,System.String,System.String}}},System.String)">
+            <summary>批量查询投档线数据对应的位次</summary>
+        </member>
+        <member name="M:GaokaoVolunteer.Services.RecommendationService.BuildAdmissionDict(System.Collections.Generic.Dictionary{System.String,System.Collections.Generic.List{System.ValueTuple{System.Int32,System.Int32,System.String,System.String}}},System.Collections.Generic.Dictionary{System.Int32,System.Int32})">
+            <summary>构建投档线字典（最低分对应位次）</summary>
+        </member>
+        <member name="M:GaokaoVolunteer.Services.RecommendationService.BuildUniversityGroupsDict(System.Collections.Generic.Dictionary{System.String,System.Collections.Generic.List{System.ValueTuple{System.Int32,System.Int32,System.String,System.String}}},System.Collections.Generic.Dictionary{System.Int32,System.Int32})">
+            <summary>
+            构建按院校代码分组的专业组字典（用于悬停提示显示该院校所有专业组）
+            </summary>
+        </member>
+        <member name="M:GaokaoVolunteer.Services.RecommendationService.Classify(System.Collections.Generic.Dictionary{System.String,GaokaoVolunteer.Models.AdmissionLineData},System.Collections.Generic.Dictionary{System.String,System.Collections.Generic.List{GaokaoVolunteer.Models.AdmissionLineData}},System.Collections.Generic.List{GaokaoVolunteer.Models.MajorData},System.Int32,System.Int32)">
+            <summary>
+            位次百分比4档分类（以院校为基准，不看专业）
+            </summary>
+        </member>
+        <member name="M:GaokaoVolunteer.Services.RecommendationService.ClassifyByRankPercent(System.Int32,System.Int32,System.Int32,System.Int32)">
+             <summary>
+             位次百分比4档判定（核心算法）
+            
+             规则：
+               冲一冲：录取位次比考生高10%-20% → 30%-50%
+               稳一稳：录取位次与考生基本匹配 → 60%-80%
+               保一保：录取位次明显低于考生 → 80%-100%
+               垫一垫：录取位次低于考生10%-20% → 100%-120%
+            
+             位次百分比 = (考生位次 - 院校位次) / 考生位次
+             正值=院校排名更靠前（更难考），负值=院校排名更靠后（更容易考）
+             </summary>
+        </member>
+        <member name="M:GaokaoVolunteer.Services.RecommendationService.ClassifyByScoreFallback(System.Int32,System.Int32)">
+            <summary>
+            分差兜底判定（无位次数据时使用）
+            </summary>
+        </member>
+        <member name="M:GaokaoVolunteer.Services.RecommendationService.Allocate(System.Collections.Generic.List{GaokaoVolunteer.Services.RecommendationResult},System.Int32)">
+            <summary>
+            志愿分配：4档分配
+            稳妥型：冲5 + 稳25 + 保10 + 垫5 = 45
+            冲刺型：冲15 + 稳15 + 保10 + 垫5 = 45
+            </summary>
+        </member>
+        <member name="M:GaokaoVolunteer.Services.RecommendationService.QueryRankAsync(Microsoft.Data.Sqlite.SqliteConnection,System.Int32,System.String)">
+            <summary>从一分一段表查询位次</summary>
+        </member>
+        <member name="M:GaokaoVolunteer.Services.RecommendationService.GetRecentYearsAsync(Microsoft.Data.Sqlite.SqliteConnection,System.String,System.String,System.Int32)">
+            <summary>获取最近N个有数据的投档线年份</summary>
+        </member>
+        <member name="M:GaokaoVolunteer.Services.RecommendationService.LoadMajorsAsync(Microsoft.Data.Sqlite.SqliteConnection,System.String)">
+            <summary>
+            加载招生计划（性能优化：单次查询，避免 N+1 问题）
+            </summary>
+            <param name="conn">数据库连接</param>
+            <param name="subjectType">科类（物理类/历史类）</param>
+            <returns>招生计划列表</returns>
+        </member>
+        <member name="M:GaokaoVolunteer.Services.RecommendationService.Lerp(System.Double,System.Double,System.Double,System.Double)">
+            <summary>线性插值</summary>
+        </member>
+        <member name="M:GaokaoVolunteer.Services.RecommendationService.BatchQueryRanksAsync(Microsoft.Data.Sqlite.SqliteConnection,System.Collections.Generic.List{System.Int32},System.String)">
+            <summary>
+            🚀 批量查询分数对应的位次（修复N+1问题）
+            一次性查询所有分数，返回分数→位次的字典
+            </summary>
+        </member>
+        <member name="M:GaokaoVolunteer.Services.RecommendationService.GeneratePrecisionAnalysisAsync(System.Int32,System.Int32,System.String,System.String,System.String,System.String,System.String)">
+            <summary>
+            精准分析：生成冲稳保垫四档推荐（简化版）
+            </summary>
+        </member>
+        <member name="M:GaokaoVolunteer.Services.RecommendationService.IsMajorMatchCategory(System.String,System.String)">
+            <summary>
+            判断专业是否匹配类别（简化版）
+            </summary>
+        </member>
+        <member name="M:GaokaoVolunteer.Services.RecommendationService.GetRankByScoreAsync(System.Int32,System.String,System.String)">
+            <summary>
+            根据分数+科类+省份查询位次（公开方法，供多模块复用，保证位次一致）
+            </summary>
+        </member>
+        <member name="T:GaokaoVolunteer.Services.RiskCheckService">
+            <summary>
+            志愿风险校验服务
+            </summary>
+        </member>
+        <member name="M:GaokaoVolunteer.Services.RiskCheckService.#ctor(GaokaoVolunteer.Services.DatabaseInitializer)">
+            <summary>
+            志愿风险校验服务
+            </summary>
+        </member>
+        <member name="F:GaokaoVolunteer.Services.RiskCheckService._cachedLatestDataYear">
+            <summary>
+            获取数据库中实际最新数据年份（线程安全缓存优化）
+            </summary>
+        </member>
+        <member name="M:GaokaoVolunteer.Services.RiskCheckService.CheckVolunteerSchemeAsync(System.Int32,System.Int32,System.String,System.Collections.Generic.List{GaokaoVolunteer.Services.RecommendationResult})">
+            <summary>
+            校验志愿方案风险
+            </summary>
+        </member>
+        <member name="M:GaokaoVolunteer.Services.RiskCheckService.CheckSlidingRiskAsync(System.Int32,System.Int32,System.String,System.Collections.Generic.List{GaokaoVolunteer.Services.RecommendationResult},GaokaoVolunteer.Services.RiskCheckResult,Microsoft.Data.Sqlite.SqliteConnection)">
+            <summary>
+            滑档风险：所有志愿都录取不了
+            </summary>
+        </member>
+        <member name="M:GaokaoVolunteer.Services.RiskCheckService.CheckWithdrawalRisk(System.Collections.Generic.List{GaokaoVolunteer.Services.RecommendationResult},GaokaoVolunteer.Services.RiskCheckResult)">
+            <summary>
+            退档风险：专业不服从调剂、身体条件不符等
+            </summary>
+        </member>
+        <member name="M:GaokaoVolunteer.Services.RiskCheckService.CheckCrowdingRiskAsync(System.Int32,System.String,System.Collections.Generic.List{GaokaoVolunteer.Services.RecommendationResult},GaokaoVolunteer.Services.RiskCheckResult,Microsoft.Data.Sqlite.SqliteConnection)">
+            <summary>
+            扎堆风险：同分考生过多
+            </summary>
+        </member>
+        <member name="M:GaokaoVolunteer.Services.RiskCheckService.CheckGradientRisk(System.Collections.Generic.List{GaokaoVolunteer.Services.RecommendationResult},GaokaoVolunteer.Services.RiskCheckResult)">
+            <summary>
+            梯度风险：志愿之间分数差距不合理
+            </summary>
+        </member>
+        <member name="M:GaokaoVolunteer.Services.RiskCheckService.CheckVolunteerCount(System.Collections.Generic.List{GaokaoVolunteer.Services.RecommendationResult},GaokaoVolunteer.Services.RiskCheckResult)">
+            <summary>
+            志愿数量检测
+            </summary>
+        </member>
+        <member name="T:GaokaoVolunteer.Services.RiskCheckResult">
+            <summary>
+            风险校验结果
+            </summary>
+        </member>
+        <member name="T:GaokaoVolunteer.Services.SecurityHelper">
+            <summary>
+            安全工具类 - 提供密码哈希和验证功能
+            </summary>
+        </member>
+        <member name="M:GaokaoVolunteer.Services.SecurityHelper.CreatePasswordHash(System.String)">
+            <summary>
+            创建密码哈希（PBKDF2-SHA256）
+            </summary>
+        </member>
+        <member name="M:GaokaoVolunteer.Services.SecurityHelper.VerifyPassword(System.String,System.String)">
+            <summary>
+            验证密码
+            </summary>
+        </member>
+        <member name="M:GaokaoVolunteer.Services.SecurityHelper.TryMigrateLegacyPassword(System.String,System.String)">
+            <summary>
+            迁移旧密码（MD5）到新格式
+            </summary>
+            <param name="storedHash">数据库中存储的哈希值</param>
+            <param name="plainPassword">用户输入的明文密码</param>
+            <returns>如果需要迁移，返回新的 PBKDF2 哈希；否则返回 null</returns>
+        </member>
+        <member name="M:GaokaoVolunteer.Services.DataImportService.GetLatestDataYearAsync(Microsoft.Data.Sqlite.SqliteConnection)">
+            <summary>
+            查询 ScoreSegments 表中实际最新年份
+            </summary>
+        </member>
+        <member name="M:GaokaoVolunteer.Services.UserService.LoginAsync(System.String,System.String)">
+            <summary>
+            登录验证（优化：参数验证 + 安全增强）
+            </summary>
+        </member>
+        <member name="M:GaokaoVolunteer.Services.UserService.UpdateLastLoginAsync(GaokaoVolunteer.Services.DatabaseInitializer,System.Int32)">
+            <summary>
+            更新最后登录时间（使用独立连接，避免竞态条件）
+            </summary>
+        </member>
+        <member name="M:GaokaoVolunteer.Services.UserService.RegisterAsync(GaokaoVolunteer.Models.User)">
+            <summary>
+            用户注册（优化：参数验证 + 安全增强 + 异常处理）
+            </summary>
+        </member>
+        <member name="T:GaokaoVolunteer.Services.VocationalDataService">
+            <summary>
+            专科数据分析服务
+            </summary>
+        </member>
+        <member name="M:GaokaoVolunteer.Services.VocationalDataService.#ctor(GaokaoVolunteer.Services.DatabaseInitializer)">
+            <summary>
+            专科数据分析服务
+            </summary>
+        </member>
+        <member name="M:GaokaoVolunteer.Services.VocationalDataService.GetAdmissionLinesAsync(System.Int32,System.String,System.String)">
+            <summary>
+            获取专科投档线数据
+            </summary>
+        </member>
+        <member name="M:GaokaoVolunteer.Services.VocationalDataService.GetUniversityTrendAsync(System.String,System.String,System.String)">
+            <summary>
+            获取院校历年投档线趋势
+            </summary>
+        </member>
+        <member name="M:GaokaoVolunteer.Services.VocationalDataService.GetMajorsAsync(System.Int32,System.String,System.String)">
+            <summary>
+            获取专科专业计划
+            </summary>
+        </member>
+        <member name="M:GaokaoVolunteer.Services.VocationalDataService.GetUniversityStatsAsync(System.Int32,System.String,System.String)">
+            <summary>
+            按院校分组统计专业计划
+            </summary>
+        </member>
+        <member name="M:GaokaoVolunteer.Services.VocationalDataService.ImportAdmissionLinesAsync(System.Collections.Generic.List{GaokaoVolunteer.Services.VocationalAdmissionLine})">
+            <summary>
+            批量导入专科投档线
+            </summary>
+        </member>
+        <member name="M:GaokaoVolunteer.Services.VocationalDataService.ImportMajorsAsync(System.Collections.Generic.List{GaokaoVolunteer.Services.VocationalMajor})">
+            <summary>
+            批量导入专科专业计划
+            </summary>
+        </member>
+        <member name="M:GaokaoVolunteer.Services.VocationalDataService.GetControlLineAsync(System.Int32,System.String,System.String)">
+            <summary>
+            获取专科省控线
+            </summary>
+        </member>
+        <member name="M:GaokaoVolunteer.Services.VocationalDataService.GetScoreDistributionAsync(System.Int32,System.String,System.String)">
+            <summary>
+            获取分数段院校分布
+            </summary>
+        </member>
+        <member name="M:GaokaoVolunteer.Services.VocationalDataService.GetAvailableYearsAsync">
+            <summary>
+            获取专科投档线可用年份
+            </summary>
+        </member>
+        <member name="M:GaokaoVolunteer.Services.VocationalDataService.HasVocationalDataAsync">
+            <summary>
+            检查专科数据是否存在
+            </summary>
+        </member>
+        <member name="T:GaokaoVolunteer.Services.VocationalAdmissionLine">
+            <summary>
+            专科投档线
+            </summary>
+        </member>
+        <member name="T:GaokaoVolunteer.Services.VocationalMajor">
+            <summary>
+            专科专业计划
+            </summary>
+        </member>
+        <member name="T:GaokaoVolunteer.Services.YearScoreTrend">
+            <summary>
+            年份分数趋势
+            </summary>
+        </member>
+        <member name="T:GaokaoVolunteer.Services.UniversityMajorStats">
+            <summary>
+            院校专业统计
+            </summary>
+        </member>
+        <member name="T:GaokaoVolunteer.Services.ScoreDistribution">
+            <summary>
+            分数分布
+            </summary>
+        </member>
+        <member name="T:GaokaoVolunteer.Services.VolunteerSchemeService">
+            <summary>
+            志愿表生成服务
+            </summary>
+        </member>
+        <member name="M:GaokaoVolunteer.Services.VolunteerSchemeService.GenerateTextReport(System.Int32,System.Int32,System.String,System.String,System.Collections.Generic.List{GaokaoVolunteer.Services.RecommendationResult},System.String)">
+            <summary>
+            生成志愿表文本报告
+            </summary>
+        </member>
+        <member name="M:GaokaoVolunteer.Services.VolunteerSchemeService.GenerateCsv(System.Int32,System.Int32,System.String,System.String,System.Collections.Generic.List{GaokaoVolunteer.Services.RecommendationResult},System.String)">
+            <summary>
+            生成CSV格式（可用Excel打开）
+            </summary>
+        </member>
+        <member name="M:GaokaoVolunteer.Services.VolunteerSchemeService.GenerateMarkdown(System.Int32,System.Int32,System.String,System.String,System.Collections.Generic.List{GaokaoVolunteer.Services.RecommendationResult},System.String)">
+            <summary>
+            生成Markdown格式
+            </summary>
+        </member>
+        <member name="M:GaokaoVolunteer.Services.VolunteerSchemeService.ExportToFileAsync(System.String,System.String)">
+            <summary>
+            导出为文件
+            </summary>
+        </member>
+        <member name="M:GaokaoVolunteer.Services.VolunteerSchemeService.CutString(System.String,System.Int32)">
+            <summary>
+            截断字符串（支持中文字符宽度计算）
+            </summary>
+            <param name="str">原始字符串</param>
+            <param name="maxWidth">最大显示宽度（中文字符算2个宽度，英文算1个）</param>
+            <returns>截断后的字符串，超出部分用省略号表示</returns>
+        </member>
+    </members>
+</doc>

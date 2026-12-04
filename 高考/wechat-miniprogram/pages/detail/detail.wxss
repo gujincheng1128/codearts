@@ -1,0 +1,294 @@
+.page {
+  min-height: 100vh;
+  padding: 24rpx;
+  padding-bottom: calc(40rpx + env(safe-area-inset-bottom));
+}
+
+.univ-header {
+  display: flex;
+  align-items: center;
+  gap: 24rpx;
+  background: #fff;
+  padding: 32rpx;
+  border-radius: 20rpx;
+  margin-bottom: 20rpx;
+  box-shadow: 0 2rpx 12rpx rgba(0,0,0,0.04);
+}
+
+.univ-avatar {
+  width: 88rpx;
+  height: 88rpx;
+  line-height: 88rpx;
+  text-align: center;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #1a73e8, #0d47a1);
+  color: #fff;
+  font-size: 32rpx;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.univ-info {
+  display: flex;
+  flex-direction: column;
+  gap: 6rpx;
+}
+
+.univ-name {
+  font-size: 36rpx;
+  font-weight: 700;
+  color: #333;
+}
+
+.univ-tags {
+  display: flex;
+  gap: 8rpx;
+  flex-wrap: wrap;
+}
+
+.univ-tags .tag {
+  font-size: 20rpx;
+  color: #1a73e8;
+  background: #e8f0fe;
+  padding: 2rpx 12rpx;
+  border-radius: 6rpx;
+}
+
+.univ-level {
+  display: inline-block;
+  font-size: 22rpx;
+  color: #1a73e8;
+  background: #e8f0fe;
+  padding: 2rpx 14rpx;
+  border-radius: 6rpx;
+  align-self: flex-start;
+}
+
+.univ-sub {
+  display: flex;
+  gap: 12rpx;
+  flex-wrap: wrap;
+}
+
+.univ-sub-text {
+  font-size: 22rpx;
+  color: #999;
+}
+
+.stat-card {
+  background: #fff;
+  border-radius: 20rpx;
+  padding: 24rpx 32rpx;
+  margin-bottom: 20rpx;
+  box-shadow: 0 2rpx 12rpx rgba(0,0,0,0.04);
+}
+
+.stat-row {
+  display: flex;
+  gap: 16rpx;
+  padding: 16rpx 0;
+}
+
+.stat-row + .stat-row {
+  border-top: 2rpx solid #f5f7fa;
+}
+
+.stat-cell {
+  flex: 1;
+}
+
+.stat-title {
+  font-size: 24rpx;
+  color: #999;
+  display: block;
+  margin-bottom: 6rpx;
+}
+
+.stat-value {
+  font-size: 34rpx;
+  font-weight: 700;
+  color: #333;
+}
+
+.stat-value.up { color: #ff6b6b; }
+.stat-value.down { color: #66bb6a; }
+.stat-value.safe { color: #66bb6a; }
+.stat-value.warn { color: #ffa726; }
+.stat-value.danger { color: #ff6b6b; }
+
+.gradient-text {
+  font-size: 32rpx;
+}
+
+.precision-section {
+  background: #fff;
+  border-radius: 20rpx;
+  padding: 28rpx;
+  margin-bottom: 20rpx;
+  box-shadow: 0 2rpx 12rpx rgba(0,0,0,0.04);
+  border: 2rpx solid #e8f0fe;
+}
+
+.precision-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16rpx;
+  margin-bottom: 20rpx;
+}
+
+.precision-item {
+  background: #fafbff;
+  padding: 16rpx;
+  border-radius: 12rpx;
+  text-align: center;
+  border: 2rpx solid #e8f0fe;
+}
+
+.precision-item-label {
+  display: block;
+  font-size: 22rpx;
+  color: #999;
+  margin-bottom: 8rpx;
+}
+
+.precision-item-value {
+  font-size: 36rpx;
+  font-weight: 800;
+  color: #333;
+}
+
+.precision-result {
+  display: flex;
+  align-items: center;
+  gap: 12rpx;
+  padding: 16rpx 20rpx;
+  background: #f0f4f8;
+  border-radius: 12rpx;
+  flex-wrap: wrap;
+}
+
+.precision-result-label {
+  font-size: 24rpx;
+  color: #666;
+}
+
+.precision-result-value {
+  font-size: 28rpx;
+  font-weight: 700;
+}
+
+.precision-result-text {
+  font-size: 24rpx;
+  color: #666;
+}
+
+.section {
+  background: #fff;
+  border-radius: 20rpx;
+  padding: 28rpx;
+  margin-bottom: 20rpx;
+  box-shadow: 0 2rpx 12rpx rgba(0,0,0,0.04);
+}
+
+.section-header {
+  margin-bottom: 20rpx;
+}
+
+.section-title {
+  font-size: 30rpx;
+  font-weight: 700;
+  color: #333;
+}
+
+.chart-area {
+  display: flex;
+  flex-direction: column;
+  gap: 20rpx;
+}
+
+.chart-bar {
+  display: flex;
+  flex-direction: column;
+  gap: 8rpx;
+}
+
+.bar-row {
+  display: flex;
+  justify-content: space-between;
+}
+
+.bar-label {
+  font-size: 26rpx;
+  color: #555;
+}
+
+.bar-value {
+  font-size: 26rpx;
+  font-weight: 600;
+  color: #333;
+}
+
+.bar-track {
+  height: 16rpx;
+  background: #f0f4f8;
+  border-radius: 8rpx;
+  overflow: hidden;
+}
+
+.bar-fill {
+  height: 100%;
+  border-radius: 8rpx;
+}
+
+.group-card {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20rpx 0;
+  border-bottom: 2rpx solid #f5f7fa;
+}
+
+.group-card:last-child {
+  border-bottom: none;
+}
+
+.group-name {
+  font-size: 28rpx;
+  color: #333;
+  font-weight: 500;
+}
+
+.group-score {
+  font-size: 26rpx;
+  color: #999;
+}
+
+.trend-body {
+  display: flex;
+  flex-direction: column;
+  gap: 16rpx;
+}
+
+.trend-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.trend-label {
+  font-size: 28rpx;
+  color: #666;
+}
+
+.trend-value {
+  font-size: 28rpx;
+  font-weight: 600;
+  color: #333;
+}
+
+.trend-value.up { color: #ff6b6b; }
+.trend-value.down { color: #66bb6a; }
+
+.suggestion {
+  font-size: 32rpx;
+}

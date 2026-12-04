@@ -1,0 +1,318 @@
+# Unified-Evolution-Agent 配置文件
+
+# ==================== 记忆系统 ====================
+memory:
+  layers:
+    L0:
+      max_size_memory: 2200  # MEMORY.md 字符上限
+      max_size_user: 1375    # USER.md 字符上限
+    L1:
+      retention_days: 30
+      fts_enabled: true
+      db_path: "./memory/sessions.db"
+    L2:
+      skills_dir: "./skills"
+      loading_strategy: "progressive"  # Tier 0-3 渐进加载
+    L3:
+      vector_engine: "lancedb"  # tfidf | lancedb
+      embedding_model: "all-MiniLM-L6-v2"
+      persist_dir: "./memory/vectors"
+    L4:
+      profile_file: "./memory/user_profile.json"
+
+# ==================== 三层飞轮 ====================
+evolution:
+  layer1_runtime:
+    enabled: true
+    name: "运行时即时进化"
+    triggers:
+      tool_calls_threshold: 5
+      error_recovery: true
+      user_correction: true
+      pattern_repetition: 3
+    auto_skill_generation: true
+    patch_priority: true
+    skill_format: "yaml"
+  
+  layer2_system:
+    enabled: true
+    name: "系统级全局进化"
+    nudge_interval: 10  # 每10轮对话
+    gepa_enabled: true
+    dspy_optimization: true
+    prompt_evolution: true
+  
+  layer3_model:
+    enabled: true
+    name: "底层模型自训练"
+    trajectory_export: "daily"  # daily | weekly
+    training_pipeline: "sft_dpo"  # sft | dpo | ppo
+    rl_environment: "atropos"
+
+# ==================== 五步进化 ====================
+five_step:
+  enabled: true
+  
+  1_learning:
+    name: "学习"
+    description: "溯源底层原理，吸纳未知知识"
+    trigger: "hermes_round_1"
+    method: "coordinator.build_learning_question"
+  
+  2_structuring:
+    name: "梳理"
+    description: "盘点存量，理清能力脉络"
+    trigger: "before_hermes_dialogue"
+    method: "reflector.build_structured_capability_map"
+  
+  3_supplementation:
+    name: "补全"
+    description: "针对性填补逻辑漏洞、原理盲区"
+    trigger: "hermes_round_3"
+    method: "evolver._apply_supplementation"
+  
+  4_optimization:
+    name: "优化"
+    description: "修正错误推理范式，精简低效思维模块"
+    trigger: "evolver_step_6"
+    method: "evolver._apply_optimization"
+  
+  5_fusion:
+    name: "融合"
+    description: "贯通归一，打破知识/技能/思维/记忆壁垒"
+    trigger: "evolver_step_7"
+    method: "evolver._write_fusion_log"
+
+# ==================== 四角色协作 ====================
+roles:
+  orchestrator:
+    enabled: true
+    name: "Orchestrator"
+    name_zh: "协调者"
+    responsibility: "任务拆解、路由决策、资源调度"
+  
+  researcher:
+    enabled: true
+    name: "Researcher"
+    name_zh: "研究专家"
+    responsibility: "搜索、验证、交叉对比、知识整合"
+  
+  builder:
+    enabled: true
+    name: "Builder"
+    name_zh: "工程师"
+    responsibility: "实现、调试、测试、部署"
+  
+  writer:
+    enabled: true
+    name: "Writer"
+    name_zh: "作家"
+    responsibility: "叙事、表达、结构化输出"
+
+# ==================== Karpathy原则 ====================
+karpathy:
+  enabled: true
+  auto_apply: true
+  strict_mode: false  # 严格模式：必须遵守所有原则
+  
+  principles:
+    think_before_coding:
+      enabled: true
+      checks:
+        - "明确陈述假设"
+        - "呈现多种解释（如有）"
+        - "指出更简单的方法（如有）"
+        - "对不清楚的地方提问"
+    
+    simplicity_first:
+      enabled: true
+      checks:
+        - "不添加未请求的功能"
+        - "不为单次使用创建抽象"
+        - "不处理不可能发生的错误"
+        - "自问：资深工程师会觉得太复杂吗？"
+    
+    surgical_changes:
+      enabled: true
+      checks:
+        - "只改必须改的"
+        - "不重构没坏的东西"
+        - "匹配现有风格"
+        - "删除因改动产生的孤立代码"
+    
+    goal_driven:
+      enabled: true
+      checks:
+        - "定义可验证的成功标准"
+        - "多步骤任务陈述简要计划"
+        - "独立循环验证"
+
+# ==================== 宪法验证 ====================
+constitution:
+  enabled: true
+  
+  domains:
+    coding:
+      name: "代码调试域"
+      rules:
+        no_direct_push_main: true
+        require_tests: true
+        complexity_threshold: 100
+        ci_pass_required: true
+      description: "禁止直推main | CI全通过 | 复杂度>阈值转人工"
+    
+    site_ops:
+      name: "网站运维域"
+      rules:
+        readonly_default: true
+        backup_before_write: true
+        dry_run_approval: true
+        audit_trail: true
+      description: "默认只读 | 写操作Dry-Run+审批 | 操作审计"
+    
+    content:
+      name: "内容创作域"
+      rules:
+        fact_verification: true
+        no_copyright_violation: true
+        pre_publish_review: true
+        source_citation: true
+      description: "事实强校验 | 版权过滤 | 发布前终审"
+
+# ==================== 工具配置 ====================
+tools:
+  file_operations:
+    - name: "read"
+      avg_time_ms: 0.8
+      cache_enabled: true
+    - name: "write"
+      avg_time_ms: 1.8
+    - name: "edit"
+      avg_time_ms: 1.8
+    - name: "mkdir"
+      avg_time_ms: 0.5
+    - name: "delete"
+      avg_time_ms: 0.5
+    - name: "copy"
+      avg_time_ms: 3.0
+    - name: "file_info"
+      avg_time_ms: 0.3
+    - name: "list_dir"
+      avg_time_ms: 0.8
+  
+  search_operations:
+    - name: "glob"
+      avg_time_ms: 0.6
+    - name: "grep"
+      avg_time_ms: 30
+  
+  system_operations:
+    - name: "bash"
+      avg_time_ms: 75
+  
+  network_operations:
+    - name: "websearch"
+      avg_time_ms: 150
+      timeout_ms: 30000
+    - name: "webfetch"
+      avg_time_ms: 350
+      timeout_ms: 60000
+  
+  memory_operations:
+    - name: "search_memory"
+      avg_time_ms: 0.5
+    - name: "store_memory"
+      avg_time_ms: 0.5
+
+# ==================== 性能优化 ====================
+performance:
+  cache:
+    enabled: true
+    ttl_seconds: 3600
+    max_size_mb: 100
+  
+  connection_pool:
+    enabled: true
+    size: 10
+    timeout_ms: 5000
+  
+  batch:
+    insert_size: 100
+    parallel_search: true
+  
+  anomaly_detection:
+    enabled: true
+    timeout_threshold_ms: 8000
+    failure_threshold: 3
+    high_frequency_threshold: 30  # 次/分钟
+    performance_degradation_threshold: 0.5  # 50%
+
+# ==================== 日志配置 ====================
+logging:
+  level: INFO  # DEBUG | INFO | WARNING | ERROR
+  log_dir: "./logs"
+  retention_days: 30
+  max_file_size_mb: 10
+  format: "%(asctime)s - %(name)s - %(levelname)s - %(message)s"
+
+# ==================== 用户偏好 ====================
+user:
+  language: zh
+  style: concise
+  timezone: Asia/Shanghai
+  active_hours:
+    start: 8
+    end: 23
+
+# ==================== 触发词配置 ====================
+triggers:
+  architecture:
+    - "统一自进化"
+    - "融合Agent"
+    - "超级进化"
+    - "三层飞轮"
+    - "五步进化"
+    - "八层架构"
+  
+  capability:
+    - "四角色协作"
+    - "Karpathy原则"
+    - "宪法验证"
+    - "自动技能生成"
+    - "Patch迭代"
+  
+  scenario:
+    - "代码调试自动化"
+    - "网站运维自动化"
+    - "内容创作自动化"
+    - "智能问答"
+
+# ==================== 融合来源版本 ====================
+fusion_sources:
+  hermes-agent:
+    version: "latest"
+    fusion: "三层飞轮 + 五层记忆 + Patch优先 + 双Agent"
+  
+  hermes-evolver:
+    version: "2.0.0"
+    fusion: "五步核心技能体系 × 八步闭环"
+  
+  evolving-agent:
+    version: "2.3.1"
+    fusion: "工具注册表 + 宪法验证 + 多模型路由"
+  
+  mirage-se-v2:
+    version: "2.3-winclaw"
+    fusion: "八层架构 + 三阶反思 + 因果推理"
+  
+  xiaoxue-self-evolution:
+    version: "3.6"
+    fusion: "四角色协作 + 15工具 + 性能优化"
+  
+  yanzi-self-evolution:
+    version: "1.0.0"
+    fusion: "Karpathy原则 + 完整配置"
+  
+  self-improving-agent:
+    version: "latest"
+    fusion: "轻量日志 + Hook集成"

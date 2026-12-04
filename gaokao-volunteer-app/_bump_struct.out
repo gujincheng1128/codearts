@@ -1,0 +1,26 @@
+总行数 125
+   1 # -*- coding: utf-8 -*-
+  19 ROOT = r"D:\CodeArts\gz\gaokao-volunteer-app"
+  20 AUTHORITY = os.path.join(ROOT, "gaokao_app", "config_paths.py")
+  21 APPLY = "--apply" in sys.argv
+  23 FILES = [
+  44 # ⚠️⚠️ 两级保护（v3.13.61 血泪，**别退化**）
+  45 #
+  46 # 问题：`tests/test_robustness_v3*.py` 会逐轮累积**叙述历史**的散文，例如
+  47 #   「v3.13.60 曾刻意休眠，因为 city 覆盖率只 51.6%」
+  48 #   「v3.13.60 引入 city_key() 归一后技术上可用」
+  49 # 这些是**历史事实**，绝不能随版本递增被改成当前版本 —— 否则文档会逐轮被污染成
+  50 # "当年的事变成了今年的事"，读者完全无法判断演进顺序。
+  51 # （v3.13.58 曾踩到"标题行"版本；v3.13.61 又踩到"散文行"版本。）
+  52 #
+  53 # ① **标题行** `"""vX.Y.Z …` = "本测试引入于该版本" → 跳过。
+  54 # ② **散文行过滤**：对会累积历史的测试文件，只替换**承载版本语义**的行
+  55 #    （含 VERSION 赋值 / 断言 `== "x.y.z"`）。纯散文一律跳过。
+  56 #
+  57 # 其余文件（config_paths / build_win7 / verify_win7_exe / spec / gui_smoke）版本号
+  58 # 天然只出现在"语义位"（赋值、断言、打包配置头），沿用整行替换。
+  59 _TITLE_RE = re.compile(r'^\s*"""v\d+\.\d+\.\d+')
+  60 _SEMANTIC_RE = re.compile(
+  65 PROSE_RISK = re.compile(r'test_robustness_v3.*\.py$')
+ 100 # builtin_data.json
+ 103     P = os.path.join(ROOT, "builtin_data.json")

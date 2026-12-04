@@ -1,0 +1,1 @@
+{"generated_at":"2026-09-16","key":"rank_qs","reason":"gaokao.cn qs_rank 为国内口径（上限 100），与本库 QS 世界排名量纲不符","count":0,"band_overwrites":0,"zero_fills":0,"names":[],"baseline":"dist\\高考志愿填报助手.old5\\builtin_data.json","backup":"builtin_data_before_revertqs_v31361_20260916.json"}

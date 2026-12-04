@@ -1,0 +1,147 @@
+<view class="page">
+  <!-- 顶部：考生信息输入 -->
+  <view class="input-card">
+    <view class="card-title">考生信息</view>
+    <view class="form-row">
+      <view class="form-item half">
+        <text class="label">高考分数</text>
+        <input class="input" type="number" placeholder="请输入分数" value="{{score}}" bindinput="onScoreInput" maxlength="3" />
+      </view>
+      <view class="form-item half">
+        <text class="label">位次</text>
+        <input class="input input-disabled" type="number" placeholder="自动计算" value="{{rank}}" disabled="{{rankAuto}}" />
+      </view>
+    </view>
+    <view class="form-row">
+      <view class="form-item half">
+        <text class="label">科类</text>
+        <picker mode="selector" range="{{subjects}}" value="{{subjectIndex}}" bindchange="onSubjectChange">
+          <view class="picker"><text>{{subjects[subjectIndex]}}</text><text class="picker-arrow">▾</text></view>
+        </picker>
+      </view>
+      <view class="form-item half">
+        <text class="label">省份</text>
+        <picker mode="selector" range="{{provinces}}" value="{{provinceIndex}}" bindchange="onProvinceChange">
+          <view class="picker"><text>{{provinces[provinceIndex]}}</text><text class="picker-arrow">▾</text></view>
+        </picker>
+      </view>
+    </view>
+  </view>
+
+  <!-- 填报方案 -->
+  <view class="input-card">
+    <view class="card-title">填报方案</view>
+    <view class="form-row">
+      <view class="form-item half">
+        <text class="label">方案类型</text>
+        <picker mode="selector" range="{{planTypes}}" value="{{planIndex}}" bindchange="onPlanChange">
+          <view class="picker">{{planTypes[planIndex]}}</view>
+        </picker>
+      </view>
+      <view class="form-item half">
+        <text class="label">批次</text>
+        <picker mode="selector" range="{{batches}}" value="{{batchIndex}}" bindchange="onBatchChange">
+          <view class="picker">{{batches[batchIndex]}}</view>
+        </picker>
+      </view>
+    </view>
+    <view class="plan-hint">{{planHint}}</view>
+    <button class="btn-generate" loading="{{loading}}" bindtap="onGenerate">
+      <text wx:if="{{!loading}}">🎯 生成推荐方案</text>
+      <text wx:else>生成中...</text>
+    </button>
+  </view>
+
+  <!-- 推荐结果 -->
+  <view class="result-section" wx:if="{{recommendations.length > 0}}">
+    <view class="tabs">
+      <view class="tab {{activeTab === 0 ? 'tab-active' : ''}}" data-tab="0" bindtap="switchTab">
+        <text>🚀 冲一冲</text>
+        <text class="tab-count">{{rushList.length}}</text>
+      </view>
+      <view class="tab {{activeTab === 1 ? 'tab-active' : ''}}" data-tab="1" bindtap="switchTab">
+        <text>✅ 稳一稳</text>
+        <text class="tab-count">{{stableList.length}}</text>
+      </view>
+      <view class="tab {{activeTab === 2 ? 'tab-active' : ''}}" data-tab="2" bindtap="switchTab">
+        <text>🛡️ 保一保</text>
+        <text class="tab-count">{{safeList.length}}</text>
+      </view>
+      <view class="tab {{activeTab === 3 ? 'tab-active' : ''}}" data-tab="3" bindtap="switchTab">
+        <text>🧱 垫一垫</text>
+        <text class="tab-count">{{cushionList.length}}</text>
+      </view>
+    </view>
+
+    <scroll-view class="result-list" scroll-y enhanced show-scrollbar="{{false}}">
+      <view class="result-card" wx:for="{{currentList}}" wx:key="id" bindtap="showDetail" data-item="{{item}}">
+        <view class="card-header">
+          <text class="uni-name">{{item.universityName}}</text>
+          <text class="uni-code">{{item.universityCode}}</text>
+        </view>
+        <view class="card-body">
+          <view class="info-row">
+            <text class="info-label">专业</text>
+            <text class="info-value">{{item.majorName}}</text>
+          </view>
+          <view class="info-row">
+            <text class="info-label">投档线</text>
+            <text class="info-value score">{{item.admissionScore}}分</text>
+          </view>
+          <view class="info-row">
+            <text class="info-label">录取概率</text>
+            <text class="info-value prob">{{item.probability * 100}}%</text>
+          </view>
+          <view class="info-row">
+            <text class="info-label">计划/学费</text>
+            <text class="info-value">{{item.planCount}}人 / {{item.tuition}}元</text>
+          </view>
+        </view>
+        <view class="card-footer">
+          <text class="major-count">可选 {{item.availableMajors ? item.availableMajors.length : 0}} 个专业</text>
+          <text class="arrow">›</text>
+        </view>
+      </view>
+    </scroll-view>
+
+    <view class="result-summary">
+      <text>共 {{recommendations.length}} 个推荐 | 冲 {{rushList.length}} 稳 {{stableList.length}} 保 {{safeList.length}} 垫 {{cushionList.length}}</text>
+    </view>
+  </view>
+
+  <!-- 空状态 -->
+  <view class="empty-state" wx:elif="{{!loading}}">
+    <text class="empty-icon">📋</text>
+    <text class="empty-text">输入分数，点击上方按钮生成推荐方案</text>
+  </view>
+
+  <!-- 专业详情弹窗 -->
+  <view class="modal-mask" wx:if="{{showDetailModal}}" bindtap="closeDetail"></view>
+  <view class="modal" wx:if="{{showDetailModal}}">
+    <view class="modal-header">
+      <text class="modal-title">{{detailItem.universityName}}</text>
+      <text class="modal-close" bindtap="closeDetail">✕</text>
+    </view>
+    <view class="modal-body">
+      <view class="detail-section">
+        <text class="detail-label">当前推荐专业</text>
+        <view class="detail-major">
+          <text class="detail-major-name">{{detailItem.majorName}}</text>
+          <text class="detail-major-prob">{{detailItem.probability * 100}}%</text>
+        </view>
+      </view>
+      <view class="detail-section">
+        <text class="detail-label">该校所有可选专业</text>
+        <scroll-view scroll-y class="detail-list">
+          <view class="detail-major-item" wx:for="{{detailItem.availableMajors}}" wx:key="id">
+            <view class="major-info">
+              <text class="major-name">{{item.majorName}}</text>
+              <text class="major-plan">{{item.planCount}}人</text>
+              <text class="major-tuition">{{item.tuition}}元</text>
+            </view>
+          </view>
+        </scroll-view>
+      </view>
+    </view>
+  </view>
+</view>

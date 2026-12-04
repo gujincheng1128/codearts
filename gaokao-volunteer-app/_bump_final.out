@@ -1,0 +1,17 @@
+版本升级: 3.13.77 -> 3.13.78   (APPLY)
+
+  [改]  gaokao_app/config_paths.py: 1 处
+  [改]  build_win7.py: 3 处
+  [改]  verify_win7_exe.py: 1 处
+  [改]  gaokao_app.spec: 2 处
+  [改]  tests/test_gui_smoke.py: 2 处
+  [改]  tests\test_robustness_v31350.py: 3 处（另保护跳过 1 行历史引用）
+  [改]  tests\test_robustness_v31357.py: 2 处（另保护跳过 1 行历史引用）
+  [改]  tests\test_robustness_v31358.py: 1 处（另保护跳过 1 行历史引用）
+  [改]  tests\test_robustness_v31359.py: 1 处（另保护跳过 1 行历史引用）
+  [改]  tests\test_robustness_v31360.py: 1 处（另保护跳过 1 行历史引用）
+  [改]  tests\test_robustness_v31361.py: 1 处（另保护跳过 1 行历史引用）
+  [--]  tests\test_robustness_v31374.py: 无 3.13.77（保护跳过 1 行）
+  [改]  builtin_data.json: version 3.13.77 -> 3.13.78  (207.3MB)
+
+共 修改 19 处

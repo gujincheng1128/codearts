@@ -1,0 +1,87 @@
+<UserControl x:Class="GaokaoVolunteer.WPF.Views.ScoreQueryView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             mc:Ignorable="d" 
+             d:DesignHeight="600" d:DesignWidth="900">
+    <Grid Margin="20">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+        
+        <TextBlock Grid.Row="0" Text="一分一段查询" FontSize="24" FontWeight="Bold" Margin="0,0,0,20"/>
+        
+        <!-- Search Panel -->
+        <Border Grid.Row="1" BorderBrush="#ddd" BorderThickness="1" CornerRadius="8" Padding="15" Margin="0,0,0,20">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="150"/>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="150"/>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="150"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+                
+                <TextBlock Grid.Column="0" Text="年份:" VerticalAlignment="Center" Margin="0,0,10,0"/>
+                <ComboBox Grid.Column="1" 
+                          ItemsSource="{Binding AvailableYears}"
+                          SelectedItem="{Binding SelectedYear}"
+                          DisplayMemberPath="."
+                          Padding="5"/>
+                
+                <TextBlock Grid.Column="2" Text="科类:" VerticalAlignment="Center" Margin="20,0,10,0"/>
+                <ComboBox Grid.Column="3" 
+                          ItemsSource="{Binding Subjects}"
+                          SelectedItem="{Binding QuerySubject}"
+                          DisplayMemberPath="."
+                          Padding="5"/>
+                
+                <TextBlock Grid.Column="4" Text="分数:" VerticalAlignment="Center" Margin="20,0,10,0"/>
+                <TextBox Grid.Column="5" Text="{Binding QueryScore, UpdateSourceTrigger=PropertyChanged}" Padding="5"/>
+                
+                <Button Grid.Column="6" Content="🔍 查询位次" Command="{Binding QueryRankCommand}" 
+                        Padding="20,8" Background="#2196F3" Foreground="White" FontWeight="Medium"
+                        HorizontalAlignment="Right"/>
+            </Grid>
+        </Border>
+        
+        <!-- 结果显示 -->
+        <Border Grid.Row="2" BorderBrush="#E0E0E0" BorderThickness="1" CornerRadius="8">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                </Grid.RowDefinitions>
+                
+                <!-- 查询结果摘要 -->
+                <Border Grid.Row="0" Background="#E3F2FD" Padding="15" Margin="10">
+                    <StackPanel Orientation="Horizontal">
+                        <TextBlock Text="📊 查询结果：" FontWeight="Medium" VerticalAlignment="Center"/>
+                        <TextBlock Text="{Binding QueryScore, StringFormat='分数：{0}分'}" Margin="15,0,0,0" VerticalAlignment="Center"/>
+                        <TextBlock Text="{Binding CalculatedRank, StringFormat='位次：{0:N0}'}" Margin="15,0,0,0" VerticalAlignment="Center" Foreground="#2196F3" FontWeight="Bold"/>
+                        <TextBlock Text="{Binding SameScoreCount, StringFormat='同分人数：{0}人'}" Margin="15,0,0,0" VerticalAlignment="Center" Foreground="#666"/>
+                    </StackPanel>
+                </Border>
+                
+                <!-- 数据表格 -->
+                <DataGrid Grid.Row="1" ItemsSource="{Binding ScoreSegments}" AutoGenerateColumns="False" IsReadOnly="True"
+                          RowHeight="32" FontSize="14" GridLinesVisibility="All" 
+                          HorizontalGridLinesBrush="#E0E0E0" VerticalGridLinesBrush="#E0E0E0"
+                          HeadersVisibility="All" IsTextSearchEnabled="True" SelectionMode="Single"
+                          EnableRowVirtualization="True" EnableColumnVirtualization="True"
+                          Margin="10,0,10,10">
+                    <DataGrid.Columns>
+                        <DataGridTextColumn Header="分数" Binding="{Binding Score}" Width="100"/>
+                        <DataGridTextColumn Header="本段人数" Binding="{Binding SegmentCount}" Width="120"/>
+                        <DataGridTextColumn Header="累计位次" Binding="{Binding CumulativeRank}" Width="*"/>
+                    </DataGrid.Columns>
+                </DataGrid>
+            </Grid>
+        </Border>
+    </Grid>
+</UserControl>

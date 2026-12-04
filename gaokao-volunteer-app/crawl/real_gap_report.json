@@ -1,0 +1,584 @@
+[
+ {
+  "school_id": "1062",
+  "category": "物理类",
+  "locate_name": "哈尔滨师范大学",
+  "real_name": "哈尔滨师范大学",
+  "src_numFound": 93,
+  "db_before": 108,
+  "gap": 0,
+  "id_conflict": [
+   "哈尔滨师范大学"
+  ]
+ },
+ {
+  "school_id": "421",
+  "category": "物理类",
+  "locate_name": "黑龙江职业学院",
+  "real_name": "黑龙江大学",
+  "src_numFound": 88,
+  "db_before": 94,
+  "gap": 0,
+  "id_conflict": [
+   "黑龙江大学",
+   "黑龙江职业学院"
+  ]
+ },
+ {
+  "school_id": "1062",
+  "category": "历史类",
+  "locate_name": "哈尔滨师范大学",
+  "real_name": "哈尔滨师范大学",
+  "src_numFound": 60,
+  "db_before": 73,
+  "gap": 0,
+  "id_conflict": [
+   "哈尔滨师范大学"
+  ]
+ },
+ {
+  "school_id": "421",
+  "category": "历史类",
+  "locate_name": "黑龙江职业学院",
+  "real_name": "黑龙江大学",
+  "src_numFound": 33,
+  "db_before": 39,
+  "gap": 0,
+  "id_conflict": [
+   "黑龙江大学",
+   "黑龙江职业学院"
+  ]
+ },
+ {
+  "school_id": "424",
+  "category": "物理类",
+  "locate_name": "齐齐哈尔大学",
+  "real_name": "齐齐哈尔大学",
+  "src_numFound": 33,
+  "db_before": 47,
+  "gap": 0,
+  "id_conflict": [
+   "齐齐哈尔大学"
+  ]
+ },
+ {
+  "school_id": "424",
+  "category": "历史类",
+  "locate_name": "齐齐哈尔大学",
+  "real_name": "齐齐哈尔大学",
+  "src_numFound": 32,
+  "db_before": 49,
+  "gap": 0,
+  "id_conflict": [
+   "齐齐哈尔大学"
+  ]
+ },
+ {
+  "school_id": "422",
+  "category": "物理类",
+  "locate_name": "佳木斯职业学院",
+  "real_name": "佳木斯大学",
+  "src_numFound": 29,
+  "db_before": 38,
+  "gap": 0,
+  "id_conflict": [
+   "佳木斯大学",
+   "佳木斯职业学院"
+  ]
+ },
+ {
+  "school_id": "453",
+  "category": "物理类",
+  "locate_name": "牡丹江医科大学",
+  "real_name": "牡丹江医科大学",
+  "src_numFound": 27,
+  "db_before": 28,
+  "gap": 0,
+  "id_conflict": [
+   "牡丹江医科大学"
+  ]
+ },
+ {
+  "school_id": "454",
+  "category": "物理类",
+  "locate_name": "齐齐哈尔医学院",
+  "real_name": "齐齐哈尔医学院",
+  "src_numFound": 26,
+  "db_before": 29,
+  "gap": 0,
+  "id_conflict": [
+   "齐齐哈尔医学院"
+  ]
+ },
+ {
+  "school_id": "122",
+  "category": "物理类",
+  "locate_name": "吉林职业技术学院",
+  "real_name": "吉林大学",
+  "src_numFound": 25,
+  "db_before": 25,
+  "gap": 0,
+  "id_conflict": [
+   "吉林大学",
+   "吉林职业技术学院"
+  ]
+ },
+ {
+  "school_id": "137",
+  "category": "物理类",
+  "locate_name": "东北农业大学",
+  "real_name": "东北农业大学",
+  "src_numFound": 25,
+  "db_before": 27,
+  "gap": 0,
+  "id_conflict": [
+   "东北农业大学"
+  ]
+ },
+ {
+  "school_id": "1012",
+  "category": "物理类",
+  "locate_name": "大庆师范学院",
+  "real_name": "大庆师范学院",
+  "src_numFound": 25,
+  "db_before": 38,
+  "gap": 0,
+  "id_conflict": [
+   "大庆师范学院"
+  ]
+ },
+ {
+  "school_id": "124",
+  "category": "物理类",
+  "locate_name": "哈尔滨工程大学",
+  "real_name": "哈尔滨工程大学",
+  "src_numFound": 23,
+  "db_before": 23,
+  "gap": 0,
+  "id_conflict": [
+   "哈尔滨工程大学"
+  ]
+ },
+ {
+  "school_id": "934",
+  "category": "物理类",
+  "locate_name": "西南大学",
+  "real_name": "西南大学",
+  "src_numFound": 20,
+  "db_before": 24,
+  "gap": 0,
+  "id_conflict": [
+   "西南大学"
+  ]
+ },
+ {
+  "school_id": "442",
+  "category": "物理类",
+  "locate_name": "牡丹江师范学院",
+  "real_name": "牡丹江师范学院",
+  "src_numFound": 19,
+  "db_before": 31,
+  "gap": 0,
+  "id_conflict": [
+   "牡丹江师范学院"
+  ]
+ },
+ {
+  "school_id": "442",
+  "category": "历史类",
+  "locate_name": "牡丹江师范学院",
+  "real_name": "牡丹江师范学院",
+  "src_numFound": 19,
+  "db_before": 31,
+  "gap": 0,
+  "id_conflict": [
+   "牡丹江师范学院"
+  ]
+ },
+ {
+  "school_id": "142",
+  "category": "物理类",
+  "locate_name": "东北师范大学",
+  "real_name": "东北师范大学",
+  "src_numFound": 18,
+  "db_before": 21,
+  "gap": 0,
+  "id_conflict": [
+   "东北师范大学"
+  ]
+ },
+ {
+  "school_id": "211",
+  "category": "物理类",
+  "locate_name": "大连工业大学",
+  "real_name": "大连工业大学",
+  "src_numFound": 18,
+  "db_before": 18,
+  "gap": 0,
+  "id_conflict": [
+   "大连工业大学"
+  ]
+ },
+ {
+  "school_id": "426",
+  "category": "物理类",
+  "locate_name": "哈尔滨理工大学",
+  "real_name": "哈尔滨理工大学",
+  "src_numFound": 18,
+  "db_before": 20,
+  "gap": 0,
+  "id_conflict": [
+   "哈尔滨理工大学"
+  ]
+ },
+ {
+  "school_id": "544",
+  "category": "物理类",
+  "locate_name": "宁夏大学",
+  "real_name": "宁夏大学",
+  "src_numFound": 18,
+  "db_before": 18,
+  "gap": 0,
+  "id_conflict": [
+   "宁夏大学"
+  ]
+ },
+ {
+  "school_id": "86",
+  "category": "物理类",
+  "locate_name": "江南大学",
+  "real_name": "江南大学",
+  "src_numFound": 17,
+  "db_before": 17,
+  "gap": 0,
+  "id_conflict": [
+   "江南大学"
+  ]
+ },
+ {
+  "school_id": "142",
+  "category": "历史类",
+  "locate_name": "东北师范大学",
+  "real_name": "东北师范大学",
+  "src_numFound": 17,
+  "db_before": 20,
+  "gap": 0,
+  "id_conflict": [
+   "东北师范大学"
+  ]
+ },
+ {
+  "school_id": "422",
+  "category": "历史类",
+  "locate_name": "佳木斯职业学院",
+  "real_name": "佳木斯大学",
+  "src_numFound": 16,
+  "db_before": 22,
+  "gap": 0,
+  "id_conflict": [
+   "佳木斯大学",
+   "佳木斯职业学院"
+  ]
+ },
+ {
+  "school_id": "441",
+  "category": "物理类",
+  "locate_name": "黑龙江中医药大学",
+  "real_name": "黑龙江中医药大学",
+  "src_numFound": 16,
+  "db_before": 18,
+  "gap": 0,
+  "id_conflict": [
+   "黑龙江中医药大学"
+  ]
+ },
+ {
+  "school_id": "444",
+  "category": "物理类",
+  "locate_name": "哈尔滨商业大学",
+  "real_name": "哈尔滨商业大学",
+  "src_numFound": 16,
+  "db_before": 17,
+  "gap": 0,
+  "id_conflict": [
+   "哈尔滨商业大学"
+  ]
+ },
+ {
+  "school_id": "505",
+  "category": "物理类",
+  "locate_name": "内蒙古科技大学",
+  "real_name": "内蒙古科技大学",
+  "src_numFound": 16,
+  "db_before": 16,
+  "gap": 0,
+  "id_conflict": [
+   "内蒙古科技大学"
+  ]
+ },
+ {
+  "school_id": "1063",
+  "category": "物理类",
+  "locate_name": "绥化学院",
+  "real_name": "绥化学院",
+  "src_numFound": 16,
+  "db_before": 25,
+  "gap": 0,
+  "id_conflict": [
+   "绥化学院"
+  ]
+ },
+ {
+  "school_id": "334",
+  "category": "物理类",
+  "locate_name": "陕西师范大学",
+  "real_name": "陕西师范大学",
+  "src_numFound": 15,
+  "db_before": 25,
+  "gap": 0,
+  "id_conflict": [
+   "陕西师范大学"
+  ]
+ },
+ {
+  "school_id": "427",
+  "category": "物理类",
+  "locate_name": "黑龙江八一农垦大学",
+  "real_name": "黑龙江八一农垦大学",
+  "src_numFound": 15,
+  "db_before": 17,
+  "gap": 0,
+  "id_conflict": [
+   "黑龙江八一农垦大学"
+  ]
+ },
+ {
+  "school_id": "429",
+  "category": "物理类",
+  "locate_name": "哈尔滨医科大学",
+  "real_name": "哈尔滨医科大学",
+  "src_numFound": 15,
+  "db_before": 14,
+  "gap": 1,
+  "id_conflict": [
+   "哈尔滨医科大学"
+  ]
+ },
+ {
+  "school_id": "742",
+  "category": "物理类",
+  "locate_name": "黑龙江生态工程职业学院",
+  "real_name": "黑龙江生态工程职业学院",
+  "src_numFound": 15,
+  "db_before": 30,
+  "gap": 0,
+  "id_conflict": [
+   "黑龙江生态工程职业学院"
+  ]
+ },
+ {
+  "school_id": "51",
+  "category": "物理类",
+  "locate_name": "西南交通大学",
+  "real_name": "西南交通大学",
+  "src_numFound": 14,
+  "db_before": 14,
+  "gap": 0,
+  "id_conflict": [
+   "西南交通大学"
+  ]
+ },
+ {
+  "school_id": "1012",
+  "category": "历史类",
+  "locate_name": "大庆师范学院",
+  "real_name": "大庆师范学院",
+  "src_numFound": 14,
+  "db_before": 20,
+  "gap": 0,
+  "id_conflict": [
+   "大庆师范学院"
+  ]
+ },
+ {
+  "school_id": "38",
+  "category": "物理类",
+  "locate_name": "北京交通大学",
+  "real_name": "北京交通大学",
+  "src_numFound": 13,
+  "db_before": 13,
+  "gap": 0,
+  "id_conflict": [
+   "北京交通大学"
+  ]
+ },
+ {
+  "school_id": "129",
+  "category": "物理类",
+  "locate_name": "延边职业技术学院",
+  "real_name": "延边大学",
+  "src_numFound": 13,
+  "db_before": 14,
+  "gap": 0,
+  "id_conflict": [
+   "延边大学",
+   "延边职业技术学院"
+  ]
+ },
+ {
+  "school_id": "332",
+  "category": "物理类",
+  "locate_name": "西北农林科技大学",
+  "real_name": "西北农林科技大学",
+  "src_numFound": 13,
+  "db_before": 13,
+  "gap": 0,
+  "id_conflict": [
+   "西北农林科技大学"
+  ]
+ },
+ {
+  "school_id": "381",
+  "category": "物理类",
+  "locate_name": "长春工业大学",
+  "real_name": "长春工业大学",
+  "src_numFound": 13,
+  "db_before": 13,
+  "gap": 0,
+  "id_conflict": [
+   "长春工业大学"
+  ]
+ },
+ {
+  "school_id": "506",
+  "category": "物理类",
+  "locate_name": "内蒙古民族大学",
+  "real_name": "内蒙古民族大学",
+  "src_numFound": 13,
+  "db_before": 13,
+  "gap": 0,
+  "id_conflict": [
+   "内蒙古民族大学"
+  ]
+ },
+ {
+  "school_id": "1045",
+  "category": "物理类",
+  "locate_name": "黑河学院",
+  "real_name": "黑河学院",
+  "src_numFound": 13,
+  "db_before": 19,
+  "gap": 0,
+  "id_conflict": [
+   "黑河学院"
+  ]
+ },
+ {
+  "school_id": "393",
+  "category": "物理类",
+  "locate_name": "东北电力大学",
+  "real_name": "东北电力大学",
+  "src_numFound": 12,
+  "db_before": 12,
+  "gap": 0,
+  "id_conflict": [
+   "东北电力大学"
+  ]
+ },
+ {
+  "school_id": "532",
+  "category": "物理类",
+  "locate_name": "桂林电子科技大学",
+  "real_name": "桂林电子科技大学",
+  "src_numFound": 12,
+  "db_before": 12,
+  "gap": 0,
+  "id_conflict": [
+   "桂林电子科技大学"
+  ]
+ },
+ {
+  "school_id": "1045",
+  "category": "历史类",
+  "locate_name": "黑河学院",
+  "real_name": "黑河学院",
+  "src_numFound": 12,
+  "db_before": 19,
+  "gap": 0,
+  "id_conflict": [
+   "黑河学院"
+  ]
+ },
+ {
+  "school_id": "2132",
+  "category": "物理类",
+  "locate_name": "山东石油化工学院",
+  "real_name": "山东石油化工学院",
+  "src_numFound": 12,
+  "db_before": 12,
+  "gap": 0,
+  "id_conflict": [
+   "山东石油化工学院"
+  ]
+ },
+ {
+  "school_id": "34",
+  "category": "物理类",
+  "locate_name": "哈尔滨工业大学",
+  "real_name": "哈尔滨工业大学",
+  "src_numFound": 11,
+  "db_before": 12,
+  "gap": 0,
+  "id_conflict": [
+   "哈尔滨工业大学"
+  ]
+ },
+ {
+  "school_id": "232",
+  "category": "物理类",
+  "locate_name": "成都理工大学",
+  "real_name": "成都理工大学",
+  "src_numFound": 11,
+  "db_before": 11,
+  "gap": 0,
+  "id_conflict": [
+   "成都理工大学"
+  ]
+ },
+ {
+  "school_id": "277",
+  "category": "物理类",
+  "locate_name": "中北大学",
+  "real_name": "中北大学",
+  "src_numFound": 11,
+  "db_before": 11,
+  "gap": 0,
+  "id_conflict": [
+   "中北大学"
+  ]
+ },
+ {
+  "school_id": "450",
+  "category": "物理类",
+  "locate_name": "黑龙江科技大学",
+  "real_name": "黑龙江科技大学",
+  "src_numFound": 11,
+  "db_before": 11,
+  "gap": 0,
+  "id_conflict": [
+   "黑龙江科技大学"
+  ]
+ },
+ {
+  "school_id": "935",
+  "category": "物理类",
+  "locate_name": "贵州大学",
+  "real_name": "贵州大学",
+  "src_numFound": 11,
+  "db_before": 11,
+  "gap": 0,
+  "id_conflict": [
+   "贵州大学"
+  ]
+ }
+]

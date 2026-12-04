@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="2" skipped="0" tests="19" time="2.981" timestamp="2026-09-23T10:53:42.782355+08:00" hostname="FQ-VSKYRMJQKBFM"><testcase classname="tests.test_eol_cats_autofix_v31376.TestResolveProvinceCats" name="test_preferred_has_data_keeps_cats" time="0.002" /><testcase classname="tests.test_eol_cats_autofix_v31376.TestResolveProvinceCats" name="test_falls_back_to_zonghe" time="0.002"><failure message="assert False&#10; +  where False = any(&lt;generator object TestResolveProvinceCats.test_falls_back_to_zonghe.&lt;locals&gt;.&lt;genexpr&gt; at 0x0000022810A0CFB0&gt;)">self = &lt;test_eol_cats_autofix_v31376.TestResolveProvinceCats object at 0x000002280F89FB10&gt;
+monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x0000022810A9B230&gt;
+
+    def test_falls_back_to_zonghe(self, monkeypatch):
+        """3+3 省份：表写物理类（返 0）→ 自动纠正为「综合」。"""
+        u = _updater()
+        monkeypatch.setattr(u, "_eol_probe_cat",
+                            lambda pid, year, cat: 100 if cat == "综合" else 0)
+        monkeypatch.setattr("gaokao_app.data_updater_eol.time.sleep", lambda s: None)
+        cats, ok = u._resolve_province_cats("11", 2026, "北京", ["物理类", "历史类"])
+        assert ok is True and cats == ["综合"]
+&gt;       assert any("科类自动纠正" in ln for ln in u._watchdog_log_lines)
+E       assert False
+E        +  where False = any(&lt;generator object TestResolveProvinceCats.test_falls_back_to_zonghe.&lt;locals&gt;.&lt;genexpr&gt; at 0x0000022810A0CFB0&gt;)
+
+tests\test_eol_cats_autofix_v31376.py:75: AssertionError</failure></testcase><testcase classname="tests.test_eol_cats_autofix_v31376.TestResolveProvinceCats" name="test_falls_back_to_wuli" time="0.001" /><testcase classname="tests.test_eol_cats_autofix_v31376.TestResolveProvinceCats" name="test_all_empty_means_no_data" time="0.001" /><testcase classname="tests.test_eol_cats_autofix_v31376.TestResolveProvinceCats" name="test_probe_failure_not_treated_as_empty" time="0.001" /><testcase classname="tests.test_eol_cats_autofix_v31376.TestResolveProvinceCats" name="test_returns_copy_not_same_object" time="0.001" /><testcase classname="tests.test_eol_cats_autofix_v31376.TestCrawlUsesResolvedCats" name="test_records_land_in_corrected_category" time="0.002" /><testcase classname="tests.test_eol_cats_autofix_v31376.TestCrawlUsesResolvedCats" name="test_no_data_skips_all_requests" time="0.001" /><testcase classname="tests.test_eol_cats_autofix_v31376.TestCrawlUsesResolvedCats" name="test_cancel_skips_probe" time="0.001" /><testcase classname="tests.test_eol_cats_autofix_v31376.TestTotalTasksCountsCats" name="test_total_tasks_sum_of_cats" time="0.034"><failure message="AssertionError: 应把「综合」传给爬取层，而不是物理类&#10;assert ['物理类', '历史类'] == ['综合']&#10;  &#10;  At index 0 diff: '物理类' != '综合'&#10;  Left contains one more item: '历史类'&#10;  Use -v to get more diff">self = &lt;test_eol_cats_autofix_v31376.TestTotalTasksCountsCats object at 0x000002280F89FC50&gt;
+tmp_path = WindowsPath('D:/CodeArts/gz/gaokao-volunteer-app/_pt_run76g/test_total_tasks_sum_of_cats0')
+monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x0000022810A692B0&gt;
+
+    def test_total_tasks_sum_of_cats(self, tmp_path, monkeypatch):
+        u = _updater()
+        u._ckpt_path = tmp_path / ".ck"
+        u._ckpt_done_path = tmp_path / ".done"
+        monkeypatch.setattr(u, "_fetch_all_provinces_table", lambda: {
+            "11": {"name": "甲省", "cats": ["综合"]},
+            "12": {"name": "乙省", "cats": ["物理类", "历史类"]},
+        })
+        monkeypatch.setattr(u, "_load_builtin_dict", lambda: {})
+        monkeypatch.setattr(u, "_safe_save_builtin", lambda b: True)
+        seen = {}
+    
+        def fake_crawl(builtin, years, pinfo, pid, task_idx, total_tasks):
+            seen["total"] = total_tasks
+            seen["cats"] = pinfo["cats"]
+            return task_idx + len(pinfo["cats"]), 0, 0
+    
+        monkeypatch.setattr(u, "_fetch_all_provinces_crawl", fake_crawl)
+        u.run_2026_national_supplement_safe()
+        assert seen["total"] == 3, "硬编码 ×2 会让进度虚高（应为 1+2=3 而非 2×2=4）"
+&gt;       assert seen["cats"] == ["综合"], "应把「综合」传给爬取层，而不是物理类"
+E       AssertionError: 应把「综合」传给爬取层，而不是物理类
+E       assert ['物理类', '历史类'] == ['综合']
+E         
+E         At index 0 diff: '物理类' != '综合'
+E         Left contains one more item: '历史类'
+E         Use -v to get more diff
+
+tests\test_eol_cats_autofix_v31376.py:182: AssertionError</failure></testcase><testcase classname="tests.test_watchdog_v31376.TestCkptOnlyOnSuccess" name="test_no_data_no_ckpt" time="0.027" /><testcase classname="tests.test_watchdog_v31376.TestCkptOnlyOnSuccess" name="test_fetched_but_no_new_still_writes_ckpt" time="0.070" /><testcase classname="tests.test_watchdog_v31376.TestCkptOnlyOnSuccess" name="test_new_items_writes_ckpt" time="0.066" /><testcase classname="tests.test_watchdog_v31376.TestCkptOnlyOnSuccess" name="test_done_mark_written_after_full_pass" time="0.044" /><testcase classname="tests.test_watchdog_v31376.TestCkptOnlyOnSuccess" name="test_existing_2026_data_prejump_writes_ckpt" time="0.073" /><testcase classname="tests.test_watchdog_v31376.TestCrawlFailStreak" name="test_gives_up_after_three_failures" time="0.002" /><testcase classname="tests.test_watchdog_v31376.TestCrawlFailStreak" name="test_fail_counter_resets_after_success" time="0.002" /><testcase classname="tests.test_watchdog_v31376.TestCrawlFailStreak" name="test_success_path_counts_items" time="0.002" /><testcase classname="tests.test_watchdog_v31376.TestCrawlFailStreak" name="test_cancel_stops_loop" time="0.001" /></testsuite></testsuites>

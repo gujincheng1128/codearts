@@ -1,0 +1,59 @@
+=== gaokao_app 模块规模 ===
+文件                            行数      类     函数   裸exc   静默exc AST
+gui.py                      4338     13      1      0       9 ok
+engine.py                   2212      1      7      0       1 ok
+data_updater_core.py        1615      1      0      0       1 ok
+data_updater_eol.py         1383      1      0      0       0 ok
+data_updater_kzy.py          942      1      0      0       1 ok
+utils.py                     890      0     37      0       2 ok
+data_updater_gk100.py        864      1      0      0       2 ok
+data_updater_chsi.py         779      1      0      0       0 ok
+exporter.py                  629      0     29      0       4 ok
+config_policy.py             543      0      1      0       0 ok
+config_zxf.py                468      0      0      0       0 ok
+data_updater_auto.py         336      1      0      0       0 ok
+models.py                    313      9      3      0       0 ok
+data_updater_base.py         290      0      9      0       0 ok
+design_tokens.py             253      2      0      0       0 ok
+gui_renderers.py             213      0      5      0       0 ok
+data_loader.py               210      0      8      0       2 ok
+data_updater_watchdog.py     210      1      0      0       5 ok
+config_region.py             115      0      1      0       0 ok
+config_score.py              104      0      0      0       0 ok
+config_paths.py               70      0      0      0       0 ok
+__init__.py                   64      0      0      0       0 ok
+config_subject.py             63      0      0      0       0 ok
+data_updater.py               52      1      0      0       0 ok
+config.py                     16      0      0      0       0 ok
+合计行数: 16972
+
+=== 复杂度热点 (Top 15 by 近似圈复杂度) ===
+CC=56   210 行  EolMixin._eol_supplement_step1_step2               data_updater_eol.py
+CC=54   219 行  EolMixin._eol_special_crawl_all                    data_updater_eol.py
+CC=46   178 行  KzyMixin._kzy_supplement_step2_step3               data_updater_kzy.py
+CC=43   170 行  CoreMixin._run_full_update_phase1                  data_updater_core.py
+CC=42   94  行  CoreMixin._merge_crawl_to_builtin                  data_updater_core.py
+CC=41   83  行  Gk100Mixin._gk100_parse_xuexiaofen                 data_updater_gk100.py
+CC=38   131 行  EolMixin._fetch_all_provinces_crawl                data_updater_eol.py
+CC=36   140 行  KzyMixin._kzy_supplement_step1                     data_updater_kzy.py
+CC=34   81  行  CoreMixin._rebuild_toudang_groups_from_mt          data_updater_core.py
+CC=31   120 行  Gk100Mixin._gk100_national_crawl_province          data_updater_gk100.py
+CC=31   139 行  AutoMixin._auto_supplement_run_loop                data_updater_auto.py
+CC=28   54  行  GaokaoEngine.search_schools                        engine.py
+CC=28   151 行  ChsiMixin.fetch_chsi_full                          data_updater_chsi.py
+CC=26   130 行  CoreMixin.integrate_data                           data_updater_core.py
+CC=25   91  行  Gk100Mixin._gk100_step2_loop                       data_updater_gk100.py
+
+=== 超长函数 (>150行) ===
+219  行 CC=54   EolMixin._eol_special_crawl_all                    data_updater_eol.py
+210  行 CC=56   EolMixin._eol_supplement_step1_step2               data_updater_eol.py
+178  行 CC=46   KzyMixin._kzy_supplement_step2_step3               data_updater_kzy.py
+172  行 CC=21   Gk100Mixin.fetch_gk100_supplement                  data_updater_gk100.py
+170  行 CC=43   CoreMixin._run_full_update_phase1                  data_updater_core.py
+151  行 CC=28   ChsiMixin.fetch_chsi_full                          data_updater_chsi.py
+140  行 CC=36   KzyMixin._kzy_supplement_step1                     data_updater_kzy.py
+139  行 CC=31   AutoMixin._auto_supplement_run_loop                data_updater_auto.py
+138  行 CC=8    GaokaoApp._build_data_management                   gui.py
+131  行 CC=38   EolMixin._fetch_all_provinces_crawl                data_updater_eol.py
+130  行 CC=26   CoreMixin.integrate_data                           data_updater_core.py
+125  行 CC=24   ChsiMixin._fetch_chsi_school_scores                data_updater_chsi.py

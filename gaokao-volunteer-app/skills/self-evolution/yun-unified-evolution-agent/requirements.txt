@@ -1,0 +1,23 @@
+# Unified Evolution Agent - 依赖清单
+
+# 核心依赖
+pyyaml>=6.0
+
+# 向量检索（可选）
+# lancedb>=0.3.0
+# chromadb>=0.4.0
+
+# 开发依赖
+pytest>=7.0.0
+pytest-cov>=4.0.0
+
+# 类型检查
+mypy>=1.0.0
+
+# 代码格式化
+black>=23.0.0
+isort>=5.12.0
+
+# 文档
+sphinx>=5.0.0
+sphinx-rtd-theme>=1.0.0

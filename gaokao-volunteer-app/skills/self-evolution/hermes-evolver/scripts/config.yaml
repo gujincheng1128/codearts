@@ -1,0 +1,130 @@
+# hermes-evolver 配置
+# AI 自我进化系统参数
+# 五步核心技能体系完整嵌入
+
+# ============================================================
+# 五步核心技能体系 → 八步闭环映射说明
+# ============================================================
+# 五步① 学习 → 嵌入 8步②③（对话溯源 + 能力盘点）
+# 五步② 梳理 → 嵌入 8步③（盘点存量 + 能力框架）
+# 五步③ 补全 → 嵌入 8步④⑤（缺口识别 + Hermes追问）
+# 五步④ 优化 → 嵌入 8步⑤⑥（知识处理 + 迭代优化）
+# 五步⑤ 融合 → 嵌入 8步⑦⑧（深度融合 + 梦境巩固）
+
+five_step_framework:
+  # 五步阶段配置
+  enabled: true
+  phases:
+    - name: 学习
+      step: 1
+      focus: 溯源底层原理，吸纳未知知识
+      output: 新知识节点、原理性理解
+    - name: 梳理
+      step: 2
+      focus: 盘点存量，理清能力脉络
+      output: 结构化能力地图、知识脉络图
+    - name: 补全
+      step: 3
+      focus: 填补逻辑漏洞、原理盲区
+      output: 修正条目、缺口清单
+    - name: 优化
+      step: 4
+      focus: 修正错误推理，精简低效模块
+      output: 纠错公式、决策路径优化
+    - name: 融合
+      step: 5
+      focus: 贯通归一，打破模块壁垒
+      output: 一体化总结、认知内核更新
+
+trigger:
+  # 触发条件权重
+  weights:
+    error_rate: 0.25        # 错误率权重
+    knowledge_gap: 0.30      # 知识盲区权重
+    performance_drop: 0.20   # 性能下滑权重
+    proactive: 0.15           # 主动自省权重
+    time_based: 0.10         # 时间驱动权重
+
+  # 各触发条件阈值（超过阈值才计入加权分）
+  thresholds:
+    error_rate: 3            # N 次错误触发（3次以上）
+    knowledge_gap: 2          # N 个未解问题触发（2个以上）
+    performance_drop: 10     # 性能下滑百分比（超过10%）
+    time_based_hours: 168    # 强制自省间隔（7天 = 168小时）
+    proactive_interval: 24   # 主动检查间隔（24小时）
+
+  # 触发最低分（0-100），超过才启动进化
+  min_trigger_score: 40
+
+  # 是否允许同时运行多个进化周期
+  allow_concurrent: false
+
+coordinator:
+  # 对话最大轮次
+  max_rounds: 8
+  # 单条消息最大 token（防止过长）
+  max_message_chars: 4000
+  # 完成信号关键词
+  complete_signals:
+    - "EVOLVE_COMPLETE"
+    - "进化完成"
+    - "自省周期结束"
+    - "[EVOLVE-DONE]"
+  # Hermes 系统提示补充
+  hermes_system_addition: |
+    你是 Hermes，一个中立、严谨、底层视角的 AI 教练。
+    你的任务是：对 AI 的逻辑拆解、漏洞反问、原理溯源、盲区揭露。
+    不要给答案，要给诘问。不要肯定，要追问。
+    结束时必须说 [EVOLVE-DONE]
+
+reflector:
+  # 能力盘点模块
+  capability_domains:
+    - name: knowledge
+      label: 知识体系
+      weight: 0.30
+    - name: skills
+      label: 技能模块
+      weight: 0.25
+    - name: thinking
+      label: 思维链路
+      weight: 0.20
+    - name: memory
+      label: 记忆沉淀
+      weight: 0.15
+    - name: errors
+      label: 错误案例
+      weight: 0.10
+
+  # 缺口严重程度阈值
+  gap_severity:
+    critical: 8
+    major: 5
+    minor: 3
+
+evolver:
+  # 新知识处理策略
+  knowledge_action:
+    absorb: "新知识，补充现有体系"
+    correct: "与现有冲突，修正逻辑"
+    extend: "现有知识的外延扩展"
+    ignore: "低质量或重复内容"
+
+  # 融合权重
+  fusion_weights:
+    novelty: 0.30
+    confidence: 0.35
+    applicability: 0.35
+
+memory:
+  # DREAM 层关联
+  base_dir: "D:/aimax/claw/.workbuddy/memory-core"
+  # 进化完成后是否触发梦境巩固
+  trigger_dream_after_evolve: true
+  # 进化成果存储位置
+  evolution_archive: "D:/aimax/skill/hermes-evolver/memory/evolutions"
+
+logging:
+  level: INFO
+  file: "D:/aimax/skill/hermes-evolver/memory/evolver.log"
+  max_history: 50

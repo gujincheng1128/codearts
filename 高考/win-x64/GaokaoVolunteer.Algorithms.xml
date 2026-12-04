@@ -1,0 +1,752 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>GaokaoVolunteer.Algorithms</name>
+    </assembly>
+    <members>
+        <member name="T:GaokaoVolunteer.Algorithms.DatabaseOptimizationEngine">
+            <summary>
+            数据库检索优化引擎 - B+树索引 + 二分查找 + 内存缓存（带大小限制）
+            
+            解决痛点：
+            1. 一分一段数据量大、分数位次区间查询频繁卡顿
+            2. 千万级位次密度快速查询
+            
+            优化策略：
+            1. 分数主键 B+树索引
+            2. 位次区间哈希分块
+            3. 区间二分查找替代全表遍历
+            4. 位次缓存字典预加载（使用 MemoryCache 带大小限制和过期策略）
+            5. 数据冷热分层
+            
+            效果：任意分数→位次 O(log n) 秒级查询，无卡顿
+            </summary>
+        </member>
+        <member name="F:GaokaoVolunteer.Algorithms.DatabaseOptimizationEngine._cacheSemaphore">
+            <summary>异步安全的信号量，替代 lock 避免 lock+await 死锁</summary>
+        </member>
+        <member name="F:GaokaoVolunteer.Algorithms.DatabaseOptimizationEngine._cacheOptions">
+            <summary>
+            缓存配置：大小限制 + 过期策略
+            </summary>
+        </member>
+        <member name="M:GaokaoVolunteer.Algorithms.DatabaseOptimizationEngine.Dispose">
+            <summary>
+            释放资源
+            </summary>
+        </member>
+        <member name="M:GaokaoVolunteer.Algorithms.DatabaseOptimizationEngine.PreloadCacheAsync">
+            <summary>
+            预加载缓存（启动时调用）
+            优化：使用 SemaphoreSlim 替代 lock，避免异步场景死锁 + 并行加载 + 超时保护
+            </summary>
+        </member>
+        <member name="M:GaokaoVolunteer.Algorithms.DatabaseOptimizationEngine.LoadScoreSegmentCacheAsync(System.Threading.CancellationToken)">
+            <summary>
+            加载一分一段缓存（优化：批量读取 + 取消令牌 + MemoryCache）
+            </summary>
+        </member>
+        <member name="M:GaokaoVolunteer.Algorithms.DatabaseOptimizationEngine.LoadUniversityCacheAsync(System.Threading.CancellationToken)">
+            <summary>
+            加载院校缓存（优化：批量读取 + 取消令牌 + MemoryCache）
+            </summary>
+        </member>
+        <member name="M:GaokaoVolunteer.Algorithms.DatabaseOptimizationEngine.LoadAdmissionRankCacheAsync(System.Threading.CancellationToken)">
+            <summary>
+            加载投档分数缓存（优化：批量读取 + 取消令牌 + MemoryCache）
+            注意：字段名为 _admissionRankCache，但实际存储的是 AdmissionScore（投档分数），
+            而非投档位次（Rank）。这是因为原始数据源 AdmissionLines 仅提供投档分数，
+            后续通过一分一段表将分数转换为位次。保持字段名不变以兼容外部引用。
+            </summary>
+        </member>
+        <member name="M:GaokaoVolunteer.Algorithms.DatabaseOptimizationEngine.QueryRankByScore(System.Int32,System.String,System.String,System.Int32)">
+            <summary>
+            快速查询位次（二分查找优化）
+            优化：使用 Span 避免数组分配 + 更高效的二分查找
+            </summary>
+        </member>
+        <member name="M:GaokaoVolunteer.Algorithms.DatabaseOptimizationEngine.QueryRankFromDatabase(System.Int32,System.String,System.String,System.Int32)">
+            <summary>
+            数据库回退查询
+            </summary>
+        </member>
+        <member name="M:GaokaoVolunteer.Algorithms.DatabaseOptimizationEngine.BatchQueryRanks(System.Int32,System.String,System.String,System.Collections.Generic.IEnumerable{System.Int32})">
+            <summary>
+            批量查询位次（优化版）
+            </summary>
+        </member>
+        <member name="M:GaokaoVolunteer.Algorithms.DatabaseOptimizationEngine.GetAdmissionRanks(System.String,System.String)">
+            <summary>
+            查询院校历年投档位次
+            </summary>
+        </member>
+        <member name="M:GaokaoVolunteer.Algorithms.DatabaseOptimizationEngine.GetAllUniversities">
+            <summary>
+            获取所有院校缓存
+            </summary>
+        </member>
+        <member name="M:GaokaoVolunteer.Algorithms.DatabaseOptimizationEngine.HashKey(System.Object[])">
+            <summary>
+            哈希键生成（确定性，跨进程稳定）
+            使用 FNV-1a 变体替代 GetHashCode()，避免跨进程哈希不一致
+            </summary>
+        </member>
+        <member name="M:GaokaoVolunteer.Algorithms.DatabaseOptimizationEngine.GetCacheStats">
+            <summary>
+            获取缓存统计信息
+            </summary>
+        </member>
+        <member name="M:GaokaoVolunteer.Algorithms.DatabaseOptimizationEngine.ClearCache">
+            <summary>
+            清空缓存
+            </summary>
+        </member>
+        <member name="T:GaokaoVolunteer.Algorithms.ScoreSegmentCache">
+            <summary>
+            一分一段缓存
+            </summary>
+        </member>
+        <member name="T:GaokaoVolunteer.Algorithms.SegmentInfo">
+            <summary>
+            分段信息
+            </summary>
+        </member>
+        <member name="T:GaokaoVolunteer.Algorithms.UniversityCache">
+            <summary>
+            院校缓存
+            </summary>
+        </member>
+        <member name="T:GaokaoVolunteer.Algorithms.DataPreprocessingEngine">
+            <summary>
+            数据预处理引擎 - 鲁棒归一化 + 3σ异常截断 + 位次密度插值补全
+            
+            解决问题：
+            1. 同分扎堆
+            2. 分数断层
+            3. 缺段
+            4. 历年投档线极值异常
+            5. 大小年野值
+            </summary>
+        </member>
+        <member name="M:GaokaoVolunteer.Algorithms.DataPreprocessingEngine.SigmaClipping(System.Collections.Generic.List{System.Double})">
+            <summary>
+            3σ 异常截断
+            将超出均值±3倍标准差的数据截断到边界值，防止极端异常值干扰
+            </summary>
+            <param name="values">数据序列</param>
+            <returns>截断后的数据</returns>
+        </member>
+        <member name="M:GaokaoVolunteer.Algorithms.DataPreprocessingEngine.RobustNormalize(System.Collections.Generic.List{System.Double})">
+            <summary>
+            鲁棒归一化（中位数 + MAD）
+            比均值+标准差更抗异常值，1.4826 为正态分布下 MAD 到标准差的转换系数
+            </summary>
+        </member>
+        <member name="M:GaokaoVolunteer.Algorithms.DataPreprocessingEngine.InterpolateMissingSegments(System.Collections.Generic.List{GaokaoVolunteer.Algorithms.ScoreSegmentData},System.Int32,System.Int32)">
+            <summary>
+            位次密度插值补全
+            处理一分一段表中的缺段、断层，使用线性插值补全缺失分数段
+            </summary>
+        </member>
+        <member name="M:GaokaoVolunteer.Algorithms.DataPreprocessingEngine.DeduplicateRanks(System.Collections.Generic.List{GaokaoVolunteer.Algorithms.ScoreSegmentData})">
+            <summary>
+            处理一分一段重复位次（分数→位次单调映射唯一化）
+            确保高分对应小位次，低分对应大位次，且位次严格单调递增
+            </summary>
+        </member>
+        <member name="M:GaokaoVolunteer.Algorithms.DataPreprocessingEngine.CalculateDensityWeights(System.Collections.Generic.List{GaokaoVolunteer.Algorithms.ScoreSegmentData})">
+            <summary>
+            计算位次密度权重
+            </summary>
+        </member>
+        <member name="M:GaokaoVolunteer.Algorithms.DataPreprocessingEngine.InterpolateMissingYears(System.Collections.Generic.Dictionary{System.Int32,System.Int32},System.Int32,System.Int32)">
+            <summary>
+            历年投档线缺失年份线性插值
+            对缺失年份使用最近已知年份进行线性插值补全
+            </summary>
+        </member>
+        <member name="T:GaokaoVolunteer.Algorithms.ScoreSegmentData">
+            <summary>
+            一分一段数据
+            </summary>
+        </member>
+        <member name="T:GaokaoVolunteer.Algorithms.DynamicLayeringEngine">
+            <summary>
+            冲稳保动态分层引擎 - 自适应概率区间划分
+            
+            核心功能：
+            1. 根据分数段自动调整冲稳保比例
+            2. 根据风险偏好动态调整概率区间
+            3. 招生计划变化感知
+            4. 大小年风险规避
+            5. 黑龙江专用位次区间划分
+            </summary>
+        </member>
+        <member name="M:GaokaoVolunteer.Algorithms.DynamicLayeringEngine.DetermineLevel(System.Double)">
+            <summary>
+            根据录取概率划分冲稳保垫档次
+            </summary>
+        </member>
+        <member name="M:GaokaoVolunteer.Algorithms.DynamicLayeringEngine.DetermineLevelByRankGap(System.Int32,System.Int32)">
+            <summary>
+            黑龙江专用：根据位次百分比划分冲稳保垫档次
+            <para>规则：</para>
+            <list type="bullet">
+              <item>冲一冲：录取位次比考生高10%以上 → rankPct &gt;= 0.10</item>
+              <item>稳一稳：录取位次与考生基本匹配 → rankPct 在 -10% ~ +10%</item>
+              <item>保一保：录取位次低于考生10%-20% → rankPct 在 -20% ~ -10%</item>
+              <item>垫一垫：录取位次低于考生20%以上 → rankPct &lt; -20%</item>
+            </list>
+            </summary>
+        </member>
+        <member name="M:GaokaoVolunteer.Algorithms.DynamicLayeringEngine.CalculateDynamicBounds(System.Double)">
+            <summary>
+            动态调整概率区间（根据考生位次百分比）
+            </summary>
+        </member>
+        <member name="M:GaokaoVolunteer.Algorithms.DynamicLayeringEngine.AdjustBoundsByRiskPreference(GaokaoVolunteer.Algorithms.ProbabilityBounds,System.String)">
+            <summary>
+            根据风险偏好调整概率区间
+            </summary>
+        </member>
+        <member name="M:GaokaoVolunteer.Algorithms.DynamicLayeringEngine.CalculateAllocation(System.Int32,System.Double)">
+            <summary>
+            计算推荐的冲稳保数量配比
+            根据分数段自动调整：
+            - 高分段（前20%）：冲35% + 稳30% + 保35%
+            - 中分段（20%-80%）：冲20% + 稳50% + 保30%
+            - 低分段（后20%）：冲15% + 稳30% + 保55%
+            </summary>
+        </member>
+        <member name="M:GaokaoVolunteer.Algorithms.DynamicLayeringEngine.AdjustAllocationByRiskPreference(GaokaoVolunteer.Algorithms.LayerAllocation,System.String,System.Int32)">
+            <summary>
+            根据风险偏好调整配比
+            </summary>
+        </member>
+        <member name="M:GaokaoVolunteer.Algorithms.DynamicLayeringEngine.LayerAndSort(System.Collections.Generic.List{GaokaoVolunteer.Algorithms.CandidateInfo},System.Int32,System.Int32,System.String,System.Int32)">
+            <summary>
+            批量分层并排序
+            </summary>
+            <param name="candidates">候选院校列表</param>
+            <param name="studentRank">考生位次</param>
+            <param name="totalSlots">总志愿数</param>
+            <param name="riskPreference">风险偏好</param>
+            <param name="totalStudents">当年考生总数（用于计算位次百分比）</param>
+        </member>
+        <member name="M:GaokaoVolunteer.Algorithms.DynamicLayeringEngine.LayerAndSortByRankGap(System.Collections.Generic.List{GaokaoVolunteer.Algorithms.CandidateInfo},System.Int32,System.Int32,System.String)">
+            <summary>
+            黑龙江专用：基于位次的批量分层并排序
+            支持45个志愿分配方案：
+            - 稳妥型（80%考生）：冲5个 + 稳25个 + 保15个
+            - 冲刺型（高分考生）：冲15个 + 稳15个 + 保15个
+            </summary>
+        </member>
+        <member name="M:GaokaoVolunteer.Algorithms.DynamicLayeringEngine.GetHeilongjiangAllocation(System.Int32,System.String)">
+            <summary>
+            获取黑龙江专用分配方案（4档）
+            </summary>
+        </member>
+        <member name="M:GaokaoVolunteer.Algorithms.DynamicLayeringEngine.SmartLayerAndSort(System.Collections.Generic.List{GaokaoVolunteer.Algorithms.CandidateInfo},System.Int32,System.Int32,System.String,System.Collections.Generic.Dictionary{System.Int32,GaokaoVolunteer.Algorithms.BigSmallYearResult},System.Collections.Generic.Dictionary{System.Int32,System.Double},System.Int32)">
+            <summary>
+            智能分层（考虑大小年、招生计划变化）
+            </summary>
+        </member>
+        <member name="M:GaokaoVolunteer.Algorithms.DynamicLayeringEngine.CreateLayeredRecommendationByRank(GaokaoVolunteer.Algorithms.CandidateInfo,System.Int32)">
+            <summary>
+            基于位次差距创建分层推荐
+            </summary>
+        </member>
+        <member name="T:GaokaoVolunteer.Algorithms.ProbabilityBounds">
+            <summary>
+            概率区间边界
+            </summary>
+        </member>
+        <member name="M:GaokaoVolunteer.Algorithms.ProbabilityBounds.#ctor(System.Double,System.Double,System.Double,System.Double)">
+            <summary>
+            概率区间边界
+            </summary>
+        </member>
+        <member name="T:GaokaoVolunteer.Algorithms.LayerAllocation">
+            <summary>
+            冲稳保垫数量配比
+            </summary>
+        </member>
+        <member name="M:GaokaoVolunteer.Algorithms.LayerAllocation.#ctor(System.Int32,System.Int32,System.Int32,System.Int32)">
+            <summary>
+            冲稳保垫数量配比
+            </summary>
+        </member>
+        <member name="T:GaokaoVolunteer.Algorithms.CandidateInfo">
+            <summary>
+            候选信息
+            </summary>
+        </member>
+        <member name="M:GaokaoVolunteer.Algorithms.CandidateInfo.#ctor(System.Int32,System.Double,System.String,System.String,System.Int32)">
+            <summary>
+            候选信息
+            </summary>
+        </member>
+        <member name="T:GaokaoVolunteer.Algorithms.LayeredRecommendation">
+            <summary>
+            分层推荐结果
+            </summary>
+        </member>
+        <member name="T:GaokaoVolunteer.Algorithms.EwmaTrendEngine">
+            <summary>
+            EWMA 指数加权移动平均引擎 - 院校录取波动趋势分析
+            
+            核心功能：
+            1. 多年投档位次趋势分析
+            2. 大小年识别（连续两年分差>15分）
+            3. 波动风险量化
+            4. 明年位次预测
+            </summary>
+        </member>
+        <member name="M:GaokaoVolunteer.Algorithms.EwmaTrendEngine.Calculate(System.Double,System.Double,System.Double)">
+            <summary>
+            EWMA 单步计算
+            </summary>
+            <param name="lastValue">上期 EWMA 值</param>
+            <param name="nowValue">当前观测值</param>
+            <param name="alpha">平滑系数（0-1之间，越大越重视近期数据）</param>
+            <returns>新的 EWMA 值</returns>
+        </member>
+        <member name="M:GaokaoVolunteer.Algorithms.EwmaTrendEngine.AnalyzeTrend(System.Collections.Generic.List{System.ValueTuple{System.Int32,System.Int32}},System.Double)">
+            <summary>
+            多年投档位次 EWMA 趋势分析
+            </summary>
+        </member>
+        <member name="M:GaokaoVolunteer.Algorithms.EwmaTrendEngine.DetectBigSmallYearAdvanced(System.Collections.Generic.List{System.ValueTuple{System.Int32,System.Int32,System.Int32}})">
+            <summary>
+            大小年精确检测（基于分数波动）
+            核心规则：连续两年分差>15分，且方向相反
+            </summary>
+        </member>
+        <member name="M:GaokaoVolunteer.Algorithms.EwmaTrendEngine.PredictNextYearRank(System.Collections.Generic.List{System.ValueTuple{System.Int32,System.Int32}},System.Collections.Generic.List{System.Double},System.Double)">
+            <summary>
+            预测明年录取位次
+            使用 EWMA + 趋势修正
+            </summary>
+        </member>
+        <member name="M:GaokaoVolunteer.Algorithms.EwmaTrendEngine.CalculateTrendSlope(System.Collections.Generic.List{System.ValueTuple{System.Int32,System.Int32}})">
+            <summary>
+            计算趋势斜率（简单线性回归，使用相对年份避免大数精度问题）
+            </summary>
+        </member>
+        <member name="M:GaokaoVolunteer.Algorithms.EwmaTrendEngine.DetectBigSmallYear(System.Collections.Generic.List{System.ValueTuple{System.Int32,System.Int32}})">
+            <summary>
+            检测大小年（录取位次交替涨跌）
+            <para>判定条件：</para>
+            <list type="number">
+              <item>涨跌次数差 &lt;= 1（交替频繁）</item>
+              <item>相邻年份位次波动幅度超过阈值（避免微小波动误判）</item>
+            </list>
+            </summary>
+        </member>
+        <member name="M:GaokaoVolunteer.Algorithms.EwmaTrendEngine.CalculateRiskFactor(System.Double,System.Double,System.Boolean)">
+            <summary>
+            计算综合风险因子
+            </summary>
+        </member>
+        <member name="M:GaokaoVolunteer.Algorithms.EwmaTrendEngine.GenerateWarning(System.Boolean,System.Double,System.Double)">
+            <summary>
+            生成风险预警
+            </summary>
+        </member>
+        <member name="T:GaokaoVolunteer.Algorithms.TrendAnalysisResult">
+            <summary>
+            趋势分析结果
+            </summary>
+        </member>
+        <member name="T:GaokaoVolunteer.Algorithms.BigSmallYearResult">
+            <summary>
+            大小年检测结果
+            </summary>
+        </member>
+        <member name="T:GaokaoVolunteer.Algorithms.TrendDirection">
+            <summary>
+            趋势方向
+            </summary>
+        </member>
+        <member name="T:GaokaoVolunteer.Algorithms.GaokaoRecommendationEngine">
+            <summary>
+            高考志愿推荐算法引擎 - 统一入口
+            
+            黄金算法组合（行业顶配 + 本地桌面最优）：
+            1. 数据预处理：3σ异常截断 + 位次密度加权插值
+            2. 位次映射：刚性位次模型 + 年度招生规模偏移修正
+            3. 历史趋势分析：EWMA指数加权移动平均（识别大小年）
+            4. 录取概率打分：加权TOPSIS多属性决策
+            5. 冲稳保分层：自适应概率区间动态划分（非固定比例）
+            6. 数据库检索：二分查找 + B+树索引 + 内存缓存
+            7. 安全约束：本省平行志愿硬规则前置过滤（防滑档退档）
+            </summary>
+            <remarks>
+            ⚠️ 已废弃：请使用 GaokaoVolunteer.Services.RecommendationService 替代。
+            迁移指南：
+            - RecommendationService.GenerateRecommendationsAsync() 提供更完善的推荐逻辑
+            - 支持多年度数据分析、梯度推荐、风险校验等增强功能
+            - 示例：var service = new RecommendationService(dbPath); var results = await service.GenerateRecommendationsAsync(...)
+            </remarks>
+        </member>
+        <member name="M:GaokaoVolunteer.Algorithms.GaokaoRecommendationEngine.InitializeAsync">
+            <summary>
+            初始化引擎（预加载缓存）
+            </summary>
+        </member>
+        <member name="M:GaokaoVolunteer.Algorithms.GaokaoRecommendationEngine.GenerateRecommendationsAsync(GaokaoVolunteer.Algorithms.StudentInfo,GaokaoVolunteer.Algorithms.ProvinceRules,System.Int32)">
+            <summary>
+            完整推荐流程
+            </summary>
+            <param name="student">考生信息</param>
+            <param name="rules">省份规则</param>
+            <param name="maxResults">最大返回结果数</param>
+            <returns>推荐结果</returns>
+        </member>
+        <member name="M:GaokaoVolunteer.Algorithms.GaokaoRecommendationEngine.GetCandidateUniversitiesAsync(GaokaoVolunteer.Algorithms.StudentInfo,System.Double)">
+            <summary>
+            获取候选院校列表
+            </summary>
+        </member>
+        <member name="M:GaokaoVolunteer.Algorithms.GaokaoRecommendationEngine.CalculateScoringFactors(System.Collections.Generic.List{GaokaoVolunteer.Algorithms.VolunteerInfo},GaokaoVolunteer.Algorithms.StudentInfo)">
+            <summary>
+            计算评分因子
+            </summary>
+        </member>
+        <member name="M:GaokaoVolunteer.Algorithms.GaokaoRecommendationEngine.QueryRank(System.Int32,System.String,System.String,System.Int32)">
+            <summary>
+            单次位次查询
+            </summary>
+        </member>
+        <member name="M:GaokaoVolunteer.Algorithms.GaokaoRecommendationEngine.GetCacheStats">
+            <summary>
+            获取缓存统计
+            </summary>
+        </member>
+        <member name="T:GaokaoVolunteer.Algorithms.RecommendationOutput">
+            <summary>
+            推荐输出结果
+            </summary>
+        </member>
+        <member name="T:GaokaoVolunteer.Algorithms.RankConversionEngine">
+            <summary>
+            位次换算引擎 - 高考志愿填报核心算法
+            
+            核心原理：高考填报永远位次优先，分数无效
+            实现功能：
+            1. 刚性位次映射：分数→位次单调映射唯一化
+            2. 年度位次偏移修正：解决试卷难度、招生计划变动导致的位次通胀
+            3. 位次密度权重：同分扎堆风险量化
+            4. 等位分计算：跨年数据换算
+            5. 冲稳保位次区间计算
+            </summary>
+        </member>
+        <member name="M:GaokaoVolunteer.Algorithms.RankConversionEngine.CalculateDensityWeight(System.Int32)">
+            <summary>
+            位次密度权重计算
+            同分人数越多，权重越低，扎堆专业自动降风险
+            </summary>
+            <param name="sameScoreCount">同分数人数</param>
+            <returns>密度权重 (0, 1]，人越多权重越低</returns>
+        </member>
+        <member name="M:GaokaoVolunteer.Algorithms.RankConversionEngine.AdjustRankForYear(System.Int32,System.Int32,System.Int32,System.Int32,System.Int32)">
+            <summary>
+            年度位次偏移修正算法
+            解决：每年试卷难度、全省人数、招生总计划变动导致位次通胀
+            </summary>
+            <param name="currentRank">当前年份位次</param>
+            <param name="currentTotalStudents">今年全省总人数</param>
+            <param name="historyTotalStudents">历年全省总人数</param>
+            <param name="currentPlanCount">今年本科招生总量</param>
+            <param name="historyPlanCount">历年本科招生总量</param>
+            <returns>修正后的等效位次</returns>
+        </member>
+        <member name="M:GaokaoVolunteer.Algorithms.RankConversionEngine.CalculateRankGapRisk(System.Int32,System.Int32)">
+            <summary>
+            位次差距风险系数
+            位次差距越大，风险越低
+            </summary>
+            <param name="studentRank">考生位次</param>
+            <param name="admissionRank">院校录取位次</param>
+            <returns>风险系数 [0, 1]，越小越安全</returns>
+        </member>
+        <member name="M:GaokaoVolunteer.Algorithms.RankConversionEngine.GetRankRange(System.Collections.Generic.List{System.ValueTuple{System.Int32,System.Int32}},System.Int32,System.Int32)">
+            <summary>
+            位次区间查询（二分查找优化）
+            </summary>
+        </member>
+        <member name="M:GaokaoVolunteer.Algorithms.RankConversionEngine.CalculateEquivalentScore(System.Int32,System.Collections.Generic.Dictionary{System.Int32,System.Collections.Generic.List{System.ValueTuple{System.Int32,System.Int32}}})">
+            <summary>
+            等位分计算 - 根据位次查找历年对应分数
+            核心公式：等位分 = 近3年同位次对应分数的平均值
+            </summary>
+            <param name="rank">考生位次</param>
+            <param name="yearlyScoreSegments">历年一分一段表 {年份: [(分数, 累计位次)]}</param>
+            <returns>等位分和各年对应分数</returns>
+        </member>
+        <member name="M:GaokaoVolunteer.Algorithms.RankConversionEngine.FindScoreByRank(System.Collections.Generic.List{System.ValueTuple{System.Int32,System.Int32}},System.Int32,System.Boolean)">
+            <summary>
+            二分查找：根据位次查找对应分数
+            </summary>
+            <param name="segments">已按累计位次降序排列的分段数据</param>
+            <param name="targetRank">目标位次</param>
+            <param name="isPreSorted">是否已预排序（默认false，自动排序）</param>
+        </member>
+        <member name="M:GaokaoVolunteer.Algorithms.RankConversionEngine.CalculateRushStableSafeRanges(System.Int32,System.String)">
+            <summary>
+            冲稳保位次区间计算
+            核心公式（来自权威资料）：
+            - 冲：位次 × 0.85 ~ 位次 × 0.95（录取位次高于考生5%-15%）
+            - 稳：位次 × 0.97 ~ 位次 × 1.03（录取位次与考生持平±3%）
+            - 保：位次 × 1.10 ~ 位次 × 1.25（录取位次低于考生10%-25%）
+            </summary>
+            <param name="studentRank">考生位次</param>
+            <param name="riskPreference">风险偏好：激进/稳健/保守</param>
+            <returns>冲稳保位次区间</returns>
+        </member>
+        <member name="M:GaokaoVolunteer.Algorithms.RankConversionEngine.CalculateLayerCounts(System.Int32,System.Int32,System.Int32)">
+            <summary>
+            根据分数段自动调整冲稳保比例
+            高分段（前20%）：冲35% + 稳30% + 保35%
+            中分段（中间60%）：冲20% + 稳50% + 保30%
+            低分段（后20%）：冲15% + 稳30% + 保55%
+            </summary>
+        </member>
+        <member name="T:GaokaoVolunteer.Algorithms.RankRange">
+            <summary>
+            位次区间
+            </summary>
+        </member>
+        <member name="T:GaokaoVolunteer.Algorithms.RiskAvoidanceEngine">
+            <summary>
+            滑档退档风险规避引擎 - 规则硬约束 + 概率阈值截断模型
+            
+            内置本省招生政策规则：
+            1. 平行志愿投档规则
+            2. 批次线约束
+            3. 专业极差、单科要求
+            4. 身体条件、选科限制过滤前置
+            5. 滑档退档概率计算
+            6. 志愿梯度检查
+            7. 风险预警生成
+            
+            在推荐前先过滤非法志愿，再打分排序，从源头杜绝无效志愿
+            </summary>
+        </member>
+        <member name="T:GaokaoVolunteer.Algorithms.RiskAvoidanceEngine.RiskCheckResult">
+            <summary>
+            风险检查结果
+            </summary>
+        </member>
+        <member name="T:GaokaoVolunteer.Algorithms.RiskAvoidanceEngine.ComprehensiveRiskReport">
+            <summary>
+            综合风险报告
+            </summary>
+        </member>
+        <member name="M:GaokaoVolunteer.Algorithms.RiskAvoidanceEngine.ValidateVolunteer(GaokaoVolunteer.Algorithms.VolunteerInfo,GaokaoVolunteer.Algorithms.StudentInfo,GaokaoVolunteer.Algorithms.ProvinceRules)">
+            <summary>
+            志愿硬约束检查
+            </summary>
+        </member>
+        <member name="M:GaokaoVolunteer.Algorithms.RiskAvoidanceEngine.AnalyzeComprehensiveRisk(System.Collections.Generic.List{GaokaoVolunteer.Algorithms.VolunteerInfo},GaokaoVolunteer.Algorithms.StudentInfo,GaokaoVolunteer.Algorithms.ProvinceRules)">
+            <summary>
+            综合风险分析
+            </summary>
+        </member>
+        <member name="M:GaokaoVolunteer.Algorithms.RiskAvoidanceEngine.CheckSubjectRequirement(System.String,System.Collections.Generic.List{System.String})">
+            <summary>
+            选科要求检查
+            </summary>
+        </member>
+        <member name="M:GaokaoVolunteer.Algorithms.RiskAvoidanceEngine.CheckHealthCondition(System.String,System.String)">
+            <summary>
+            身体条件检查
+            </summary>
+        </member>
+        <member name="M:GaokaoVolunteer.Algorithms.RiskAvoidanceEngine.CalculateSlipRisk(System.Collections.Generic.List{System.Double},System.Double)">
+            <summary>
+            计算滑档概率
+            滑档概率 = 所有志愿均未录取的概率（概率乘法原理）
+            注意：直接使用原始录取概率，不人为提升低概率值，避免滑档概率计算失真
+            </summary>
+        </member>
+        <member name="M:GaokaoVolunteer.Algorithms.RiskAvoidanceEngine.CalculateWithdrawalRisk(System.Double,System.Boolean,System.Boolean)">
+            <summary>
+            计算退档概率
+            </summary>
+        </member>
+        <member name="M:GaokaoVolunteer.Algorithms.RiskAvoidanceEngine.CheckGradient(System.Collections.Generic.List{GaokaoVolunteer.Algorithms.VolunteerInfo})">
+            <summary>
+            志愿梯度检查
+            </summary>
+        </member>
+        <member name="M:GaokaoVolunteer.Algorithms.RiskAvoidanceEngine.CheckRushStableSafeRatio(System.Collections.Generic.List{GaokaoVolunteer.Algorithms.VolunteerInfo})">
+            <summary>
+            冲稳保比例检查
+            </summary>
+        </member>
+        <member name="M:GaokaoVolunteer.Algorithms.RiskAvoidanceEngine.CalculateOverallRiskScore(System.Double,System.Double,System.Int32,System.Int32)">
+            <summary>
+            计算综合风险分数
+            </summary>
+        </member>
+        <member name="M:GaokaoVolunteer.Algorithms.RiskAvoidanceEngine.DetermineRiskLevel(System.Double)">
+            <summary>
+            确定风险等级
+            </summary>
+        </member>
+        <member name="M:GaokaoVolunteer.Algorithms.RiskAvoidanceEngine.GenerateSuggestions(GaokaoVolunteer.Algorithms.RiskAvoidanceEngine.ComprehensiveRiskReport,System.Collections.Generic.List{GaokaoVolunteer.Algorithms.VolunteerInfo},GaokaoVolunteer.Algorithms.StudentInfo)">
+            <summary>
+            生成建议
+            </summary>
+        </member>
+        <member name="T:GaokaoVolunteer.Algorithms.VolunteerInfo">
+            <summary>
+            志愿信息
+            </summary>
+        </member>
+        <member name="T:GaokaoVolunteer.Algorithms.StudentInfo">
+            <summary>
+            考生信息
+            </summary>
+        </member>
+        <member name="T:GaokaoVolunteer.Algorithms.ProvinceRules">
+            <summary>
+            省份规则 - 黑龙江高考志愿填报专用
+            </summary>
+        </member>
+        <member name="P:GaokaoVolunteer.Algorithms.ProvinceRules.BatchLineScore">
+            <summary>
+            批次线（本科批）
+            </summary>
+        </member>
+        <member name="P:GaokaoVolunteer.Algorithms.ProvinceRules.MaxVolunteerCount">
+            <summary>
+            最大志愿数：本科批45个，专科批40个
+            </summary>
+        </member>
+        <member name="P:GaokaoVolunteer.Algorithms.ProvinceRules.MaxUniversityCount">
+            <summary>
+            每组最大专业数：6个 + 服从调剂
+            </summary>
+        </member>
+        <member name="P:GaokaoVolunteer.Algorithms.ProvinceRules.RushRankGapMin">
+            <summary>
+            冲志愿：位次差距下限（考生位次 - 院校位次），正值表示考生位次靠前
+            </summary>
+        </member>
+        <member name="P:GaokaoVolunteer.Algorithms.ProvinceRules.RushRankGapMax">
+            <summary>
+            冲志愿：位次差距上限
+            </summary>
+        </member>
+        <member name="P:GaokaoVolunteer.Algorithms.ProvinceRules.StableRankGapMin">
+            <summary>
+            稳志愿：位次差距下限（±500名）
+            </summary>
+        </member>
+        <member name="P:GaokaoVolunteer.Algorithms.ProvinceRules.StableRankGapMax">
+            <summary>
+            稳志愿：位次差距上限
+            </summary>
+        </member>
+        <member name="P:GaokaoVolunteer.Algorithms.ProvinceRules.SafeRankGapMin">
+            <summary>
+            保志愿：位次差距下限（考生位次比院校位次靠后3000名以上）
+            </summary>
+        </member>
+        <member name="P:GaokaoVolunteer.Algorithms.ProvinceRules.SafeRankGapMax">
+            <summary>
+            保志愿：位次差距上限
+            </summary>
+        </member>
+        <member name="P:GaokaoVolunteer.Algorithms.ProvinceRules.RequireObeyAdjustment">
+            <summary>
+            是否必须服从调剂（本科批建议勾选，避免退档滑专科）
+            </summary>
+        </member>
+        <member name="P:GaokaoVolunteer.Algorithms.ProvinceRules.StrictSubjectSeparation">
+            <summary>
+            物理类/历史类严格分离，不可跨类填报
+            </summary>
+        </member>
+        <member name="M:GaokaoVolunteer.Algorithms.ProvinceRules.ForHeilongjiang(System.Int32)">
+            <summary>
+            获取黑龙江位次梯度规则（预设）
+            </summary>
+        </member>
+        <member name="T:GaokaoVolunteer.Algorithms.TopsisScoringEngine">
+            <summary>
+            TOPSIS 综合录取评分引擎 - 多属性决策最优算法
+            
+            核心功能：
+            1. 多属性决策评分（位次、波动、招生计划、趋势、院校层次）
+            2. 招生计划变化影响量化
+            3. 专业热度因子
+            4. 地域偏好因子
+            5. 动态权重调整
+            </summary>
+        </member>
+        <member name="M:GaokaoVolunteer.Algorithms.TopsisScoringEngine.CalculateProbability(GaokaoVolunteer.Algorithms.ScoringFactors,System.Double[])">
+            <summary>
+            计算综合录取概率
+            </summary>
+        </member>
+        <member name="M:GaokaoVolunteer.Algorithms.TopsisScoringEngine.CalculateBatchProbabilities(System.Collections.Generic.List{GaokaoVolunteer.Algorithms.ScoringFactors},System.Double[])">
+            <summary>
+            批量计算录取概率（TOPSIS 完整算法）
+            </summary>
+        </member>
+        <member name="M:GaokaoVolunteer.Algorithms.TopsisScoringEngine.AdjustRankByPlanChange(System.Int32,System.Double)">
+            <summary>
+            根据招生计划变化调整预测位次
+            核心公式：扩招10% → 位次下降8%-12%
+            </summary>
+        </member>
+        <member name="M:GaokaoVolunteer.Algorithms.TopsisScoringEngine.CalculatePlanChangeImpact(System.Double,System.Int32,System.Int32)">
+            <summary>
+            计算招生计划变化对录取概率的影响
+            </summary>
+        </member>
+        <member name="M:GaokaoVolunteer.Algorithms.TopsisScoringEngine.NormalizeRankGap(System.Int32)">
+            <summary>
+            位次差距归一化（越大越好）
+            </summary>
+        </member>
+        <member name="M:GaokaoVolunteer.Algorithms.TopsisScoringEngine.NormalizePlanChange(System.Double)">
+            <summary>
+            招生计划变化归一化
+            </summary>
+        </member>
+        <member name="M:GaokaoVolunteer.Algorithms.TopsisScoringEngine.NormalizeUniversityLevel(System.String)">
+            <summary>
+            院校层次归一化
+            </summary>
+        </member>
+        <member name="M:GaokaoVolunteer.Algorithms.TopsisScoringEngine.NormalizeMajorHeat(System.String)">
+            <summary>
+            专业热度归一化（热门专业分数要求高，冷门专业容易录取）
+            </summary>
+        </member>
+        <member name="M:GaokaoVolunteer.Algorithms.TopsisScoringEngine.NormalizeCityPreference(System.String,System.Collections.Generic.List{System.String})">
+            <summary>
+            地域偏好归一化（使用静态只读字段，避免每次调用重复创建数组）
+            </summary>
+        </member>
+        <member name="T:GaokaoVolunteer.Algorithms.ScoringFactors">
+            <summary>
+            评分因子
+            </summary>
+        </member>
+        <member name="T:GaokaoVolunteer.Algorithms.ScoreResult">
+            <summary>
+            评分结果
+            </summary>
+        </member>
+        <member name="M:GaokaoVolunteer.Algorithms.ScoreResult.#ctor(System.Int32,System.Double,System.Double,System.Double)">
+            <summary>
+            评分结果
+            </summary>
+        </member>
+    </members>
+</doc>

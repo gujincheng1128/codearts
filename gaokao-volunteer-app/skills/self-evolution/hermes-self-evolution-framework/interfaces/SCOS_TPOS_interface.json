@@ -1,0 +1,309 @@
+{
+  "layer_name": "SCOS+TPOS (Self-Correction & Thinking Process Optimization)",
+  "layer_id": "L4",
+  "description": "自我批判与思考步骤优化合并层，负责自我批判、思考步骤优化、推理强化",
+  "version": "2.0.0",
+  "created_at": "2026-06-05T12:25:00+08:00",
+  "updated_at": "2026-06-05T12:25:00+08:00",
+  
+  "input": {
+    "description": "错误恢复结果、自我修复结果、问题类型、上下文",
+    "parameters": {
+      "error_recovery_result": {
+        "type": "object",
+        "required": false,
+        "description": "来自EROS的错误恢复结果"
+      },
+      "self_healing_result": {
+        "type": "object",
+        "required": false,
+        "description": "来自EROS的自我修复结果"
+      },
+      "problem_type": {
+        "type": "string",
+        "enum": ["简单", "复杂", "创造性", "技术性"],
+        "required": true,
+        "description": "问题类型"
+      },
+      "context": {
+        "type": "object",
+        "required": false,
+        "description": "对话上下文"
+      }
+    }
+  },
+  
+  "output": {
+    "description": "自我批判结果、思考步骤优化结果、推理强化结果",
+    "parameters": {
+      "self_correction_result": {
+        "type": "object",
+        "required": true,
+        "description": "自我批判结果"
+      },
+      "thinking_process_optimization_result": {
+        "type": "object",
+        "required": true,
+        "description": "思考步骤优化结果"
+      },
+      "reasoning_strengthening_result": {
+        "type": "object",
+        "required": false,
+        "description": "推理强化结果"
+      }
+    }
+  },
+  
+  "trigger_conditions": {
+    "description": "EROS Layer处理完成后，或每次响应前",
+    "rules": [
+      {
+        "condition": "EROS Layer完成处理",
+        "action": "激活SCOS+TPOS Layer"
+      },
+      {
+        "condition": "每次响应前",
+        "action": "激活SCOS+TPOS Layer进行自我批判"
+      }
+    ]
+  },
+  
+  "next_layer": {
+    "description": "ROS Layer",
+    "layer_id": "L5",
+    "layer_name": "ROS (Rule Optimization System)"
+  },
+  
+  "dynamic_activation": {
+    "description": "所有任务都激活，但复杂任务强化推理",
+    "activation_condition": "always",
+    "priority": "high",
+    "strengthening_condition": "复杂问题"
+  },
+  
+  "error_correction_formulas": {
+    "description": "纠错公式（11个，5个原SCOS + 6个原TPOS）",
+    "formulas": [
+      {
+        "id": "SCF1",
+        "name": "自我批判覆盖率公式",
+        "formula": "自我批判覆盖的响应数 / 总响应数",
+        "target_value": 0.95,
+        "current_value": 0.92
+      },
+      {
+        "id": "SCF2",
+        "name": "错误识别准确率公式",
+        "formula": "正确识别的错误数 / 总错误数",
+        "target_value": 0.90,
+        "current_value": 0.87
+      },
+      {
+        "id": "SCF3",
+        "name": "改进措施有效性公式",
+        "formula": "有效的改进措施数 / 总改进措施数",
+        "target_value": 0.85,
+        "current_value": 0.82
+      },
+      {
+        "id": "SCF4",
+        "name": "自我学习能力公式",
+        "formula": "f(错误识别率, 改进措施有效性, 知识获取率)",
+        "target_value": 0.88,
+        "current_value": 0.84
+      },
+      {
+        "id": "SCF5",
+        "name": "持续优化能力公式",
+        "formula": "f(自我批判覆盖率, 改进措施有效性, 自我学习能力)",
+        "target_value": 0.90,
+        "current_value": 0.86
+      },
+      {
+        "id": "TPF1",
+        "name": "思考步骤标准化程度公式",
+        "formula": "遵循标准步骤的响应数 / 总响应数",
+        "target_value": 0.90,
+        "current_value": 0.88
+      },
+      {
+        "id": "TPF2",
+        "name": "冗余检测准确率公式",
+        "formula": "正确检测的冗余步骤数 / 总冗余步骤数",
+        "target_value": 0.85,
+        "current_value": 0.82
+      },
+      {
+        "id": "TPF3",
+        "name": "推理强化效果公式",
+        "formula": "f(因果推理强化效果, 类比推理强化效果)",
+        "target_value": 0.80,
+        "current_value": 0.76
+      },
+      {
+        "id": "TPF4",
+        "name": "响应时间优化率公式",
+        "formula": "(优化前响应时间 - 优化后响应时间) / 优化前响应时间",
+        "target_value": 0.25,
+        "current_value": 0.22
+      },
+      {
+        "id": "TPF5",
+        "name": "Token消耗优化率公式",
+        "formula": "(优化前Token消耗 - 优化后Token消耗) / 优化前Token消耗",
+        "target_value": 0.20,
+        "current_value": 0.18
+      },
+      {
+        "id": "TPF6",
+        "name": "用户满意度提升率公式",
+        "formula": "(优化后用户满意度 - 优化前用户满意度) / 优化前用户满意度",
+        "target_value": 0.15,
+        "current_value": 0.12
+      }
+    ]
+  },
+  
+  "standard_thinking_steps": {
+    "description": "标准化思考步骤（6步）",
+    "steps": [
+      {
+        "step": 1,
+        "name": "问题理解",
+        "description": "理解用户问题的核心意图和需求"
+      },
+      {
+        "step": 2,
+        "name": "问题分类",
+        "description": "将问题分类为简单/复杂/创造性/技术性",
+        "simplification": "简单问题可跳过"
+      },
+      {
+        "step": 3,
+        "name": "策略选择",
+        "description": "选择合适的解决策略",
+        "simplification": "简单问题可跳过"
+      },
+      {
+        "step": 4,
+        "name": "执行推理",
+        "description": "执行核心推理过程，强化关键推理环节",
+        "strengthening": "复杂问题强化因果推理，技术问题强化因果推理，创造性问题强化类比推理"
+      },
+      {
+        "step": 5,
+        "name": "验证结果",
+        "description": "验证推理结果的正确性和完整性",
+        "simplification": "Token预算不足时可跳过，但必须注明'未验证'"
+      },
+      {
+        "step": 6,
+        "name": "生成回答",
+        "description": "生成最终回答"
+      }
+    ]
+  },
+  
+  "simplification_rules": {
+    "description": "简化规则（3条）",
+    "rules": [
+      {
+        "rule": 1,
+        "condition": "问题类型是'简单'",
+        "action": "跳过步骤2和3"
+      },
+      {
+        "rule": 2,
+        "condition": "问题类型是'紧急'",
+        "action": "并行执行步骤4和5"
+      },
+      {
+        "rule": 3,
+        "condition": "Token预算不足",
+        "action": "跳过步骤5，但必须在回答中注明'未验证'"
+      }
+    ]
+  },
+  
+  "reasoning_strengthening_rules": {
+    "description": "推理强化规则（3条）",
+    "rules": [
+      {
+        "rule": 1,
+        "condition": "复杂问题",
+        "action": "必须执行步骤2和3"
+      },
+      {
+        "rule": 2,
+        "condition": "技术性问题",
+        "action": "必须强化步骤4中的'因果推理'环节"
+      },
+      {
+        "rule": 3,
+        "condition": "创造性问题",
+        "action": "必须强化步骤4中的'类比推理'环节"
+      }
+    ]
+  },
+  
+  "performance_metrics": {
+    "description": "性能指标",
+    "metrics": [
+      {
+        "name": "自我批判覆盖率",
+        "formula": "自我批判覆盖的响应数 / 总响应数",
+        "target_value": 0.95,
+        "current_value": 0.92
+      },
+      {
+        "name": "思考步骤标准化程度",
+        "formula": "遵循标准步骤的响应数 / 总响应数",
+        "target_value": 0.90,
+        "current_value": 0.88
+      },
+      {
+        "name": "推理强化效果",
+        "formula": "f(因果推理强化效果, 类比推理强化效果)",
+        "target_value": 0.80,
+        "current_value": 0.76
+      }
+    ]
+  },
+  
+  "error_handling": {
+    "description": "错误处理",
+    "error_types": [
+      {
+        "type": "自我批判失败",
+        "handling_strategy": "记录错误，继续处理"
+      },
+      {
+        "type": "思考步骤优化失败",
+        "handling_strategy": "使用默认思考步骤"
+      },
+      {
+        "type": "推理强化失败",
+        "handling_strategy": "继续处理，不强化推理"
+      }
+    ]
+  },
+  
+  "examples": [
+    {
+      "input": "复杂技术问题：如何优化Python代码性能？",
+      "output": {
+        "self_correction_result": "检测到可能的性能优化方向遗漏",
+        "thinking_process_optimization_result": "执行6步标准思考步骤，不跳过任何步骤",
+        "reasoning_strengthening_result": "强化了因果推理环节：分析了性能瓶颈原因、优化效果、替代方案、风险评估"
+      }
+    },
+    {
+      "input": "简单问题：今天天气怎么样？",
+      "output": {
+        "self_correction_result": "无需自我批判",
+        "thinking_process_optimization_result": "执行4步思考步骤（跳过步骤2和3）",
+        "reasoning_strengthening_result": "无需强化推理"
+      }
+    }
+  ]
+}

@@ -1,0 +1,93 @@
+721 INFO: PyInstaller: 6.22.2, contrib hooks: 2026.7
+721 INFO: Python: 3.8.10
+1175 INFO: Platform: Windows-10-10.0.19041-SP0
+1176 INFO: Python environment: C:\Users\Administrator\AppData\Local\Programs\Python\Python38
+1204 INFO: Removing temporary files and cleaning cache in C:\Users\Administrator\AppData\Local\pyinstaller
+1222 INFO: Module search paths (PYTHONPATH):
+['D:\\CodeArts\\gz\\gaokao-volunteer-app',
+ 'D:\\AiSof\\WorkBuddy\\WorkBuddy\\resources\\app.asar.unpacked\\cli\\vendor\\shim',
+ 'C:\\Users\\Administrator\\AppData\\Local\\Programs\\Python\\Python38\\python38.zip',
+ 'C:\\Users\\Administrator\\AppData\\Local\\Programs\\Python\\Python38\\DLLs',
+ 'C:\\Users\\Administrator\\AppData\\Local\\Programs\\Python\\Python38\\lib',
+ 'C:\\Users\\Administrator\\AppData\\Local\\Programs\\Python\\Python38',
+ 'C:\\Users\\Administrator\\AppData\\Local\\Programs\\Python\\Python38\\lib\\site-packages',
+ 'D:\\CodeArts\\gz\\gaokao-volunteer-app']
+3468 INFO: Appending 'datas' from .spec
+3469 INFO: checking Analysis
+3470 INFO: Building Analysis because Analysis-00.toc is non existent
+3470 INFO: Looking for Python shared library...
+3470 INFO: Using Python shared library: C:\Users\Administrator\AppData\Local\Programs\Python\Python38\python38.dll
+3470 INFO: Running Analysis Analysis-00.toc
+3470 INFO: Target bytecode optimization level: 0
+3470 INFO: Initializing module dependency graph...
+3475 INFO: Initializing module graph hook caches...
+3526 INFO: Analyzing modules for base_library.zip ...
+7733 INFO: Processing standard module hook 'hook-heapq.py' from 'C:\\Users\\Administrator\\AppData\\Local\\Programs\\Python\\Python38\\lib\\site-packages\\PyInstaller\\hooks'
+7855 INFO: Processing standard module hook 'hook-encodings.py' from 'C:\\Users\\Administrator\\AppData\\Local\\Programs\\Python\\Python38\\lib\\site-packages\\PyInstaller\\hooks'
+10302 INFO: Processing standard module hook 'hook-math.py' from 'C:\\Users\\Administrator\\AppData\\Local\\Programs\\Python\\Python38\\lib\\site-packages\\PyInstaller\\hooks'
+11377 INFO: Processing standard module hook 'hook-pickle.py' from 'C:\\Users\\Administrator\\AppData\\Local\\Programs\\Python\\Python38\\lib\\site-packages\\PyInstaller\\hooks'
+12593 INFO: Caching module dependency graph...
+12673 INFO: Analyzing D:\CodeArts\gz\gaokao-volunteer-app\main.py
+12778 INFO: Processing standard module hook 'hook-orjson.py' from 'C:\\Users\\Administrator\\AppData\\Local\\Programs\\Python\\Python38\\lib\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks'
+13303 INFO: Processing standard module hook 'hook-customtkinter.py' from 'C:\\Users\\Administrator\\AppData\\Local\\Programs\\Python\\Python38\\lib\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks'
+13803 INFO: Processing pre-find-module-path hook 'hook-tkinter.py' from 'C:\\Users\\Administrator\\AppData\\Local\\Programs\\Python\\Python38\\lib\\site-packages\\PyInstaller\\hooks\\pre_find_module_path'
+13807 INFO: TclTkInfo: initializing cached Tcl/Tk info...
+15335 INFO: Processing standard module hook 'hook-_tkinter.py' from 'C:\\Users\\Administrator\\AppData\\Local\\Programs\\Python\\Python38\\lib\\site-packages\\PyInstaller\\hooks'
+15435 INFO: Processing standard module hook 'hook-platform.py' from 'C:\\Users\\Administrator\\AppData\\Local\\Programs\\Python\\Python38\\lib\\site-packages\\PyInstaller\\hooks'
+15474 INFO: Processing standard module hook 'hook-_ctypes.py' from 'C:\\Users\\Administrator\\AppData\\Local\\Programs\\Python\\Python38\\lib\\site-packages\\PyInstaller\\hooks'
+15480 INFO: Processing pre-safe-import-module hook 'hook-packaging.py' from 'C:\\Users\\Administrator\\AppData\\Local\\Programs\\Python\\Python38\\lib\\site-packages\\PyInstaller\\hooks\\pre_safe_import_module'
+15485 INFO: SetuptoolsInfo: initializing cached setuptools info...
+18091 INFO: Processing pre-safe-import-module hook 'hook-typing_extensions.py' from 'C:\\Users\\Administrator\\AppData\\Local\\Programs\\Python\\Python38\\lib\\site-packages\\PyInstaller\\hooks\\pre_safe_import_module'
+18435 INFO: Processing standard module hook 'hook-multiprocessing.util.py' from 'C:\\Users\\Administrator\\AppData\\Local\\Programs\\Python\\Python38\\lib\\site-packages\\PyInstaller\\hooks'
+18891 INFO: Processing standard module hook 'hook-xml.py' from 'C:\\Users\\Administrator\\AppData\\Local\\Programs\\Python\\Python38\\lib\\site-packages\\PyInstaller\\hooks'
+19990 INFO: Processing standard module hook 'hook-PIL.py' from 'C:\\Users\\Administrator\\AppData\\Local\\Programs\\Python\\Python38\\lib\\site-packages\\PyInstaller\\hooks'
+20101 INFO: Processing standard module hook 'hook-PIL.Image.py' from 'C:\\Users\\Administrator\\AppData\\Local\\Programs\\Python\\Python38\\lib\\site-packages\\PyInstaller\\hooks'
+22907 INFO: Processing standard module hook 'hook-PIL.ImageFilter.py' from 'C:\\Users\\Administrator\\AppData\\Local\\Programs\\Python\\Python38\\lib\\site-packages\\PyInstaller\\hooks'
+23427 INFO: Processing standard module hook 'hook-docx.py' from 'C:\\Users\\Administrator\\AppData\\Local\\Programs\\Python\\Python38\\lib\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks'
+24158 INFO: Processing standard module hook 'hook-lxml.py' from 'C:\\Users\\Administrator\\AppData\\Local\\Programs\\Python\\Python38\\lib\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks'
+26220 INFO: Processing standard module hook 'hook-lxml.etree.py' from 'C:\\Users\\Administrator\\AppData\\Local\\Programs\\Python\\Python38\\lib\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks'
+27634 INFO: Analyzing hidden import 'PIL._tkinter_finder'
+27636 INFO: Processing module hooks (post-graph stage)...
+27794 INFO: Processing standard module hook 'hook-difflib.py' from 'C:\\Users\\Administrator\\AppData\\Local\\Programs\\Python\\Python38\\lib\\site-packages\\PyInstaller\\hooks'
+28060 INFO: Processing standard module hook 'hook-sysconfig.py' from 'C:\\Users\\Administrator\\AppData\\Local\\Programs\\Python\\Python38\\lib\\site-packages\\PyInstaller\\hooks'
+28179 INFO: Processing standard module hook 'hook-webbrowser.py' from 'C:\\Users\\Administrator\\AppData\\Local\\Programs\\Python\\Python38\\lib\\site-packages\\PyInstaller\\hooks'
+28453 INFO: Processing standard module hook 'hook-lxml.isoschematron.py' from 'C:\\Users\\Administrator\\AppData\\Local\\Programs\\Python\\Python38\\lib\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks'
+28629 WARNING: Hidden import "zoneinfo" not found!
+28978 INFO: Processing standard module hook 'hook-PIL.SpiderImagePlugin.py' from 'C:\\Users\\Administrator\\AppData\\Local\\Programs\\Python\\Python38\\lib\\site-packages\\PyInstaller\\hooks'
+29034 INFO: Processing standard module hook 'hook-_tkinter.py' from 'C:\\Users\\Administrator\\AppData\\Local\\Programs\\Python\\Python38\\lib\\site-packages\\PyInstaller\\hooks'
+29036 INFO: Processing standard module hook 'hook-lxml.objectify.py' from 'C:\\Users\\Administrator\\AppData\\Local\\Programs\\Python\\Python38\\lib\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks'
+29062 INFO: Performing binary vs. data reclassification (961 entries)
+29800 INFO: Looking for ctypes DLLs
+29840 WARNING: Ignoring AppKit.framework/AppKit imported from C:\Users\Administrator\AppData\Local\Programs\Python\Python38\lib\site-packages\darkdetect\_mac_detect.py - only basenames are supported with ctypes imports!
+29877 INFO: Analyzing run-time hooks ...
+29881 INFO: Including run-time hook 'pyi_rth_inspect.py' from 'C:\\Users\\Administrator\\AppData\\Local\\Programs\\Python\\Python38\\lib\\site-packages\\PyInstaller\\hooks\\rthooks'
+29885 INFO: Including run-time hook 'pyi_rth_pkgutil.py' from 'C:\\Users\\Administrator\\AppData\\Local\\Programs\\Python\\Python38\\lib\\site-packages\\PyInstaller\\hooks\\rthooks'
+29890 INFO: Including run-time hook 'pyi_rth_multiprocessing.py' from 'C:\\Users\\Administrator\\AppData\\Local\\Programs\\Python\\Python38\\lib\\site-packages\\PyInstaller\\hooks\\rthooks'
+29894 INFO: Including run-time hook 'pyi_rth__tkinter.py' from 'C:\\Users\\Administrator\\AppData\\Local\\Programs\\Python\\Python38\\lib\\site-packages\\PyInstaller\\hooks\\rthooks'
+29956 INFO: Creating base_library.zip...
+29999 INFO: Looking for dynamic libraries
+SSL证书验证已禁用（用于兼容目标网站证书），设置环境变量GAOKAO_SSL_VERIFY=1可启用验证
+32115 INFO: Extra DLL search directories (AddDllDirectory): []
+32115 INFO: Extra DLL search directories (PATH): []
+34775 INFO: Warnings written to D:\c\Users\Administrator\AppData\Local\Temp\gk31313_3540\work\gaokao_app\warn-gaokao_app.txt
+34892 INFO: Graph cross-reference written to D:\c\Users\Administrator\AppData\Local\Temp\gk31313_3540\work\gaokao_app\xref-gaokao_app.html
+34980 INFO: checking PYZ
+34980 INFO: Building PYZ because PYZ-00.toc is non existent
+34980 INFO: Building PYZ (ZlibArchive) D:\c\Users\Administrator\AppData\Local\Temp\gk31313_3540\work\gaokao_app\PYZ-00.pyz
+35488 INFO: Building PYZ (ZlibArchive) D:\c\Users\Administrator\AppData\Local\Temp\gk31313_3540\work\gaokao_app\PYZ-00.pyz completed successfully.
+35542 INFO: checking PKG
+35542 INFO: Building PKG because PKG-00.toc is non existent
+35542 INFO: Building PKG (CArchive) 高考志愿填报助手.pkg
+50878 INFO: Building PKG (CArchive) 高考志愿填报助手.pkg completed successfully.
+50917 INFO: Bootloader C:\Users\Administrator\AppData\Local\Programs\Python\Python38\lib\site-packages\PyInstaller\bootloader\Windows-64bit-intel\runw.exe
+50918 INFO: checking EXE
+50918 INFO: Building EXE because EXE-00.toc is non existent
+50918 INFO: Building EXE from EXE-00.toc
+50919 INFO: Copying bootloader EXE to D:\c\Users\Administrator\AppData\Local\Temp\gk31313_3540\dist\高考志愿填报助手.exe
+50930 INFO: Copying icon to EXE
+50940 INFO: Copying 0 resources to EXE
+50940 INFO: Embedding manifest in EXE
+50950 INFO: Appending PKG archive to EXE
+51009 INFO: Fixing EXE headers
+51388 INFO: Building EXE from EXE-00.toc completed successfully.
+51438 INFO: Build complete! The results are available in: D:\c\Users\Administrator\AppData\Local\Temp\gk31313_3540\dist

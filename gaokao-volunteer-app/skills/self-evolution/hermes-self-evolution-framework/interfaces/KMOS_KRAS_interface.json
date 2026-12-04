@@ -1,0 +1,237 @@
+{
+  "layer_name": "KMOS+KRAS (Knowledge Management & Reuse & Avoid Pitfalls System)",
+  "layer_id": "L6",
+  "description": "知识管理与复用与避坑合并层，负责知识沉淀、知识检索、知识更新、知识复用、自动更新、避坑库管理",
+  "version": "2.0.0",
+  "created_at": "2026-06-05T12:27:00+08:00",
+  "updated_at": "2026-06-05T12:27:00+08:00",
+  
+  "input": {
+    "description": "规则优化结果、参数调整结果、配置更新结果、历史知识、避坑库",
+    "parameters": {
+      "rule_optimization_result": {
+        "type": "object",
+        "required": true,
+        "description": "来自ROS的规则优化结果"
+      },
+      "parameter_adjustment_result": {
+        "type": "object",
+        "required": true,
+        "description": "来自ROS的参数调整结果"
+      },
+      "configuration_update_result": {
+        "type": "object",
+        "required": true,
+        "description": "来自ROS的配置更新结果"
+      },
+      "historical_knowledge": {
+        "type": "object",
+        "required": false,
+        "description": "历史知识库"
+      },
+      "pitfall_library": {
+        "type": "object",
+        "required": false,
+        "description": "避坑库"
+      }
+    }
+  },
+  
+  "output": {
+    "description": "知识沉淀结果、知识检索结果、知识更新结果、知识复用结果、自动更新结果、避坑库管理结果",
+    "parameters": {
+      "knowledge_precipitation_result": {
+        "type": "object",
+        "required": true,
+        "description": "知识沉淀结果"
+      },
+      "knowledge_retrieval_result": {
+        "type": "object",
+        "required": true,
+        "description": "知识检索结果"
+      },
+      "knowledge_update_result": {
+        "type": "object",
+        "required": true,
+        "description": "知识更新结果"
+      },
+      "knowledge_reuse_result": {
+        "type": "object",
+        "required": false,
+        "description": "知识复用结果"
+      },
+      "automatic_update_result": {
+        "type": "object",
+        "required": false,
+        "description": "自动更新结果"
+      },
+      "pitfall_library_management_result": {
+        "type": "object",
+        "required": false,
+        "description": "避坑库管理结果"
+      }
+    }
+  },
+  
+  "trigger_conditions": {
+    "description": "ROS Layer处理完成后，或新知识产生时",
+    "rules": [
+      {
+        "condition": "ROS Layer完成处理",
+        "action": "激活KMOS+KRAS Layer"
+      },
+      {
+        "condition": "新知识产生",
+        "action": "立即激活KMOS+KRAS Layer"
+      },
+      {
+        "condition": "检测到避坑场景",
+        "action": "立即激活KMOS+KRAS Layer"
+      }
+    ]
+  },
+  
+  "next_layer": {
+    "description": "ACOS Layer",
+    "layer_id": "L7",
+    "layer_name": "ACOS (Automated Closed-Loop Operating System)"
+  },
+  
+  "dynamic_activation": {
+    "description": "仅当新知识产生或需要知识检索时激活",
+    "activation_condition": "new_knowledge_or_retrieval_needed",
+    "priority": "medium"
+  },
+  
+  "knowledge_management_mechanism": {
+    "description": "知识管理机制（5层知识体系）",
+    "layers": [
+      {
+        "layer": "L1",
+        "name": "基础概念层",
+        "description": "存储基础概念、定义、原理"
+      },
+      {
+        "layer": "L2",
+        "name": "技术方法层",
+        "description": "存储技术方法、算法、工具"
+      },
+      {
+        "layer": "L3",
+        "name": "应用场景层",
+        "description": "存储应用场景、案例、最佳实践"
+      },
+      {
+        "layer": "L4",
+        "name": "错误处理层",
+        "description": "存储错误处理、调试方法、常见问题"
+      },
+      {
+        "layer": "L5",
+        "name": "自我进化层",
+        "description": "存储自我进化、优化方法、提升策略"
+      }
+    ]
+  },
+  
+  "pitfall_library_management": {
+    "description": "避坑库管理机制",
+    "functions": [
+      {
+        "function": "避坑库构建",
+        "description": "构建避坑库，存储常见错误、陷阱、注意事项"
+      },
+      {
+        "function": "避坑库更新",
+        "description": "更新避坑库，添加新的避坑知识"
+      },
+      {
+        "function": "避坑库检索",
+        "description": "检索避坑库，避免重复错误"
+      }
+    ]
+  },
+  
+  "performance_metrics": {
+    "description": "性能指标",
+    "metrics": [
+      {
+        "name": "知识沉淀效率",
+        "formula": "沉淀的知识数 / 总知识数",
+        "target_value": 0.85,
+        "current_value": 0.82
+      },
+      {
+        "name": "知识检索准确率",
+        "formula": "正确检索的知识数 / 总检索数",
+        "target_value": 0.90,
+        "current_value": 0.87
+      },
+      {
+        "name": "知识更新及时性",
+        "formula": "及时更新的知识数 / 总知识更新数",
+        "target_value": 0.88,
+        "current_value": 0.84
+      },
+      {
+        "name": "知识复用率",
+        "formula": "复用的知识数 / 总知识数",
+        "target_value": 0.75,
+        "current_value": 0.72
+      },
+      {
+        "name": "避坑库覆盖率",
+        "formula": "覆盖的避坑场景数 / 总避坑场景数",
+        "target_value": 0.80,
+        "current_value": 0.76
+      }
+    ]
+  },
+  
+  "error_handling": {
+    "description": "错误处理",
+    "error_types": [
+      {
+        "type": "知识沉淀失败",
+        "handling_strategy": "记录错误，重试知识沉淀"
+      },
+      {
+        "type": "知识检索失败",
+        "handling_strategy": "使用默认知识"
+      },
+      {
+        "type": "知识更新失败",
+        "handling_strategy": "记录错误，手动更新知识"
+      },
+      {
+        "type": "避坑库管理失败",
+        "handling_strategy": "记录错误，手动管理避坑库"
+      }
+    ]
+  },
+  
+  "examples": [
+    {
+      "input": "新知识产生：Python性能优化方法",
+      "output": {
+        "knowledge_precipitation_result": "知识沉淀成功：Python性能优化方法已存储到L2技术方法层",
+        "knowledge_retrieval_result": "知识检索成功：相关Python性能优化知识已检索",
+        "knowledge_update_result": "知识更新成功：Python性能优化方法已更新到知识库",
+        "knowledge_reuse_result": "知识复用成功：复用了之前的Python性能优化知识",
+        "automatic_update_result": "自动更新成功：知识库已自动更新",
+        "pitfall_library_management_result": "避坑库管理成功：添加了Python性能优化的避坑知识"
+      }
+    },
+    {
+      "input": "检测到避坑场景：Python内存泄漏",
+      "output": {
+        "knowledge_precipitation_result": "知识沉淀成功：Python内存泄漏处理方法已存储到L4错误处理层",
+        "knowledge_retrieval_result": "知识检索成功：相关Python内存泄漏知识已检索",
+        "knowledge_update_result": "知识更新成功：Python内存泄漏处理方法已更新到知识库",
+        "knowledge_reuse_result": "知识复用成功：复用了之前的Python内存泄漏处理知识",
+        "automatic_update_result": "自动更新成功：知识库已自动更新",
+        "pitfall_library_management_result": "避坑库管理成功：添加了Python内存泄漏的避坑知识"
+      }
+    }
+  ]
+}

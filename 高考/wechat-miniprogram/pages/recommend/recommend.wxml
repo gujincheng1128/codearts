@@ -1,0 +1,117 @@
+<view class="page">
+  <view class="summary-card">
+    <view class="summary-header">
+      <text class="summary-title">智能推荐方案</text>
+      <text class="summary-date">生成时间：{{generateTime}}</text>
+    </view>
+    <view class="summary-body">
+      <view class="summary-item">
+        <text class="summary-label">高考分数</text>
+        <text class="summary-value">{{result.studentScore}}分</text>
+      </view>
+      <view class="summary-item">
+        <text class="summary-label">全省位次</text>
+        <text class="summary-value highlight">{{formatRank(result.studentRank)}}</text>
+      </view>
+      <view class="summary-item">
+        <text class="summary-label">科类</text>
+        <text class="summary-value">{{result.subject}}</text>
+      </view>
+      <view class="summary-item">
+        <text class="summary-label">风险偏好</text>
+        <text class="summary-value badge" style="background: {{riskColor}}">{{riskLabel}}</text>
+      </view>
+    </view>
+    <view class="summary-tags" wx:if="{{result.filters && (result.filters.majorCategory || result.filters.city)}}">
+      <text class="tag" wx:if="{{result.filters.majorCategory}}">专业：{{result.filters.majorCategory}}</text>
+      <text class="tag" wx:if="{{result.filters.city}}">城市：{{result.filters.city}}</text>
+    </view>
+  </view>
+
+  <view class="section">
+    <view class="section-header">
+      <text class="section-title">📊 志愿分配</text>
+      <text class="section-count">共{{result.volunteers.length}}个志愿</text>
+    </view>
+    <view class="stats-row">
+      <view class="stat-item rush" wx:if="{{stats.rush > 0}}">
+        <text class="stat-num">{{stats.rush}}</text>
+        <text class="stat-label">冲一冲</text>
+      </view>
+      <view class="stat-item stable" wx:if="{{stats.stable > 0}}">
+        <text class="stat-num">{{stats.stable}}</text>
+        <text class="stat-label">稳一稳</text>
+      </view>
+      <view class="stat-item safe" wx:if="{{stats.safe > 0}}">
+        <text class="stat-num">{{stats.safe}}</text>
+        <text class="stat-label">保一保</text>
+      </view>
+      <view class="stat-item cushion" wx:if="{{stats.cushion > 0}}">
+        <text class="stat-num">{{stats.cushion}}</text>
+        <text class="stat-label">垫一垫</text>
+      </view>
+    </view>
+  </view>
+
+  <block wx:for="{{gradientGroups}}" wx:key="key">
+    <view class="gradient-section">
+      <view class="gradient-header">
+        <view class="gradient-title" style="color: {{item.color}}">
+          <text>{{item.label}}</text>
+          <text class="gradient-count">{{item.list.length}}个</text>
+        </view>
+      </view>
+
+      <view class="volunteer-card" wx:for="{{item.list}}" wx:key="volunteerIndex"
+        bindtap="onVolunteerTap"
+        data-code="{{item.universityCode}}">
+        <view class="volunteer-index">{{item.volunteerIndex}}</view>
+        <view class="volunteer-body">
+          <text class="volunteer-name">{{item.universityName}}</text>
+          <view class="volunteer-meta">
+            <text class="meta-tag" wx:if="{{item.avgRank > 0}}">位次 {{formatRank(item.avgRank)}}</text>
+            <text class="meta-tag" wx:if="{{item.rankPercent !== 0}}">{{formatPercent(item.rankPercent)}}</text>
+            <text class="meta-tag" wx:if="{{item.level}}">{{item.level}}</text>
+            <text class="meta-tag obey" wx:if="{{item.obeyAdjust}}">服从调剂</text>
+          </view>
+          <view class="volunteer-meta" wx:if="{{item.majorGroup || item.city}}">
+            <text class="meta-tag-sub" wx:if="{{item.city}}">{{item.city}}</text>
+            <text class="meta-tag-sub" wx:if="{{item.majorCategory}}">{{item.majorCategory}}</text>
+          </view>
+          <text class="volunteer-groups" wx:if="{{item.majorGroup}}">专业组：{{item.majorGroup}}</text>
+          <view class="precision-row" wx:if="{{item.precision}}">
+            <text class="precision-prob" style="color: {{item.precision.probability >= 70 ? '#66bb6a' : item.precision.probability >= 40 ? '#ffa726' : '#ff6b6b'}}">
+              概率{{item.precision.probability}}%
+            </text>
+            <text class="precision-text">{{item.precision.suggestion}}</text>
+          </view>
+        </view>
+        <view class="volunteer-arrow">›</view>
+      </view>
+    </view>
+  </block>
+
+  <view class="risk-section" wx:if="{{result.riskCheck && result.riskCheck.warnings.length > 0}}">
+    <view class="section-header">
+      <text class="section-title">⚠️ 风险提示</text>
+    </view>
+    <view class="warning-item" wx:for="{{result.riskCheck.warnings}}" wx:key="*this">
+      <view class="warning-icon {{item.level}}">
+        <text wx:if="{{item.level === 'error'}}">✕</text>
+        <text wx:else>!</text>
+      </view>
+      <text class="warning-text">{{item.msg}}</text>
+    </view>
+  </view>
+
+  <view class="action-bar" style="padding-bottom: calc(20rpx + env(safe-area-inset-bottom));">
+    <button class="action-btn back" bindtap="onBack">返回修改</button>
+    <button class="action-btn export" bindtap="onExport">导出方案</button>
+    <button class="action-btn share" open-type="share">分享</button>
+  </view>
+
+  <view class="back-to-top" wx:if="{{showTopBtn}}" bindtap="onBackToTop">
+    <text>↑</text>
+    <text class="back-to-top-label">顶部</text>
+  </view>
+</view>

@@ -1,0 +1,269 @@
+/* app.wxss - 全局样式 */
+page {
+  background-color: #f5f7fa;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+  font-size: 28rpx;
+  color: #333;
+}
+
+/* 主题色 */
+.theme-primary {
+  color: #1890FF;
+}
+
+.theme-bg-primary {
+  background-color: #1890FF;
+}
+
+/* 常用容器 */
+.container {
+  padding: 24rpx;
+  min-height: 100vh;
+  box-sizing: border-box;
+}
+
+.card {
+  background: #fff;
+  border-radius: 16rpx;
+  padding: 24rpx;
+  margin-bottom: 24rpx;
+  box-shadow: 0 2rpx 12rpx rgba(0, 0, 0, 0.05);
+}
+
+.card-title {
+  font-size: 32rpx;
+  font-weight: bold;
+  margin-bottom: 20rpx;
+  color: #333;
+}
+
+/* 按钮样式 */
+.btn-primary {
+  background: linear-gradient(135deg, #1890FF 0%, #0050B3 100%);
+  color: #fff;
+  border: none;
+  border-radius: 12rpx;
+  padding: 24rpx;
+  font-size: 32rpx;
+  font-weight: bold;
+  box-shadow: 0 4rpx 12rpx rgba(24, 144, 255, 0.3);
+}
+
+.btn-primary:active {
+  opacity: 0.8;
+  transform: translateY(2rpx);
+}
+
+.btn-secondary {
+  background: #fff;
+  color: #1890FF;
+  border: 2rpx solid #1890FF;
+  border-radius: 12rpx;
+  padding: 22rpx;
+  font-size: 30rpx;
+}
+
+/* 标签样式 */
+.tag {
+  display: inline-block;
+  padding: 8rpx 16rpx;
+  border-radius: 8rpx;
+  font-size: 24rpx;
+  margin-right: 12rpx;
+}
+
+.tag-rush {
+  background: #FFF1F0;
+  color: #F5222D;
+}
+
+.tag-stable {
+  background: #E6F7FF;
+  color: #1890FF;
+}
+
+.tag-safe {
+  background: #F6FFED;
+  color: #52C41A;
+}
+
+/* 分数展示 */
+.score-display {
+  text-align: center;
+  padding: 40rpx 0;
+}
+
+.score-number {
+  font-size: 80rpx;
+  font-weight: bold;
+  color: #1890FF;
+  line-height: 1;
+}
+
+.score-label {
+  font-size: 28rpx;
+  color: #666;
+  margin-top: 12rpx;
+}
+
+/* 志愿卡片 */
+.volunteer-card {
+  background: #fff;
+  border-radius: 12rpx;
+  padding: 24rpx;
+  margin-bottom: 20rpx;
+  border-left: 6rpx solid #1890FF;
+  box-shadow: 0 2rpx 8rpx rgba(0, 0, 0, 0.05);
+}
+
+.volunteer-card.rush {
+  border-left-color: #F5222D;
+}
+
+.volunteer-card.stable {
+  border-left-color: #1890FF;
+}
+
+.volunteer-card.safe {
+  border-left-color: #52C41A;
+}
+
+.volunteer-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16rpx;
+}
+
+.volunteer-name {
+  font-size: 32rpx;
+  font-weight: bold;
+  color: #333;
+}
+
+.volunteer-probability {
+  font-size: 28rpx;
+  font-weight: bold;
+  color: #1890FF;
+}
+
+.volunteer-info {
+  font-size: 26rpx;
+  color: #666;
+  line-height: 1.8;
+}
+
+/* 进度条 */
+.progress-container {
+  margin-top: 20rpx;
+}
+
+/* 空状态 */
+.empty-container {
+  text-align: center;
+  padding: 80rpx 40rpx;
+}
+
+.empty-icon {
+  font-size: 120rpx;
+  color: #D9D9D9;
+}
+
+.empty-text {
+  font-size: 28rpx;
+  color: #999;
+  margin-top: 24rpx;
+}
+
+/* 加载状态 */
+.loading-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 60rpx 0;
+}
+
+/* 图表容器 */
+.chart-container {
+  width: 100%;
+  height: 400rpx;
+  margin-top: 20rpx;
+}
+
+/* 网格布局 */
+.grid-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20rpx;
+}
+
+.grid-3 {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 20rpx;
+}
+
+/* 统计数据 */
+.stat-item {
+  text-align: center;
+  padding: 24rpx;
+  background: #f9fafb;
+  border-radius: 12rpx;
+}
+
+.stat-value {
+  font-size: 48rpx;
+  font-weight: bold;
+  color: #1890FF;
+}
+
+.stat-label {
+  font-size: 24rpx;
+  color: #666;
+  margin-top: 8rpx;
+}
+
+/* 辅助类 */
+.text-center {
+  text-align: center;
+}
+
+.text-bold {
+  font-weight: bold;
+}
+
+.text-small {
+  font-size: 24rpx;
+}
+
+.text-muted {
+  color: #999;
+}
+
+.mt-20 {
+  margin-top: 20rpx;
+}
+
+.mb-20 {
+  margin-bottom: 20rpx;
+}
+
+.mr-12 {
+  margin-right: 12rpx;
+}
+
+/* 动画 */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10rpx);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.fade-in {
+  animation: fadeIn 0.3s ease-out;
+}

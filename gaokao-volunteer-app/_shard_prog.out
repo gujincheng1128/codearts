@@ -1,0 +1,19 @@
+Traceback (most recent call last):
+  File "<string>", line 12, in <module>
+    print('进度:',{k:'%d/%d'%(len(v),st.get('pools',{}).get(k,'?')) for k,v in st.get('done',{}).items()})
+                     ~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+TypeError: %d format: a real number is required, not str
+mtime 16:00:38 行数 27
+  [15:42:23]   重庆   历史类   池=163  无ID=3    已完成=3
+  [15:42:23]   自检：IP 仍处限速冷却（code=1069），等待 180s
+  [15:45:23]   自检：IP 仍处限速冷却（code=1069），等待 300s
+  [15:50:23]   自检通过（第3次探测，返回 7 条）
+  [15:50:23] 内蒙古|物理类: 开始，待抓 143 校（现有 4025 条）
+  [15:54:04]     [20/143] 内蒙古|物理类 本组合+20 总+20 | 42 req | 3.7min | DELAY=5.0s
+  [15:57:21]     [40/143] 内蒙古|物理类 本组合+39 总+39 | 79 req | 7.0min | DELAY=5.0s
+  [15:59:41]     山东医学高等专科学校 code=1094 操作失败-Red（跳过该校）
+  [16:00:27]     山东司法警官职业学院 code=1093 (api)请求6S超时:Post http://192.168.30.237/api/gk/score/special: net/http: request c（跳过该校）
+  [16:00:38]     山东商业职业技术大学 code=1093 (api)请求6S超时:Post http://192.168.30.237/api/gk/score/special: net/http: request c（跳过该校）
+
+delay=5.0s
+累计新增: 668 条

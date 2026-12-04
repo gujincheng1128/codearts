@@ -1,0 +1,37 @@
+{
+  "history": [
+    {
+      "interaction": 1,
+      "query": "test",
+      "response_time_ms": 0.0,
+      "quality_score": 17.58,
+      "quality_grade": "D",
+      "workflow_simplified": true,
+      "should_evolve": false,
+      "corrections_applied": 0
+    },
+    {
+      "interaction": 1,
+      "query": "test",
+      "response_time_ms": 0.0,
+      "quality_score": 17.58,
+      "quality_grade": "D",
+      "workflow_simplified": true,
+      "should_evolve": false,
+      "corrections_applied": 0
+    },
+    {
+      "interaction": 1,
+      "query": "test",
+      "response_time_ms": 0.0,
+      "quality_score": 17.58,
+      "quality_grade": "D",
+      "workflow_simplified": true,
+      "should_evolve": false,
+      "corrections_applied": 0
+    }
+  ],
+  "avg_response_time_ms": 0.0,
+  "avg_quality_score": 17.58,
+  "total_interactions": 1
+}

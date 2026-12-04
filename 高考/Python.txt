@@ -1,0 +1,113 @@
+import pandas as pd
+import numpy as np
+import re
+from unidecode import unidecode
+ 
+def clean_school_name(name):
+    """标准化学校名称，解决多校区问题"""
+    # 去除括号内容（保留校区信息）
+    name = re.sub(r'\([^)]*\)', '', name)
+     
+    # 提取校区信息
+    campus_match = re.search(r'(杭州|金华|北京|珠海|威海|苏州|深圳|分校|校区)', name)
+    campus = campus_match.group(1) if campus_match else '主校区'
+     
+    # 基础校名清理
+    base_name = re.sub(r'(杭州|金华|北京|珠海|威海|苏州|深圳|分校|校区)', '', name)
+    base_name = unidecode(base_name).upper()  # 转为拉丁字符并大写
+    base_name = re.sub(r'[^\w\s]', '', base_name)  # 移除非字母数字字符
+    base_name = base_name.strip()
+     
+    return f"{base_name}||{campus}"
+ 
+def merge_with_campus_handling(df1, df2, merge_cols, extract_cols):
+    """
+    处理多校区学校的智能合并
+     
+    参数:
+    df1: 主DataFrame (将被修改)
+    df2: 数据源DataFrame
+    merge_cols: 用于匹配的列（如['学校名称', '专业代码']）
+    extract_cols: 要从df2提取到df1的列
+     
+    返回:
+    合并后的DataFrame
+    """
+    # 创建校区感知的合并键
+    df1 = df1.copy()
+    df2 = df2.copy()
+     
+    df1['merge_key'] = df1[merge_cols[0]].apply(clean_school_name)
+    if len(merge_cols) > 1:
+        for col in merge_cols[1:]:
+            df1['merge_key'] += '|' + df1[col].astype(str)
+     
+    df2['merge_key'] = df2[merge_cols[0]].apply(clean_school_name)
+    if len(merge_cols) > 1:
+        for col in merge_cols[1:]:
+            df2['merge_key'] += '|' + df2[col].astype(str)
+     
+    # 第一阶段：精确匹配
+    merged = pd.merge(df1, df2[['merge_key'] + extract_cols], 
+                      on='merge_key', how='left', suffixes=('', '_y'))
+     
+    # 识别未匹配的记录
+    unmatched_mask = merged[extract_cols[0]].isna()
+    print(f"精确匹配成功: {len(df1) - unmatched_mask.sum()}/{len(df1)}")
+     
+    # 第二阶段：模糊匹配（针对未匹配的记录）
+    if unmatched_mask.any():
+        # 创建不含校区的合并键
+        df1.loc[unmatched_mask, 'base_key'] = df1.loc[unmatched_mask, merge_cols[0]].str.replace(r'\(.*\)', '').str.strip()
+        df2['base_key'] = df2[merge_cols[0]].str.replace(r'\(.*\)', '').str.strip()
+         
+        # 仅处理未匹配的记录
+        for col in extract_cols:
+            # 尝试模糊匹配
+            merged.loc[unmatched_mask, col] = merged.loc[unmatched_mask].apply(
+                lambda row: df2[df2['base_key'] == row['base_key']][col].mean() 
+                if not df2[df2['base_key'] == row['base_key']].empty else np.nan, axis=1
+            )
+         
+        # 统计第二阶段匹配结果
+        still_unmatched = merged.loc[unmatched_mask, extract_cols[0]].isna().sum()
+        print(f"模糊匹配成功: {unmatched_mask.sum() - still_unmatched}条")
+        print(f"最终未匹配: {still_unmatched}条")
+     
+    # 清理临时列
+    merged.drop(columns=['merge_key', 'base_key'], errors='ignore', inplace=True)
+     
+    # 处理多对多匹配警告
+    merged = merged.drop_duplicates(subset=df1.columns.tolist())
+     
+    return merged
+ 
+# ======================= 使用示例 =======================
+if __name__ == "__main__":
+    # 示例数据
+    data_main = {
+        '学校名称': ['浙江大学', '浙江大学', '浙江师范大学', '浙江师范大学', '北京大学', '清华大学'],
+        '专业代码': ['A101', 'B202', 'C303', 'D404', 'E505', 'F606'],
+        '录取分': [650, 640, 620, 615, 680, 675]
+    }
+     
+    data_source = {
+        '学校名称': ['浙江大学(主校区)', '浙江大学(舟山校区)', '浙江师范大学(金华)', '浙江师范大学(杭州)', '北京大学', '清华大学'],
+        '专业代码': ['A101', 'B202', 'C303', 'D404', 'E505', 'F606'],
+        '就业率': [0.95, 0.92, 0.89, 0.91, 0.96, 0.97],
+        '平均薪资': [15000, 12000, 10000, 11000, 16000, 15500]
+    }
+     
+    df_main = pd.DataFrame(data_main)
+    df_source = pd.DataFrame(data_source)
+     
+    # 执行合并
+    result = merge_with_campus_handling(
+        df1=df_main,
+        df2=df_source,
+        merge_cols=['学校名称', '专业代码'],
+        extract_cols=['就业率', '平均薪资']
+    )
+     
+    print("\n合并结果:")
+    print(result)

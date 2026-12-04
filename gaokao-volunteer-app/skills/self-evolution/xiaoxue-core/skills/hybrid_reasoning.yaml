@@ -1,0 +1,50 @@
+id: hybrid_reasoning
+name: 混合推理
+domain: reasoning
+category: analyze
+description: 贝叶斯+因果推理融合框架，根据场景自动选择最优推理路径
+version: 1.0.0
+
+input_schema:
+  - name: scenario
+    type: string
+    required: true
+    description: 推理场景 (debugging|prediction|diagnosis|decision|exploration|root_cause)
+  - name: hypotheses
+    type: object
+    required: true
+    description: 假设及其初始概率
+  - name: evidence
+    type: array
+    required: false
+    description: 证据列表
+
+output_schema:
+  - name: conclusion
+    type: string
+    description: 推理结论
+  - name: confidence
+    type: number
+    description: 置信度 (0-1)
+  - name: explanation
+    type: string
+    description: 推理过程解释
+
+executor: python
+executor_config:
+  script: scripts/hybrid_reasoning.py
+  timeout: 120
+
+keywords:
+  - 推理
+  - 分析
+  - 贝叶斯
+  - 因果
+  - 诊断
+  - hypothesis
+
+patterns:
+  - (?i)分析.*原因
+  - (?i)推理
+  - (?i)诊断
+  - (?i)为什么

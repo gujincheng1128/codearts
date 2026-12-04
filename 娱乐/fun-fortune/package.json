@@ -1,0 +1,22 @@
+{
+  "name": "fun-fortune",
+  "version": "0.1.0",
+  "private": true,
+  "description": "开心占卜馆 —— 娱乐性算命网页应用（基于本地排盘引擎，仅供娱乐）",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "iztro": "^2.6.1",
+    "lunar-javascript": "^1.7.7",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^4.3.1",
+    "vite": "^5.4.8"
+  }
+}

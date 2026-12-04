@@ -1,0 +1,48 @@
+id: debug_python
+name: Python调试
+domain: coding
+category: debug
+description: 分析修复Python错误，提供根因定位和解决方案
+version: 1.0.0
+
+input_schema:
+  - name: error_message
+    type: string
+    required: true
+    description: 错误信息或堆栈跟踪
+  - name: code_snippet
+    type: string
+    required: false
+    description: 相关代码片段
+
+output_schema:
+  - name: root_cause
+    type: string
+    description: 根本原因分析
+  - name: solution
+    type: string
+    description: 修复方案
+  - name: prevention
+    type: string
+    description: 防止再次发生的建议
+
+executor: python
+executor_config:
+  script: scripts/debug_python.py
+  timeout: 60
+
+keywords:
+  - python
+  - error
+  - bug
+  - debug
+  - exception
+  - traceback
+  - 修复
+  - 调试
+
+patterns:
+  - (?i)python.*error
+  - (?i)debug.*python
+  - (?i)修复.*bug
+  - (?i)Traceback

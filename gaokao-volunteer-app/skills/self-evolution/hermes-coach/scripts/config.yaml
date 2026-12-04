@@ -1,0 +1,53 @@
+# Hermes Coach 配置文件
+
+# 评分权重配置
+scoring:
+  weights:
+    depth_score: 0.20        # 对话深度
+    breadth_score: 0.15      # 知识广度
+    novelty_avg: 0.15        # 新颖性
+    confidence_avg: 0.15      # 可信度
+    density_score: 0.10      # 知识密度
+    diversity_score: 0.05    # 多样性
+    actionability_score: 0.10 # 可行动性
+    depth_analysis_score: 0.10 # 深度分析
+
+# 等级阈值
+grades:
+  S: 90   # 卓越
+  A: 75   # 优秀
+  B: 60   # 良好
+  C: 40   # 一般
+  D: 0    # 需改进
+
+# 知识蒸馏配置
+distillation:
+  min_quality_score: 20      # 最低质量分
+  min_segment_length: 30     # 最小段落长度
+  deduplication_threshold: 0.85  # 去重阈值
+
+# 分类权重
+knowledge:
+  categories:
+    experience: 1.0
+    method: 0.9
+    tool: 0.85
+    concept: 0.8
+    anti-pattern: 0.75
+
+# 建议生成配置
+suggestions:
+  max_count: 4
+  thresholds:
+    depth: 50
+    breadth: 40
+    novelty: 40
+    confidence: 45
+    actionability: 35
+    diversity: 30
+    density: 40
+
+# 历史记录配置
+history:
+  max_count: 100
+  retention_days: 90

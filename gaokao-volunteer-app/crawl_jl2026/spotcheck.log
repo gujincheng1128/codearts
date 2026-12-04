@@ -1,0 +1,14 @@
+=== 吉林2026 当前状态 ===
+  物理类: 131 条
+    位次覆盖: 131/131
+  历史类: 67 条
+    位次覆盖: 67/67
+
+=== 抽样 3 条 ===
+  {"name":"东北师范大学","code":"142","group_code":"038","group_name":"（038）","min":618,"min_section":3977,"batch":"本科批","category":"物理类","province":"吉林","ranks":"3977","source":"gaokao.cn","subject":"首选物理，再选化学","year":"2026"}
+  {"name":"上海建桥学院","code":"676","group_code":"004","group_name":"（004）","min":315,"min_section":68246,"batch":"本科批","category":"物理类","province":"吉林","ranks":"68246","source":"gaokao.cn","subject":"首选物理，再选化学","year":"2026"}
+  {"name":"东北电力大学","code":"393","group_code":"011","group_name":"（011）","min":594,"min_section":6886,"batch":"本科批","category":"物理类","province":"吉林","ranks":"6886","source":"gaokao.cn","subject":"首选物理，再选化学","year":"2026"}
+
+重复键: 0
+
+吉大记录数: 0

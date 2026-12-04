@@ -1,0 +1,59 @@
+.F.......F.........                                                      [100%]
+================================== FAILURES ===================================
+______________ TestResolveProvinceCats.test_falls_back_to_zonghe ______________
+
+self = <test_eol_cats_autofix_v31376.TestResolveProvinceCats object at 0x000002280F89FB10>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x0000022810A9B230>
+
+    def test_falls_back_to_zonghe(self, monkeypatch):
+        """3+3 省份：表写物理类（返 0）→ 自动纠正为「综合」。"""
+        u = _updater()
+        monkeypatch.setattr(u, "_eol_probe_cat",
+                            lambda pid, year, cat: 100 if cat == "综合" else 0)
+        monkeypatch.setattr("gaokao_app.data_updater_eol.time.sleep", lambda s: None)
+        cats, ok = u._resolve_province_cats("11", 2026, "北京", ["物理类", "历史类"])
+        assert ok is True and cats == ["综合"]
+>       assert any("科类自动纠正" in ln for ln in u._watchdog_log_lines)
+E       assert False
+E        +  where False = any(<generator object TestResolveProvinceCats.test_falls_back_to_zonghe.<locals>.<genexpr> at 0x0000022810A0CFB0>)
+
+tests\test_eol_cats_autofix_v31376.py:75: AssertionError
+____________ TestTotalTasksCountsCats.test_total_tasks_sum_of_cats ____________
+
+self = <test_eol_cats_autofix_v31376.TestTotalTasksCountsCats object at 0x000002280F89FC50>
+tmp_path = WindowsPath('D:/CodeArts/gz/gaokao-volunteer-app/_pt_run76g/test_total_tasks_sum_of_cats0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x0000022810A692B0>
+
+    def test_total_tasks_sum_of_cats(self, tmp_path, monkeypatch):
+        u = _updater()
+        u._ckpt_path = tmp_path / ".ck"
+        u._ckpt_done_path = tmp_path / ".done"
+        monkeypatch.setattr(u, "_fetch_all_provinces_table", lambda: {
+            "11": {"name": "甲省", "cats": ["综合"]},
+            "12": {"name": "乙省", "cats": ["物理类", "历史类"]},
+        })
+        monkeypatch.setattr(u, "_load_builtin_dict", lambda: {})
+        monkeypatch.setattr(u, "_safe_save_builtin", lambda b: True)
+        seen = {}
+    
+        def fake_crawl(builtin, years, pinfo, pid, task_idx, total_tasks):
+            seen["total"] = total_tasks
+            seen["cats"] = pinfo["cats"]
+            return task_idx + len(pinfo["cats"]), 0, 0
+    
+        monkeypatch.setattr(u, "_fetch_all_provinces_crawl", fake_crawl)
+        u.run_2026_national_supplement_safe()
+        assert seen["total"] == 3, "硬编码 ×2 会让进度虚高（应为 1+2=3 而非 2×2=4）"
+>       assert seen["cats"] == ["综合"], "应把「综合」传给爬取层，而不是物理类"
+E       AssertionError: 应把「综合」传给爬取层，而不是物理类
+E       assert ['物理类', '历史类'] == ['综合']
+E         
+E         At index 0 diff: '物理类' != '综合'
+E         Left contains one more item: '历史类'
+E         Use -v to get more diff
+
+tests\test_eol_cats_autofix_v31376.py:182: AssertionError
+=========================== short test summary info ===========================
+FAILED tests/test_eol_cats_autofix_v31376.py::TestResolveProvinceCats::test_falls_back_to_zonghe
+FAILED tests/test_eol_cats_autofix_v31376.py::TestTotalTasksCountsCats::test_total_tasks_sum_of_cats
+2 failed, 17 passed in 2.99s

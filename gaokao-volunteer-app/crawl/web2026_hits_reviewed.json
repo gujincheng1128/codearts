@@ -1,0 +1,491 @@
+{
+  "exported_at": "2026-08-29_172518",
+  "total_hits": 26,
+  "real_hit": [
+    {
+      "code": "4123013303",
+      "name": "哈尔滨剑桥学院",
+      "website": "https://zsxx.hcc.edu.cn/",
+      "reason": "该校官网发布2026年黑龙江省招生录取相关信息"
+    },
+    {
+      "code": "4123014425",
+      "name": "哈尔滨幼儿师范高等专科学校",
+      "website": "https://www.hayouzhuan.org.cn/zsw/main.htm",
+      "reason": "该校官网发布2026年黑龙江省招生录取相关信息"
+    },
+    {
+      "code": "4123012908",
+      "name": "大兴安岭职业学院",
+      "website": "https://www.dxalu.org.cn/RecruitStudents/index.html",
+      "reason": "该校官网发布2026年黑龙江省招生录取相关信息"
+    },
+    {
+      "code": "4121013207",
+      "name": "大连科技学院",
+      "website": "https://sub2.dlust.edu.cn/kjzs/",
+      "reason": "该校官网发布2026年黑龙江省招生录取相关信息"
+    },
+    {
+      "code": "4123011446",
+      "name": "黑龙江东方学院",
+      "url": "https://zs.hljeu.edu.cn",
+      "snippet": "【专升本】黑龙江东方学院2026年黑龙江省普通专升本录取分数 2026/05/06 </d",
+      "reason": "官网发布【专升本】2026年黑龙江省普通专升本录取分数，黑龙江本省录取数据",
+      "verdict": "real_hit",
+      "archived_at": "2026-08-29_172518"
+    },
+    {
+      "code": "4123012728",
+      "name": "黑龙江司法警官职业学院",
+      "url": "https://www.hljsfjy.org.cn/jf/jgxy/jgxyReception/list?jgxySysMenuId=4736459610196047744",
+      "snippet": "col-xs-9\"> 2026年黑龙江司法警官职业学院招生政治... 2026",
+      "reason": "官网发布2026年招生政治…（招生相关），黑龙江本省院校招生信息",
+      "verdict": "real_hit",
+      "archived_at": "2026-08-29_172518"
+    }
+  ],
+  "partial": [
+    {
+      "code": "4123013451",
+      "name": "哈尔滨城市职业学院",
+      "website": "https://www.13451.cn/list/29.html",
+      "reason": "黑龙江省招生录取控制分数线公告(省控线,非该校录取分)"
+    },
+    {
+      "code": "4123010228",
+      "name": "黑龙江中医药大学",
+      "url": "http://zsjy.hljucm.net",
+      "snippet": "ss=\"fr\"> 关于关闭2026年本科招生录取期间咨询电话的通知 2026-08-11 2026年黑龙江中医药大学新疆维吾尔自治区本科... 2026-08-11 2026年黑龙江中医药大学新疆维吾尔自治区阿勒... 2",
+      "reason": "官网2026本科招生录取咨询电话关闭通知+新疆本科招生，含黑龙江招生录取公告但片段未明证黑龙江录取线，暂判partial",
+      "verdict": "partial",
+      "archived_at": "2026-08-29_172518"
+    }
+  ],
+  "false_positive": [
+    {
+      "code": "4123014108",
+      "name": "哈尔滨科学技术职业学院",
+      "website": "https://www.hrbkjzy.org.cn/qsxxw",
+      "reason": "内容为政府债券/培训等非招生录取"
+    },
+    {
+      "code": "4151014043",
+      "name": "四川文化艺术学院",
+      "website": "https://zsw.sca.edu.cn/",
+      "reason": "内容为他省招生录取,非黑龙江"
+    },
+    {
+      "code": "4151010654",
+      "name": "四川音乐学院",
+      "website": "https://www.sccm.edu.cn/dz_zsc.html",
+      "reason": "内容为他省招生录取,非黑龙江"
+    },
+    {
+      "code": "4114014901",
+      "name": "大同数据科技职业学院",
+      "website": "https://czxy.com/",
+      "reason": "内容为他省招生录取,非黑龙江"
+    },
+    {
+      "code": "4121012730",
+      "name": "大连商务职业学院",
+      "website": "https://dl.gov.cn/",
+      "reason": "官网误识别为大连市政府网(dl.gov.cn)"
+    },
+    {
+      "code": "4121013959",
+      "name": "大连翻译职业学院",
+      "website": "https://dl.gov.cn/",
+      "reason": "官网误识别为大连市政府网(dl.gov.cn)"
+    },
+    {
+      "code": "4121013958",
+      "name": "大连软件职业学院",
+      "website": "https://dl.gov.cn/",
+      "reason": "官网误识别为大连市政府网(dl.gov.cn)"
+    },
+    {
+      "code": "4145014170",
+      "name": "广西理工职业技术学院",
+      "website": "https://recruit.gxlgxy.edu.cn/index",
+      "reason": "该校为广西省院校,命中为其广西省2026招生录取,非黑龙江"
+    },
+    {
+      "code": "4132014401",
+      "name": "徐州生物工程职业技术学院",
+      "website": "https://xz.gov.cn/",
+      "reason": "内容为他省招生录取,非黑龙江"
+    },
+    {
+      "code": "4113013402",
+      "name": "河北外国语学院",
+      "website": "http://zsb.hbwy.com.cn",
+      "url": "http://zsb.hbwy.com.cn",
+      "snippet": "2026年河北省普通高考各批次录取时间 2026年河北省普通高考各批次录取时间发布时间：[2026-07-06] 发布：高等学校考试招生部 次数：927082我省202... <div class=\"",
+      "reason": "片段为2026年河北省普通高考各批次录取时间，属河北省录取安排，非黑龙江招生录取数据",
+      "verdict": "false_positive",
+      "archived_at": "2026-08-29_114256"
+    },
+    {
+      "code": "4142014356",
+      "name": "湖北体育职业学院",
+      "website": "https://hbtyzy.com",
+      "url": "https://hbtyzy.com",
+      "snippet": "087&uidB=1153\" class=\"A1\"> —— 查看更多 王煦赴省田径中心调研督导 7月30日下午，省体育局党组成员、副局长王煦赴省田径中心专题调研督导我省备战参加第二届全国青少年田径运动会（以下简称二青会）及十六运周期各项... 2026-08-10 08-05 人民日报：湖北京",
+      "reason": "片段为湖北省体育局新闻（王煦赴省田径中心调研），属湖北省，非黑龙江招生录取数据",
+      "verdict": "false_positive",
+      "archived_at": "2026-08-29_114256"
+    },
+    {
+      "code": "4151014767",
+      "name": "甘孜职业学院",
+      "website": "https://gzz.gov.cn",
+      "url": "https://gzz.gov.cn",
+      "snippet": "an>08-27 --> 李强在黑龙江、吉林调研时强调 多措并举稳产增产 全力夺取秋粮丰收 持续提升农业综合生产能力确保粮食安全 08-27 --> <a targe",
+      "reason": "官网域名错识别为甘孜州政府网gzz.gov.cn，片段含李强黑龙江农业调研新闻，非该校招生信息",
+      "verdict": "false_positive",
+      "archived_at": "2026-08-29_114256"
+    },
+    {
+      "code": "4135013470",
+      "name": "福州大学至诚学院",
+      "website": "https://zsb.fdzcxy.edu.cn",
+      "url": "https://zsb.fdzcxy.edu.cn",
+      "snippet": "target=\"_blank\">关于做好2026年普通高校专升本考试招生工作的通知 2026/03/12 各设区市教育局、平潭综合实验区社会事业局，有关高校：根据教育部高校学生司《关于做好2026年普通高等学校专升本考试招生工作的通知》（教学司函〔2025〕53号）有关要求，为做好2026年我省普通高校专升本考试招生工作，现将有关事项通知如下。一、考试安排（一）考点安排普通考生和退役大学生士兵考生的考点设在考生报名现场确认高校所在设区市的国家教育考试标准化考点， <div class=\"htitle clearf",
+      "reason": "片段为2026年福建省普通高校专升本考试招生通知，属福建省，非黑龙江招生录取数据",
+      "verdict": "false_positive",
+      "archived_at": "2026-08-29_114256"
+    },
+    {
+      "code": "4144012059",
+      "name": "广东培正学院",
+      "website": "https://zb.peizheng.edu.cn/",
+      "url": "https://zb.peizheng.edu.cn",
+      "snippet": "--> 录取快讯丨",
+      "reason": "仅官网招生网“录取快讯”栏目标题，片段无任何黑龙江字样，无黑龙江2026招生证据",
+      "verdict": "false_positive",
+      "archived_at": "2026-08-29_114311"
+    },
+    {
+      "code": "4150010618",
+      "name": "重庆交通大学",
+      "url": "https://zs.cqjtu.edu.cn/news",
+      "snippet": "desc:a,content:\"\\u003Cp\\u003E海南本科批、青海本科第一批录取结束，可查询录取结果。\\u003C\\u002Fp\\u003E\",coverImage:a,imageList:[],downloadList:[],videoLinks:a,status:b,author:c,createAt:\"2023-07-26T03:38:23.613+00:00\",modifyAt:\"2026-08-29T01:18:32.732+00:00\",from:a,auditor:a,isTop:e,onlineTime:a,offlineTime:a,link:a},{id:145,t",
+      "reason": "片段为海南/青海录取结束，他省非黑龙江",
+      "verdict": "false_positive",
+      "archived_at": "2026-08-29_172518"
+    },
+    {
+      "code": "4150014267",
+      "name": "重庆交通职业学院",
+      "url": "https://zs.cqjtu.edu.cn/news",
+      "snippet": "desc:a,content:\"\\u003Cp\\u003E海南本科批、青海本科第一批录取结束，可查询录取结果。\\u003C\\u002Fp\\u003E\",coverImage:a,imageList:[],downloadList:[],videoLinks:a,status:b,author:c,createAt:\"2023-07-26T03:38:23.613+00:00\",modifyAt:\"2026-08-29T01:18:32.732+00:00\",from:a,auditor:a,isTop:e,onlineTime:a,offlineTime:a,link:a},{id:145,t",
+      "reason": "片段同海南/青海录取，且官网错识别为重庆交通大学招生网zs.cqjtu.edu.cn，他省非黑龙江",
+      "verdict": "false_positive",
+      "archived_at": "2026-08-29_172518"
+    },
+    {
+      "code": "4123013732",
+      "name": "黑龙江能源职业学院",
+      "url": "http://www.hljnyzy.org.cn/template?diff=zhaosheng/zhaoshengban",
+      "snippet": "> 09 26-04 2026年黑龙江省职业教育与继续教育教学成果奖评选校内推荐公示 <a href=\"detail?id=2392\" class=\"NoicteNa fl",
+      "reason": "片段为2026年黑龙江省职业教育与继续教育教学成果奖评选公示，非招生录取",
+      "verdict": "false_positive",
+      "archived_at": "2026-08-29_172518"
+    },
+    {
+      "code": "4123014912",
+      "name": "齐齐哈尔立德健康职业学院",
+      "url": "http://www.qlxedu.com",
+      "snippet": "div class=\"day\">30 2026.06 关于2026年度黑龙江省职业教育“双师型”教师认定推荐人选的公示 &nbsp; <",
+      "reason": "片段为2026年度黑龙江省职业教育\"双师型\"教师认定推荐公示，非招生录取",
+      "verdict": "false_positive",
+      "archived_at": "2026-08-29_172518"
+    }
+  ],
+  "needs_review": [],
+  "raw": {
+    "4123013303": {
+      "name": "哈尔滨剑桥学院",
+      "website": "https://zsxx.hcc.edu.cn/",
+      "hits": [
+        {
+          "url": "https://zsxx.hcc.edu.cn/zsxx",
+          "snippet": "=\"25\" valign=\"middle\" align=\"center\"> 2026年黑龙江省全国普通高等学校招生计划 2026-06-18",
+          "rows": [
+            [
+              "",
+              "2026年黑龙江省全国普通高等学校招生计划",
+              "2026-06-18"
+            ],
+            [
+              "",
+              "黑龙江省普通高校招生考生志愿填报系统步骤详解",
+              "2026-06-18"
+            ],
+            [
+              "",
+              "2026年黑龙江省普通高校招生网上填报志愿考生须知",
+              "2026-06-17"
+            ],
+            [
+              "",
+              "关于公布黑龙江省2026年职业教育春季高考招生计划的通知",
+              "2026-04-30"
+            ],
+            [
+              "",
+              "黑龙江省2026年普通高校专升本录取最后一次网上征集志愿通知",
+              "2026-04-28"
+            ],
+            [
+              "",
+              "黑龙江省2026年职业教育春季高考网上志愿填报考生必读",
+              "2026-04-27"
+            ],
+            [
+              "",
+              "黑龙江省2026年普通高校专升本录取网上征集志愿通知",
+              "2026-04-26"
+            ],
+            [
+              "",
+              "黑龙江省2026年普通高校专升本特殊类别考生录取最后一次网上征集...",
+              "2026-04-23"
+            ]
+          ]
+        }
+      ]
+    },
+    "4123013451": {
+      "name": "哈尔滨城市职业学院",
+      "website": "https://www.13451.cn/list/29.html",
+      "hits": [
+        {
+          "url": "https://www.13451.cn/list/29.html",
+          "snippet": "2s\"> 24 2026-06 2026年黑龙江省普通高校招生录取控制分数线发布公告 <a href=\"/news/2589.html",
+          "rows": []
+        },
+        {
+          "url": "https://www.13451.cn/list/29.html/zsb",
+          "snippet": "2s\"> 24 2026-06 2026年黑龙江省普通高校招生录取控制分数线发布公告 <a href=\"/news/2589.html",
+          "rows": []
+        },
+        {
+          "url": "https://www.13451.cn/list/29.html/zhaosheng",
+          "snippet": "2s\"> 24 2026-06 2026年黑龙江省普通高校招生录取控制分数线发布公告 <a href=\"/news/2589.html",
+          "rows": []
+        },
+        {
+          "url": "https://www.13451.cn/list/29.html/admission",
+          "snippet": "2s\"> 24 2026-06 2026年黑龙江省普通高校招生录取控制分数线发布公告 <a href=\"/news/2589.html",
+          "rows": []
+        },
+        {
+          "url": "https://www.13451.cn/list/29.html/zs",
+          "snippet": "2s\"> 24 2026-06 2026年黑龙江省普通高校招生录取控制分数线发布公告 <a href=\"/news/2589.html",
+          "rows": []
+        },
+        {
+          "url": "https://www.13451.cn/list/29.html/zsxx",
+          "snippet": "2s\"> 24 2026-06 2026年黑龙江省普通高校招生录取控制分数线发布公告 <a href=\"/news/2589.html",
+          "rows": []
+        },
+        {
+          "url": "https://www.13451.cn/list/29.html/recruit",
+          "snippet": "2s\"> 24 2026-06 2026年黑龙江省普通高校招生录取控制分数线发布公告 <a href=\"/news/2589.html",
+          "rows": []
+        },
+        {
+          "url": "https://www.13451.cn/list/29.html/zsjy",
+          "snippet": "2s\"> 24 2026-06 2026年黑龙江省普通高校招生录取控制分数线发布公告 <a href=\"/news/2589.html",
+          "rows": []
+        },
+        {
+          "url": "https://www.13451.cn/list/29.html/zhaoshengban",
+          "snippet": "2s\"> 24 2026-06 2026年黑龙江省普通高校招生录取控制分数线发布公告 <a href=\"/news/2589.html",
+          "rows": []
+        },
+        {
+          "url": "https://www.13451.cn/list/29.html/zsb2026",
+          "snippet": "2s\"> 24 2026-06 2026年黑龙江省普通高校招生录取控制分数线发布公告 <a href=\"/news/2589.html",
+          "rows": []
+        },
+        {
+          "url": "https://www.13451.cn/list/29.html/news",
+          "snippet": "2s\"> 24 2026-06 2026年黑龙江省普通高校招生录取控制分数线发布公告 <a href=\"/news/2589.html",
+          "rows": []
+        },
+        {
+          "url": "https://www.13451.cn/list/29.html/xw",
+          "snippet": "2s\"> 24 2026-06 2026年黑龙江省普通高校招生录取控制分数线发布公告 <a href=\"/news/2589.html",
+          "rows": []
+        },
+        {
+          "url": "https://www.13451.cn/list/29.html/html",
+          "snippet": "2s\"> 24 2026-06 2026年黑龙江省普通高校招生录取控制分数线发布公告 <a href=\"/news/2589.html",
+          "rows": []
+        },
+        {
+          "url": "https://www.13451.cn/list/29.html/info",
+          "snippet": "2s\"> 24 2026-06 2026年黑龙江省普通高校招生录取控制分数线发布公告 <a href=\"/news/2589.html",
+          "rows": []
+        },
+        {
+          "url": "https://www.13451.cn/list/29.html/zsxx2026",
+          "snippet": "2s\"> 24 2026-06 2026年黑龙江省普通高校招生录取控制分数线发布公告 <a href=\"/news/2589.html",
+          "rows": []
+        }
+      ]
+    },
+    "4123014425": {
+      "name": "哈尔滨幼儿师范高等专科学校",
+      "website": "https://www.hayouzhuan.org.cn/zsw/main.htm",
+      "hits": [
+        {
+          "url": "https://www.hayouzhuan.org.cn/zsw/main.htm",
+          "snippet": "an> 哈尔滨幼儿师范高等专科学校2026年黑龙江省艺术类、体育类专科批... 2026-07-27",
+          "rows": []
+        }
+      ]
+    },
+    "4123014108": {
+      "name": "哈尔滨科学技术职业学院",
+      "website": "https://www.hrbkjzy.org.cn/qsxxw",
+      "hits": [
+        {
+          "url": "https://www.hrbkjzy.org.cn/qsxxw",
+          "snippet": "发挥职教优势 赋能乡村振兴——我校助农电商培训团队受邀为2026年“龙青电商”省级示范培训授课\" target=\"_blank\">[图文]发挥职教优势 赋能乡村振兴——我校助农电商培训团队受… 7月29日至31日，2026年“龙青电商”黑龙江省青年电商示范培训交流活动在鹤岗市萝北县共青农场培训中心举行。受团省委正式发函... <div class=\"p",
+          "rows": []
+        }
+      ]
+    },
+    "4151014043": {
+      "name": "四川文化艺术学院",
+      "website": "https://zsw.sca.edu.cn/",
+      "hits": [
+        {
+          "url": "https://zsw.sca.edu.cn",
+          "snippet": "='div_items_id_3c8abf2f_666e_414f_a846_b7d1e32f9a36' class='div_list'> &nbsp;2026-06-04&nbsp; 四川：关于做好我省2026年普通高校招生工作的通知 &nbsp;2026-06-04&nbsp; <a target='_blank' href='https://ga",
+          "rows": []
+        }
+      ]
+    },
+    "4151010654": {
+      "name": "四川音乐学院",
+      "website": "https://www.sccm.edu.cn/dz_zsc.html",
+      "hits": [
+        {
+          "url": "https://www.sccm.edu.cn/dz_zsc.html",
+          "snippet": "通知 关于做好2026年普通高校专升本考试报名工作的通知 我校相关高职（专科）毕业生：根据《四川省教育考试院关于做好我省2026年退役大学生士兵免… <div class=\"layui-co",
+          "rows": []
+        }
+      ]
+    },
+    "4123012908": {
+      "name": "大兴安岭职业学院",
+      "website": "https://www.dxalu.org.cn/RecruitStudents/index.html",
+      "hits": [
+        {
+          "url": "https://www.dxalu.org.cn/RecruitStudents/index.html",
+          "snippet": "44e19612a226357a88c85a3bb0d66e5.jpg\" alt=\"\" style=\"height: 200px;\"> 2026年普通高校招生第一批通知书已发出（黑龙江、山东等10省、市） 2026-08-11",
+          "rows": []
+        }
+      ]
+    },
+    "4114014901": {
+      "name": "大同数据科技职业学院",
+      "website": "https://czxy.com/",
+      "hits": [
+        {
+          "url": "https://czxy.com",
+          "snippet": "pshare=1&scene=1&srcid=03111LPAO3I5lS5MMMsd4I7V&sharer_shareinfo=09c83f8be447acd86a09bba74a516d06&sharer_shareinfo_first=09c83f8be447acd86a09bba74a516d06&color_scheme=light#rd\",\"/cmsv2/images/2026-03/20260311160515-新闻.jpg\",{\"report_source\":110,\"article_title\":111,\"id\":112,\"sort\":77,\"article_url\":113,\"publish_date\":59,\"article_cover\":114},\"山西省人民政府\",\"我省首家OPC社区落户大同旨在支持个人依托AI等工具创业\",\"b6da07e1a5f0431882",
+          "rows": []
+        },
+        {
+          "url": "https://czxy.com/news",
+          "snippet": "pumeUg?mpshare=1&scene=1&srcid=03111LPAO3I5lS5MMMsd4I7V&sharer_shareinfo=09c83f8be447acd86a09bba74a516d06&sharer_shareinfo_first=09c83f8be447acd86a09bba74a516d06&color_scheme=light#rd\",\"/cmsv2/images/2026-03/20260311160515-新闻.jpg\",{\"report_source\":78,\"article_title\":79,\"id\":80,\"sort\":45,\"article_url\":81,\"publish_date\":26,\"article_cover\":82},\"山西省人民政府\",\"我省首家OPC社区落户大同旨在支持个人依托AI等工具创业\",\"b6da07e1a5f0431",
+          "rows": []
+        }
+      ]
+    },
+    "4121012730": {
+      "name": "大连商务职业学院",
+      "website": "https://dl.gov.cn/",
+      "hits": [
+        {
+          "url": "https://dl.gov.cn",
+          "snippet": "我省成功发行2026年第九批地方政府债券 2026-08-28",
+          "rows": []
+        }
+      ]
+    },
+    "4121013207": {
+      "name": "大连科技学院",
+      "website": "https://sub2.dlust.edu.cn/kjzs/",
+      "hits": [
+        {
+          "url": "https://sub2.dlust.edu.cn/kjzs",
+          "snippet": "年四川专科、辽宁、广西、青海专科征集志愿录取公告\">大连科技学院2026年四川专科、辽宁、广西、青海专科征集志愿录取公告 08-09 大连科技学院2026年河南、江西专科征集志愿、内蒙古专科录取公告 08-08 大连科技学院2026年湖南、贵州、山西专科、黑龙江专科第二次征集志愿录取公告 08-07 大连科技学院2026",
+          "rows": []
+        }
+      ]
+    },
+    "4121013959": {
+      "name": "大连翻译职业学院",
+      "website": "https://dl.gov.cn/",
+      "hits": [
+        {
+          "url": "https://dl.gov.cn",
+          "snippet": "我省成功发行2026年第九批地方政府债券 2026-08-28",
+          "rows": []
+        }
+      ]
+    },
+    "4121013958": {
+      "name": "大连软件职业学院",
+      "website": "https://dl.gov.cn/",
+      "hits": [
+        {
+          "url": "https://dl.gov.cn",
+          "snippet": "我省成功发行2026年第九批地方政府债券 2026-08-28",
+          "rows": []
+        }
+      ]
+    },
+    "4144012059": {
+      "name": "广东培正学院",
+      "website": "https://zb.peizheng.edu.cn/",
+      "hits": [
+        {
+          "url": "https://zb.peizheng.edu.cn",
+          "snippet": "--> 录取快讯丨",
+          "rows": []
+        }
+      ]
+    },
+    "4145014170": {
+      "name": "广西理工职业技术学院",
+      "website": "https://recruit.gxlgxy.edu.cn/index",
+      "hits": [
+        {
+          "url": "https://recruit.gxlgxy.edu.cn/index",
+          "snippet": "试志愿填报工作的通知\",displayTime:1781690400000},{id:803,title:\"广西理工职业技术学院2026年高等职业教育考试招生录取名单公示\",displayTime:1777428000000},{id:795,title:\"广西2026年高等职业教育考试录取阶段常见疑问解答\",displayTime:1776132600000},{id:793,title:\"广西2026年高等职业教育考试招生录取日程表\",displayTime:1776078000000}],projectList:[{id:816,title:\"广西、广东、海南、贵州、河北、河南2026年普招招生计划\",displayTime:m},{id:817,title:\"黑龙江、吉林、湖北、湖南、江西、重庆2026年普招招生计划\",displayTime:m},{id:708,title:\"广",
+          "rows": []
+        }
+      ]
+    },
+    "4132014401": {
+      "name": "徐州生物工程职业技术学院",
+      "website": "https://xz.gov.cn/",
+      "hits": [
+        {
+          "url": "https://xz.gov.cn",
+          "snippet": "我省召开防御台风“沙德尔”视频调度会 0",
+          "rows": []
+        }
+      ]
+    }
+  }
+}

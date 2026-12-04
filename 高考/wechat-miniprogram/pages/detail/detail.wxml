@@ -1,0 +1,129 @@
+<view class="page">
+  <view class="univ-header">
+    <view class="univ-avatar">{{initials}}</view>
+    <view class="univ-info">
+      <text class="univ-name">{{detail.universityName}}</text>
+      <view class="univ-tags" wx:if="{{hasTags}}">
+        <text class="tag" wx:for="{{detail.tags}}" wx:for-item="t" wx:key="*this">{{t}}</text>
+      </view>
+      <text class="univ-level" wx:if="{{detail.level}}">{{detail.level}}</text>
+      <view class="univ-sub" wx:if="{{detail.city || detail.majorCategory}}">
+        <text class="univ-sub-text" wx:if="{{detail.city}}">{{detail.city}}</text>
+        <text class="univ-sub-text" wx:if="{{detail.majorCategory}}">{{detail.majorCategory}}</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="stat-card">
+    <view class="stat-row">
+      <view class="stat-cell">
+        <text class="stat-title">近3年平均位次</text>
+        <text class="stat-value">{{formatRank(detail.avgRank)}}</text>
+      </view>
+      <view class="stat-cell">
+        <text class="stat-title">位次差距</text>
+        <text class="stat-value {{detail.rankPercent > 0 ? 'up' : 'down'}}">
+          {{formatPercent(detail.rankPercent)}}
+        </text>
+      </view>
+    </view>
+    <view class="stat-row">
+      <view class="stat-cell">
+        <text class="stat-title">梯度</text>
+        <text class="stat-value gradient-text" style="color: {{gradientColor.text}}">
+          {{gradientColor.label}}
+        </text>
+      </view>
+      <view class="stat-cell">
+        <text class="stat-title">录取概率</text>
+        <text class="stat-value {{probability >= 70 ? 'safe' : probability >= 40 ? 'warn' : 'danger'}}">
+          {{probability}}%
+        </text>
+      </view>
+    </view>
+  </view>
+
+  <view class="precision-section" wx:if="{{hasPrecision}}">
+    <view class="section-header">
+      <text class="section-title">🎯 精准分析</text>
+    </view>
+    <view class="precision-grid">
+      <view class="precision-item">
+        <text class="precision-item-label">位次匹配度</text>
+        <text class="precision-item-value">{{detail.precision.rankScore}}分</text>
+      </view>
+      <view class="precision-item">
+        <text class="precision-item-label">趋势得分</text>
+        <text class="precision-item-value">{{detail.precision.trendScore}}分</text>
+      </view>
+      <view class="precision-item">
+        <text class="precision-item-label">计划变动</text>
+        <text class="precision-item-value">{{detail.precision.planScore}}分</text>
+      </view>
+      <view class="precision-item">
+        <text class="precision-item-label">综合评分</text>
+        <text class="precision-item-value" style="color: {{detail.precision.composite >= 70 ? '#66bb6a' : detail.precision.composite >= 40 ? '#ffa726' : '#ff6b6b'}}">
+          {{detail.precision.composite}}
+        </text>
+      </view>
+    </view>
+    <view class="precision-result">
+      <text class="precision-result-label">风险评估：</text>
+      <text class="precision-result-value" style="color: {{detail.precision.riskLevel === '低' ? '#66bb6a' : detail.precision.riskLevel === '中' ? '#ffa726' : '#ff6b6b'}}">
+        {{detail.precision.riskLevel}}风险
+      </text>
+      <text class="precision-result-text">{{detail.precision.suggestion}}</text>
+    </view>
+  </view>
+
+  <view class="section">
+    <view class="section-header">
+      <text class="section-title">📅 历年投档线</text>
+    </view>
+    <view class="chart-area">
+      <view class="chart-bar" wx:for="{{detailGroups}}" wx:key="name">
+        <view class="bar-row">
+          <text class="bar-label">{{item.name}}</text>
+          <text class="bar-value">{{item.score}}分</text>
+        </view>
+        <view class="bar-track">
+          <view class="bar-fill" style="width: {{item.percent}}%; background: {{item.color}}"></view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view class="section">
+    <view class="section-header">
+      <text class="section-title">🎓 专业组信息</text>
+    </view>
+    <view class="group-card" wx:for="{{detail.groups}}" wx:key="name">
+      <text class="group-name">{{item.name}}</text>
+      <text class="group-score">{{item.score}}分 · 位次{{formatRank(item.rank)}}</text>
+    </view>
+  </view>
+
+  <view class="section">
+    <view class="section-header">
+      <text class="section-title">📈 趋势分析</text>
+    </view>
+    <view class="trend-body">
+      <view class="trend-row">
+        <text class="trend-label">趋势方向</text>
+        <text class="trend-value {{trend === '上升' ? 'up' : trend === '下降' ? 'down' : ''}}">
+          {{trend || '稳定'}}
+        </text>
+      </view>
+      <view class="trend-row">
+        <text class="trend-label">平均分差</text>
+        <text class="trend-value">{{avgDiff > 0 ? '+' : ''}}{{avgDiff}}分</text>
+      </view>
+      <view class="trend-row">
+        <text class="trend-label">建议</text>
+        <text class="trend-value suggestion" style="color: {{suggestion.color}}">
+          {{suggestion.label}}
+        </text>
+      </view>
+    </view>
+  </view>
+</view>

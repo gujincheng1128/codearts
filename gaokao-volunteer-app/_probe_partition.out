@@ -1,0 +1,26 @@
+库内 浙江·综合 批次分布:
+   '普通类一段'                   4191
+   '普通类二段'                     17
+   '普通类提前批'                     6
+
+== 基线（无过滤）==
+   code=0000 numFound=10000 first=('北京大学', 20)
+
+== 试各过滤参数（逐批次值）==
+   local_batch_name   普通类一段                  code=0000 numFound=10000    first=('北京大学', 20)
+   local_batch_name   普通类二段                  code=0000 numFound=7235     first=('浙江中医药大学', 20)  ★ 分区生效!
+   local_batch_name   普通类提前批                 code=0000 numFound=15       first=('温州医科大学', 15)  ★ 分区生效!
+   batch_name         普通类一段                  code=0000 numFound=10000    first=('北京大学', 20)
+   batch_name         普通类二段                  code=0000 numFound=10000    first=('北京大学', 20)
+   batch_name         普通类提前批                 code=0000 numFound=10000    first=('北京大学', 20)
+   local_batch_id     普通类一段                  code=1074 numFound=None     first=None
+   local_batch_id     普通类二段                  code=1074 numFound=None     first=None
+   local_batch_id     普通类提前批                 code=1074 numFound=None     first=None
+
+== 试学科门类过滤 ==
+   level1_name    工学       code=0000 numFound=10000    first=('北京大学', 20)
+   level1_name    医学       code=0000 numFound=10000    first=('北京大学', 20)
+   level2_name    工学       code=0000 numFound=7057     first=('上海交通大学', 20)  ★ 分区生效!
+   level2_name    医学       code=0000 numFound=1362     first=('清华大学', 20)  ★ 分区生效!
+   level3_name    工学       code=0000 numFound=0        first=(None, 0)
+   level3_name    医学       code=0000 numFound=1298     first=('清华大学', 20)  ★ 分区生效!

@@ -1,0 +1,15 @@
+crawl_jl2026/att\2077913363895115778.pdf 494029
+crawl_jl2026/att\2077913583307546627.pdf 257484
+Traceback (most recent call last):
+  File "<stdin>", line 13, in <module>
+  File "D:\ruanjian\python38\lib\http\client.py", line 468, in read
+    s = self._safe_read(self.length)
+  File "D:\ruanjian\python38\lib\http\client.py", line 609, in _safe_read
+    data = self.fp.read(amt)
+  File "D:\ruanjian\python38\lib\socket.py", line 669, in readinto
+    return self._sock.recv_into(b)
+  File "D:\ruanjian\python38\lib\ssl.py", line 1241, in recv_into
+    return self.read(nbytes, buffer)
+  File "D:\ruanjian\python38\lib\ssl.py", line 1099, in read
+    return self._sslobj.read(len, buffer)
+socket.timeout: The read operation timed out

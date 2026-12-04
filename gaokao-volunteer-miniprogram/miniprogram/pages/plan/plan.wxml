@@ -1,0 +1,116 @@
+<view class="page">
+  <view class="header">
+    <text class="title">冲稳保方案</text>
+    <text class="subtitle">按分数/位次生成冲、稳、保三档院校</text>
+  </view>
+
+  <view class="card">
+    <view class="form">
+      <view class="field">
+        <label>省份</label>
+        <picker mode="selector" range="{{provinces}}" value="{{provinceIdx}}" bindchange="onProvinceChange">
+          <view class="picker-box">{{selectedProvince}}</view>
+        </picker>
+      </view>
+      <view class="field">
+        <label>高考总分</label>
+        <input type="number" value="{{score}}" bindinput="onScoreInput" placeholder="例如 580" />
+      </view>
+      <view class="field">
+        <label>科类</label>
+        <picker mode="selector" range="{{categories}}" value="{{categoryIdx}}" bindchange="onCategoryChange">
+          <view class="picker-box">{{selectedCategory}}</view>
+        </picker>
+      </view>
+      <view class="field">
+        <label>位次（可选）</label>
+        <input type="number" value="{{rank}}" bindinput="onRankInput" placeholder="如不确定可留空" />
+      </view>
+      <checkbox-group bindchange="onPrivateChange">
+        <checkbox value="include_private" checked="{{include_private}}">包含民办院校</checkbox>
+      </checkbox-group>
+      <button class="btn-primary" type="primary" bindtap="onGenerate">生成方案</button>
+    </view>
+  </view>
+
+  <view wx:if="{{result && result.ok}}" class="result-card card">
+    <view class="result-title">
+      方案结果
+      <text class="mode-tag">{{modeLabel(result.mode)}}</text>
+    </view>
+    <view class="tiers">
+      <view class="tier rush">
+        <view class="tier-head">
+          <text class="tier-name">冲</text>
+          <text class="tier-count">{{result.rush.length}} 所</text>
+        </view>
+        <view class="tier-list">
+          <block wx:for="{{result.rush}}" wx:key="*this">
+            <view class="school-card">
+              <view class="school-name">{{item.school}}</view>
+              <view class="school-meta">{{item.city}} · {{item.nature}} {{item.f985?'985':''}}{{item.f211?'211':''}}</view>
+              <view class="school-score">
+                <text class="label">最低分</text><text class="value">{{item.min_score}}</text>
+                <text class="label">位次</text><text class="value">{{item.min_rank ?? '—'}}</text>
+              </view>
+              <view class="school-major">{{item.major}}</view>
+              <view class="school-diff">线差 {{item.diff >= 0 ? '+' : ''}}{{item.diff}} · {{item.probability}}</view>
+            </view>
+          </block>
+        </view>
+      </view>
+      <view class="tier stable">
+        <view class="tier-head">
+          <text class="tier-name">稳</text>
+          <text class="tier-count">{{result.stable.length}} 所</text>
+        </view>
+        <view class="tier-list">
+          <block wx:for="{{result.stable}}" wx:key="*this">
+            <view class="school-card">
+              <view class="school-name">{{item.school}}</view>
+              <view class="school-meta">{{item.city}} · {{item.nature}} {{item.f985?'985':''}}{{item.f211?'211':''}}</view>
+              <view class="school-score">
+                <text class="label">最低分</text><text class="value">{{item.min_score}}</text>
+                <text class="label">位次</text><text class="value">{{item.min_rank ?? '—'}}</text>
+              </view>
+              <view class="school-major">{{item.major}}</view>
+              <view class="school-diff">线差 {{item.diff >= 0 ? '+' : ''}}{{item.diff}} · {{item.probability}}</view>
+            </view>
+          </block>
+        </view>
+      </view>
+      <view class="tier safe">
+        <view class="tier-head">
+          <text class="tier-name">保</text>
+          <text class="tier-count">{{result.safe.length}} 所</text>
+        </view>
+        <view class="tier-list">
+          <block wx:for="{{result.safe}}" wx:key="*this">
+            <view class="school-card">
+              <view class="school-name">{{item.school}}</view>
+              <view class="school-meta">{{item.city}} · {{item.nature}} {{item.f985?'985':''}}{{item.f211?'211':''}}</view>
+              <view class="school-score">
+                <text class="label">最低分</text><text class="value">{{item.min_score}}</text>
+                <text class="label">位次</text><text class="value">{{item.min_rank ?? '—'}}</text>
+              </view>
+              <view class="school-major">{{item.major}}</view>
+              <view class="school-diff">线差 {{item.diff >= 0 ? '+' : ''}}{{item.diff}} · {{item.probability}}</view>
+            </view>
+          </block>
+        </view>
+      </view>
+    </view>
+
+    <view wx:if="{{result.risks && result.risks.length}}" class="risks">
+      <text class="risk-label">⚠ 风险提示</text>
+      <block wx:for="{{result.risks}}" wx:key="*this">{{item}}</block>
+    </view>
+  </view>
+
+  <view wx:if="{{result && !result.ok}}" class="err-card card">
+    <text class="err-label">✖ 生成失败</text>
+    <text class="err-msg">{{result.error || '未知错误'}}</text>
+  </view>
+
+  <view wx:if="{{loading}}" class="loading">计算中...</view>
+</view>

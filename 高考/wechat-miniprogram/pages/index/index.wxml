@@ -1,0 +1,113 @@
+<view class="page">
+  <view class="banner">
+    <view class="banner-icon">G</view>
+    <text class="banner-title">高考志愿填报</text>
+    <text class="banner-subtitle">智能推荐系统 · 黑龙江专用</text>
+  </view>
+
+  <view class="form-card">
+    <view class="form-group">
+      <text class="form-label">高考分数</text>
+      <view class="input-wrapper">
+        <input class="form-input" type="number" maxlength="3"
+          placeholder="输入分数（0-750）" bindinput="onScoreInput" value="{{score}}" />
+        <text class="input-unit">分</text>
+      </view>
+    </view>
+
+    <view class="form-group">
+      <text class="form-label">科类</text>
+      <view class="option-group">
+        <view class="option {{subject === '物理类' ? 'active' : ''}}"
+          bindtap="onSubjectTap" data-subject="物理类">
+          <text class="option-icon">🔬</text>
+          <text>物理类</text>
+        </view>
+        <view class="option {{subject === '历史类' ? 'active' : ''}}"
+          bindtap="onSubjectTap" data-subject="历史类">
+          <text class="option-icon">📚</text>
+          <text>历史类</text>
+        </view>
+      </view>
+    </view>
+
+    <view class="form-group">
+      <text class="form-label">一分一段年份</text>
+      <picker mode="selector" range="{{years}}" bindchange="onYearChange">
+        <view class="picker-display">
+          <text>{{selectedYear}}年</text>
+          <text class="picker-arrow">▼</text>
+        </view>
+      </picker>
+    </view>
+
+    <view class="form-group">
+      <text class="form-label">全省位次（选填）</text>
+      <view class="input-wrapper">
+        <input class="form-input" type="number" maxlength="7"
+          placeholder="输入位次，留空自动估算" bindinput="onRankInput" value="{{rank}}" />
+      </view>
+    </view>
+
+    <view class="form-group">
+      <text class="form-label">风险偏好</text>
+      <view class="risk-options">
+        <view class="risk-item {{riskPreference === item.key ? 'active' : ''}}"
+          wx:for="{{riskPreferences}}" wx:key="key"
+          bindtap="onRiskTap" data-key="{{item.key}}">
+          <view class="risk-radio"></view>
+          <view class="risk-info">
+            <text class="risk-label">{{item.label}}</text>
+            <text class="risk-desc">{{item.desc}}</text>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <view class="form-group">
+      <view class="filter-header">
+        <text class="form-label">筛选条件（选填）</text>
+        <text class="filter-toggle" bindtap="toggleFilters">{{showFilters ? '收起' : '展开'}} ▾</text>
+      </view>
+      <view class="filter-area" wx:if="{{showFilters}}">
+        <view class="filter-row">
+          <text class="filter-label">专业类别</text>
+          <picker mode="selector" range="{{majorCategories}}" range-key="label" bindchange="onMajorCategoryChange">
+            <view class="picker-display filter-picker">
+              <text>{{selectedMajorCategory || '不限'}}</text>
+              <text class="picker-arrow">▼</text>
+            </view>
+          </picker>
+        </view>
+        <view class="filter-row">
+          <text class="filter-label">院校城市</text>
+          <picker mode="selector" range="{{cities}}" range-key="label" bindchange="onCityChange">
+            <view class="picker-display filter-picker">
+              <text>{{selectedCity || '不限'}}</text>
+              <text class="picker-arrow">▼</text>
+            </view>
+          </picker>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view class="mode-card">
+    <view class="mode-row">
+      <view class="mode-info">
+        <text class="mode-label">精准分析模式</text>
+        <text class="mode-desc">逐校计算录取概率，包含趋势与计划变动因素</text>
+      </view>
+      <switch checked="{{precisionMode}}" bindchange="onPrecisionToggle" color="#1a73e8" />
+    </view>
+  </view>
+
+  <button class="submit-btn" bindtap="onSubmit"
+    loading="{{submitting}}" disabled="{{!canSubmit}}">
+    {{submitting ? (precisionMode ? '精准分析中...' : '计算中...') : (precisionMode ? '开始精准分析' : '开始智能推荐')}}
+  </button>
+
+  <view class="footer">
+    <text class="footer-text">基于位次百分比4档梯度推荐算法 v1.1.0</text>
+  </view>
+</view>

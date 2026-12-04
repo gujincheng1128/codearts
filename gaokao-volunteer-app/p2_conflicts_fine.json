@@ -1,0 +1,3948 @@
+[
+ {
+  "cat": "物理类",
+  "name": "北京工业大学耿丹学院",
+  "group_code": "第2组",
+  "batch": "本科批征集",
+  "scores": {
+   "304": [
+    {
+     "src": "hlj_lzk2026_toudang_rank",
+     "batch": "本科批征集",
+     "lbs": null,
+     "sec": 92252
+    }
+   ],
+   "320": [
+    {
+     "src": "hlj_lzk2026_toudang_rank",
+     "batch": "本科批征集",
+     "lbs": null,
+     "sec": 88132
+    }
+   ]
+  }
+ },
+ {
+  "cat": "物理类",
+  "name": "天津传媒学院",
+  "group_code": "第1组",
+  "batch": "本科批征集",
+  "scores": {
+   "373": [
+    {
+     "src": "hlj_lzk2026_toudang_rank",
+     "batch": "本科批征集",
+     "lbs": null,
+     "sec": 72005
+    }
+   ],
+   "313": [
+    {
+     "src": "hlj_lzk2026_toudang_rank",
+     "batch": "本科批征集",
+     "lbs": null,
+     "sec": 89970
+    }
+   ]
+  }
+ },
+ {
+  "cat": "物理类",
+  "name": "天津仁爱学院",
+  "group_code": "第7组",
+  "batch": "本科批征集",
+  "scores": {
+   "356": [
+    {
+     "src": "hlj_lzk2026_toudang_rank",
+     "batch": "本科批征集",
+     "lbs": null,
+     "sec": 77520
+    }
+   ],
+   "331": [
+    {
+     "src": "hlj_lzk2026_toudang_rank",
+     "batch": "本科批征集",
+     "lbs": null,
+     "sec": 85114
+    }
+   ]
+  }
+ },
+ {
+  "cat": "物理类",
+  "name": "天津仁爱学院",
+  "group_code": "第6组",
+  "batch": "本科批征集",
+  "scores": {
+   "345": [
+    {
+     "src": "hlj_lzk2026_toudang_rank",
+     "batch": "本科批征集",
+     "lbs": null,
+     "sec": 80922
+    }
+   ],
+   "337": [
+    {
+     "src": "hlj_lzk2026_toudang_rank",
+     "batch": "本科批征集",
+     "lbs": null,
+     "sec": 83301
+    }
+   ],
+   "340": [
+    {
+     "src": "hlj_lzk2026_toudang_rank",
+     "batch": "本科批征集",
+     "lbs": null,
+     "sec": 82444
+    }
+   ]
+  }
+ },
+ {
+  "cat": "物理类",
+  "name": "天津仁爱学院",
+  "group_code": "第8组",
+  "batch": "本科批征集",
+  "scores": {
+   "367": [
+    {
+     "src": "hlj_lzk2026_toudang_rank",
+     "batch": "本科批征集",
+     "lbs": null,
+     "sec": 73939
+    }
+   ],
+   "304": [
+    {
+     "src": "hlj_lzk2026_toudang_rank",
+     "batch": "本科批征集",
+     "lbs": null,
+     "sec": 92252
+    }
+   ]
+  }
+ },
+ {
+  "cat": "物理类",
+  "name": "天津仁爱学院",
+  "group_code": "第5组",
+  "batch": "本科批征集",
+  "scores": {
+   "366": [
+    {
+     "src": "hlj_lzk2026_toudang_rank",
+     "batch": "本科批征集",
+     "lbs": null,
+     "sec": 74247
+    }
+   ],
+   "308": [
+    {
+     "src": "hlj_lzk2026_toudang_rank",
+     "batch": "本科批征集",
+     "lbs": null,
+     "sec": 91252
+    }
+   ]
+  }
+ },
+ {
+  "cat": "物理类",
+  "name": "天津仁爱学院",
+  "group_code": "第4组",
+  "batch": "本科批征集",
+  "scores": {
+   "300": [
+    {
+     "src": "hlj_lzk2026_toudang_rank",
+     "batch": "本科批征集",
+     "lbs": null,
+     "sec": 93251
+    }
+   ],
+   "302": [
+    {
+     "src": "hlj_lzk2026_toudang_rank",
+     "batch": "本科批征集",
+     "lbs": null,
+     "sec": 92765
+    }
+   ]
+  }
+ },
+ {
+  "cat": "物理类",
+  "name": "河北外国语学院",
+  "group_code": "第2组",
+  "batch": "本科批征集",
+  "scores": {
+   "381": [
+    {
+     "src": "hlj_lzk2026_toudang_rank",
+     "batch": "本科批征集",
+     "lbs": null,
+     "sec": 69266
+    }
+   ],
+   "310": [
+    {
+     "src": "hlj_lzk2026_toudang_rank",
+     "batch": "本科批征集",
+     "lbs": null,
+     "sec": 90716
+    }
+   ]
+  }
+ },
+ {
+  "cat": "物理类",
+  "name": "辽宁对外经贸学院",
+  "group_code": "第3组",
+  "batch": "本科批征集",
+  "scores": {
+   "378": [
+    {
+     "src": "hlj_lzk2026_toudang_rank",
+     "batch": "本科批征集",
+     "lbs": null,
+     "sec": 70285
+    }
+   ],
+   "301": [
+    {
+     "src": "hlj_lzk2026_toudang_rank",
+     "batch": "本科批征集",
+     "lbs": null,
+     "sec": 93023
+    }
+   ],
+   "302": [
+    {
+     "src": "hlj_lzk2026_toudang_rank",
+     "batch": "本科批征集",
+     "lbs": null,
+     "sec": 92765
+    }
+   ]
+  }
+ },
+ {
+  "cat": "物理类",
+  "name": "大连工程学院",
+  "group_code": "第1组",
+  "batch": "本科批征集",
+  "scores": {
+   "373": [
+    {
+     "src": "hlj_lzk2026_toudang_rank",
+     "batch": "本科批征集",
+     "lbs": null,
+     "sec": 72005
+    }
+   ],
+   "317": [
+    {
+     "src": "hlj_lzk2026_toudang_rank",
+     "batch": "本科批征集",
+     "lbs": null,
+     "sec": 88950
+    }
+   ]
+  }
+ },
+ {
+  "cat": "物理类",
+  "name": "大连工程学院",
+  "group_code": "第2组",
+  "batch": "本科批征集",
+  "scores": {
+   "342": [
+    {
+     "src": "hlj_lzk2026_toudang_rank",
+     "batch": "本科批征集",
+     "lbs": null,
+     "sec": 81831
+    }
+   ],
+   "339": [
+    {
+     "src": "hlj_lzk2026_toudang_rank",
+     "batch": "本科批征集",
+     "lbs": null,
+     "sec": 82731
+    }
+   ]
+  }
+ },
+ {
+  "cat": "物理类",
+  "name": "大连工业大学艺术与信息工程学院",
+  "group_code": "第3组",
+  "batch": "本科批征集",
+  "scores": {
+   "300": [
+    {
+     "src": "hlj_lzk2026_toudang_rank",
+     "batch": "本科批征集",
+     "lbs": null,
+     "sec": 93251
+    }
+   ],
+   "335": [
+    {
+     "src": "hlj_lzk2026_toudang_rank",
+     "batch": "本科批征集",
+     "lbs": null,
+     "sec": 83891
+    }
+   ]
+  }
+ },
+ {
+  "cat": "物理类",
+  "name": "沈阳城市建设学院",
+  "group_code": "第3组",
+  "batch": "本科批征集",
+  "scores": {
+   "364": [
+    {
+     "src": "hlj_lzk2026_toudang_rank",
+     "batch": "本科批征集",
+     "lbs": null,
+     "sec": 74873
+    }
+   ],
+   "313": [
+    {
+     "src": "hlj_lzk2026_toudang_rank",
+     "batch": "本科批征集",
+     "lbs": null,
+     "sec": 89970
+    }
+   ]
+  }
+ },
+ {
+  "cat": "物理类",
+  "name": "沈阳城市建设学院",
+  "group_code": "第2组",
+  "batch": "本科批征集",
+  "scores": {
+   "373": [
+    {
+     "src": "hlj_lzk2026_toudang_rank",
+     "batch": "本科批征集",
+     "lbs": null,
+     "sec": 72005
+    }
+   ],
+   "335": [
+    {
+     "src": "hlj_lzk2026_toudang_rank",
+     "batch": "本科批征集",
+     "lbs": null,
+     "sec": 83891
+    }
+   ]
+  }
+ },
+ {
+  "cat": "物理类",
+  "name": "锦州医科大学医疗学院",
+  "group_code": "第1组",
+  "batch": "本科批征集",
+  "scores": {
+   "370": [
+    {
+     "src": "hlj_lzk2026_toudang_rank",
+     "batch": "本科批征集",
+     "lbs": null,
+     "sec": 72962
+    }
+   ],
+   "322": [
+    {
+     "src": "hlj_lzk2026_toudang_rank",
+     "batch": "本科批征集",
+     "lbs": null,
+     "sec": 87596
+    }
+   ]
+  }
+ },
+ {
+  "cat": "物理类",
+  "name": "辽宁师范大学海华学院",
+  "group_code": "第4组",
+  "batch": "本科批征集",
+  "scores": {
+   "342": [
+    {
+     "src": "hlj_lzk2026_toudang_rank",
+     "batch": "本科批征集",
+     "lbs": null,
+     "sec": 81831
+    }
+   ],
+   "326": [
+    {
+     "src": "hlj_lzk2026_toudang_rank",
+     "batch": "本科批征集",
+     "lbs": null,
+     "sec": 86453
+    }
+   ]
+  }
+ },
+ {
+  "cat": "物理类",
+  "name": "辽宁师范大学海华学院",
+  "group_code": "第3组",
+  "batch": "本科批征集",
+  "scores": {
+   "362": [
+    {
+     "src": "hlj_lzk2026_toudang_rank",
+     "batch": "本科批征集",
+     "lbs": null,
+     "sec": 75573
+    }
+   ],
+   "331": [
+    {
+     "src": "hlj_lzk2026_toudang_rank",
+     "batch": "本科批征集",
+     "lbs": null,
+     "sec": 85114
+    }
+   ]
+  }
+ },
+ {
+  "cat": "物理类",
+  "name": "辽宁理工学院",
+  "group_code": "第2组",
+  "batch": "本科批征集",
+  "scores": {
+   "374": [
+    {
+     "src": "hlj_lzk2026_toudang_rank",
+     "batch": "本科批征集",
+     "lbs": null,
+     "sec": 71663
+    }
+   ],
+   "317": [
+    {
+     "src": "hlj_lzk2026_toudang_rank",
+     "batch": "本科批征集",
+     "lbs": null,
+     "sec": 88950
+    }
+   ]
+  }
+ },
+ {
+  "cat": "物理类",
+  "name": "辽宁理工学院",
+  "group_code": "第3组",
+  "batch": "本科批征集",
+  "scores": {
+   "300": [
+    {
+     "src": "hlj_lzk2026_toudang_rank",
+     "batch": "本科批征集",
+     "lbs": null,
+     "sec": 93251
+    }
+   ],
+   "362": [
+    {
+     "src": "hlj_lzk2026_toudang_rank",
+     "batch": "本科批征集",
+     "lbs": null,
+     "sec": 75573
+    }
+   ]
+  }
+ },
+ {
+  "cat": "物理类",
+  "name": "长春光华学院",
+  "group_code": "第2组",
+  "batch": "本科批征集",
+  "scores": {
+   "345": [
+    {
+     "src": "hlj_lzk2026_toudang_rank",
+     "batch": "本科批征集",
+     "lbs": null,
+     "sec": 80922
+    }
+   ],
+   "337": [
+    {
+     "src": "hlj_lzk2026_toudang_rank",
+     "batch": "本科批征集",
+     "lbs": null,
+     "sec": 83301
+    }
+   ]
+  }
+ },
+ {
+  "cat": "物理类",
+  "name": "长春光华学院",
+  "group_code": "第3组",
+  "batch": "本科批征集",
+  "scores": {
+   "372": [
+    {
+     "src": "hlj_lzk2026_toudang_rank",
+     "batch": "本科批征集",
+     "lbs": null,
+     "sec": 72337
+    }
+   ],
+   "335": [
+    {
+     "src": "hlj_lzk2026_toudang_rank",
+     "batch": "本科批征集",
+     "lbs": null,
+     "sec": 83891
+    }
+   ]
+  }
+ },
+ {
+  "cat": "物理类",
+  "name": "长春电子科技学院",
+  "group_code": "第3组",
+  "batch": "本科批征集",
+  "scores": {
+   "350": [
+    {
+     "src": "hlj_lzk2026_toudang_rank",
+     "batch": "本科批征集",
+     "lbs": null,
+     "sec": 79465
+    }
+   ],
+   "309": [
+    {
+     "src": "hlj_lzk2026_toudang_rank",
+     "batch": "本科批征集",
+     "lbs": null,
+     "sec": 90976
+    }
+   ]
+  }
+ },
+ {
+  "cat": "物理类",
+  "name": "长春建筑学院",
+  "group_code": "第2组",
+  "batch": "本科批征集",
+  "scores": {
+   "340": [
+    {
+     "src": "hlj_lzk2026_toudang_rank",
+     "batch": "本科批征集",
+     "lbs": null,
+     "sec": 82444
+    }
+   ],
+   "300": [
+    {
+     "src": "hlj_lzk2026_toudang_rank",
+     "batch": "本科批征集",
+     "lbs": null,
+     "sec": 93251
+    }
+   ],
+   "301": [
+    {
+     "src": "hlj_lzk2026_toudang_rank",
+     "batch": "本科批征集",
+     "lbs": null,
+     "sec": 93023
+    }
+   ]
+  }
+ },
+ {
+  "cat": "物理类",
+  "name": "吉林动画学院",
+  "group_code": "第2组",
+  "batch": "本科批征集",
+  "scores": {
+   "344": [
+    {
+     "src": "hlj_lzk2026_toudang_rank",
+     "batch": "本科批征集",
+     "lbs": null,
+     "sec": 81220
+    }
+   ],
+   "351": [
+    {
+     "src": "hlj_lzk2026_toudang_rank",
+     "batch": "本科批征集",
+     "lbs": null,
+     "sec": 79161
+    }
+   ]
+  }
+ },
+ {
+  "cat": "物理类",
+  "name": "长春人文学院",
+  "group_code": "第2组",
+  "batch": "本科批征集",
+  "scores": {
+   "349": [
+    {
+     "src": "hlj_lzk2026_toudang_rank",
+     "batch": "本科批征集",
+     "lbs": null,
+     "sec": 79763
+    }
+   ],
+   "311": [
+    {
+     "src": "hlj_lzk2026_toudang_rank",
+     "batch": "本科批征集",
+     "lbs": null,
+     "sec": 90470
+    }
+   ]
+  }
+ },
+ {
+  "cat": "物理类",
+  "name": "长春人文学院",
+  "group_code": "第3组",
+  "batch": "本科批征集",
+  "scores": {
+   "367": [
+    {
+     "src": "hlj_lzk2026_toudang_rank",
+     "batch": "本科批征集",
+     "lbs": null,
+     "sec": 73939
+    }
+   ],
+   "316": [
+    {
+     "src": "hlj_lzk2026_toudang_rank",
+     "batch": "本科批征集",
+     "lbs": null,
+     "sec": 89212
+    }
+   ]
+  }
+ },
+ {
+  "cat": "物理类",
+  "name": "哈尔滨金融学院",
+  "group_code": "第2组",
+  "batch": "本科批",
+  "scores": {
+   "422": [
+    {
+     "src": "hlj_lzk2026_toudang_rank",
+     "batch": "本科批",
+     "lbs": null,
+     "sec": 54930
+    }
+   ],
+   "401": [
+    {
+     "src": "hlj_lzk2026_toudang_rank",
+     "batch": "本科批",
+     "lbs": null,
+     "sec": 62364
+    }
+   ]
+  }
+ },
+ {
+  "cat": "物理类",
+  "name": "哈尔滨金融学院",
+  "group_code": "第3组",
+  "batch": "本科批",
+  "scores": {
+   "415": [
+    {
+     "src": "hlj_lzk2026_toudang_rank",
+     "batch": "本科批",
+     "lbs": null,
+     "sec": 57389
+    }
+   ],
+   "380": [
+    {
+     "src": "hlj_lzk2026_toudang_rank",
+     "batch": "本科批",
+     "lbs": null,
+     "sec": 69631
+    }
+   ]
+  }
+ },
+ {
+  "cat": "物理类",
+  "name": "哈尔滨金融学院",
+  "group_code": "第4组",
+  "batch": "本科批",
+  "scores": {
+   "445": [
+    {
+     "src": "hlj_lzk2026_toudang_rank",
+     "batch": "本科批",
+     "lbs": null,
+     "sec": 47016
+    }
+   ],
+   "431": [
+    {
+     "src": "hlj_lzk2026_toudang_rank",
+     "batch": "本科批",
+     "lbs": null,
+     "sec": 51824
+    }
+   ]
+  }
+ },
+ {
+  "cat": "物理类",
+  "name": "齐齐哈尔医学院",
+  "group_code": "第3组",
+  "batch": "本科批",
+  "scores": {
+   "430": [
+    {
+     "src": "hlj_lzk2026_toudang_rank",
+     "batch": "本科批",
+     "lbs": null,
+     "sec": 52152
+    }
+   ],
+   "379": [
+    {
+     "src": "hlj_lzk2026_toudang_rank",
+     "batch": "本科批",
+     "lbs": null,
+     "sec": 69944
+    }
+   ]
+  }
+ },
+ {
+  "cat": "物理类",
+  "name": "齐齐哈尔医学院",
+  "group_code": "第4组",
+  "batch": "本科批",
+  "scores": {
+   "497": [
+    {
+     "src": "hlj_lzk2026_toudang_rank",
+     "batch": "本科批",
+     "lbs": null,
+     "sec": 30263
+    }
+   ],
+   "377": [
+    {
+     "src": "hlj_lzk2026_toudang_rank",
+     "batch": "本科批",
+     "lbs": null,
+     "sec": 70648
+    }
+   ]
+  }
+ },
+ {
+  "cat": "物理类",
+  "name": "黑龙江东方学院",
+  "group_code": "第9组",
+  "batch": "本科批征集",
+  "scores": {
+   "340": [
+    {
+     "src": "hlj_lzk2026_toudang_rank",
+     "batch": "本科批征集",
+     "lbs": null,
+     "sec": 82444
+    }
+   ],
+   "335": [
+    {
+     "src": "hlj_lzk2026_toudang_rank",
+     "batch": "本科批征集",
+     "lbs": null,
+     "sec": 83891
+    }
+   ]
+  }
+ },
+ {
+  "cat": "物理类",
+  "name": "哈尔滨信息工程学院",
+  "group_code": "第3组",
+  "batch": "本科批征集",
+  "scores": {
+   "357": [
+    {
+     "src": "hlj_lzk2026_toudang_rank",
+     "batch": "本科批征集",
+     "lbs": null,
+     "sec": 77181
+    }
+   ],
+   "300": [
+    {
+     "src": "hlj_lzk2026_toudang_rank",
+     "batch": "本科批征集",
+     "lbs": null,
+     "sec": 93251
+    }
+   ],
+   "301": [
+    {
+     "src": "hlj_lzk2026_toudang_rank",
+     "batch": "本科批征集",
+     "lbs": null,
+     "sec": 93023
+    }
+   ]
+  }
+ },
+ {
+  "cat": "物理类",
+  "name": "哈尔滨信息工程学院",
+  "group_code": "第5组",
+  "batch": "本科批征集",
+  "scores": {
+   "343": [
+    {
+     "src": "hlj_lzk2026_toudang_rank",
+     "batch": "本科批征集",
+     "lbs": null,
+     "sec": 81545
+    }
+   ],
+   "302": [
+    {
+     "src": "hlj_lzk2026_toudang_rank",
+     "batch": "本科批征集",
+     "lbs": null,
+     "sec": 92765
+    }
+   ]
+  }
+ },
+ {
+  "cat": "物理类",
+  "name": "黑龙江工程学院",
+  "group_code": "第2组",
+  "batch": "本科批",
+  "scores": {
+   "408": [
+    {
+     "src": "hlj_lzk2026_toudang_rank",
+     "batch": "本科批",
+     "lbs": null,
+     "sec": 59918
+    }
+   ],
+   "366": [
+    {
+     "src": "hlj_lzk2026_toudang_rank",
+     "batch": "本科批",
+     "lbs": null,
+     "sec": 74247
+    }
+   ]
+  }
+ },
+ {
+  "cat": "物理类",
+  "name": "齐齐哈尔工程学院",
+  "group_code": "第3组",
+  "batch": "本科批征集",
+  "scores": {
+   "378": [
+    {
+     "src": "hlj_lzk2026_toudang_rank",
+     "batch": "本科批征集",
+     "lbs": null,
+     "sec": 70285
+    }
+   ],
+   "305": [
+    {
+     "src": "hlj_lzk2026_toudang_rank",
+     "batch": "本科批征集",
+     "lbs": null,
+     "sec": 91977
+    }
+   ],
+   "339": [
+    {
+     "src": "hlj_lzk2026_toudang_rank",
+     "batch": "本科批征集",
+     "lbs": null,
+     "sec": 82731
+    }
+   ]
+  }
+ },
+ {
+  "cat": "物理类",
+  "name": "齐齐哈尔工程学院",
+  "group_code": "第6组",
+  "batch": "本科批征集",
+  "scores": {
+   "351": [
+    {
+     "src": "hlj_lzk2026_toudang_rank",
+     "batch": "本科批征集",
+     "lbs": null,
+     "sec": 79161
+    }
+   ],
+   "331": [
+    {
+     "src": "hlj_lzk2026_toudang_rank",
+     "batch": "本科批征集",
+     "lbs": null,
+     "sec": 85114
+    }
+   ]
+  }
+ },
+ {
+  "cat": "物理类",
+  "name": "齐齐哈尔工程学院",
+  "group_code": "第7组",
+  "batch": "本科批征集",
+  "scores": {
+   "341": [
+    {
+     "src": "hlj_lzk2026_toudang_rank",
+     "batch": "本科批征集",
+     "lbs": null,
+     "sec": 82159
+    }
+   ],
+   "300": [
+    {
+     "src": "hlj_lzk2026_toudang_rank",
+     "batch": "本科批征集",
+     "lbs": null,
+     "sec": 93251
+    },
+    {
+     "src": "hlj_lzk2026_toudang_rank",
+     "batch": "本科批征集",
+     "lbs": null,
+     "sec": 93251
+    }
+   ]
+  }
+ },
+ {
+  "cat": "物理类",
+  "name": "齐齐哈尔工程学院",
+  "group_code": "第4组",
+  "batch": "本科批征集",
+  "scores": {
+   "375": [
+    {
+     "src": "hlj_lzk2026_toudang_rank",
+     "batch": "本科批征集",
+     "lbs": null,
+     "sec": 71334
+    }
+   ],
+   "300": [
+    {
+     "src": "hlj_lzk2026_toudang_rank",
+     "batch": "本科批征集",
+     "lbs": null,
+     "sec": 93251
+    }
+   ],
+   "309": [
+    {
+     "src": "hlj_lzk2026_toudang_rank",
+     "batch": "本科批征集",
+     "lbs": null,
+     "sec": 90976
+    }
+   ]
+  }
+ },
+ {
+  "cat": "物理类",
+  "name": "齐齐哈尔工程学院",
+  "group_code": "第5组",
+  "batch": "本科批征集",
+  "scores": {
+   "302": [
+    {
+     "src": "hlj_lzk2026_toudang_rank",
+     "batch": "本科批征集",
+     "lbs": null,
+     "sec": 92765
+    }
+   ],
+   "300": [
+    {
+     "src": "hlj_lzk2026_toudang_rank",
+     "batch": "本科批征集",
+     "lbs": null,
+     "sec": 93251
+    }
+   ]
+  }
+ },
+ {
+  "cat": "物理类",
+  "name": "黑龙江外国语学院",
+  "group_code": "第10组",
+  "batch": "本科批征集",
+  "scores": {
+   "350": [
+    {
+     "src": "hlj_lzk2026_toudang_rank",
+     "batch": "本科批征集",
+     "lbs": null,
+     "sec": 79465
+    }
+   ],
+   "300": [
+    {
+     "src": "hlj_lzk2026_toudang_rank",
+     "batch": "本科批征集",
+     "lbs": null,
+     "sec": 93251
+    }
+   ],
+   "303": [
+    {
+     "src": "hlj_lzk2026_toudang_rank",
+     "batch": "本科批征集",
+     "lbs": null,
+     "sec": 92501
+    }
+   ]
+  }
+ },
+ {
+  "cat": "物理类",
+  "name": "黑龙江外国语学院",
+  "group_code": "第6组",
+  "batch": "本科批征集",
+  "scores": {
+   "344": [
+    {
+     "src": "hlj_lzk2026_toudang_rank",
+     "batch": "本科批征集",
+     "lbs": null,
+     "sec": 81220
+    }
+   ],
+   "319": [
+    {
+     "src": "hlj_lzk2026_toudang_rank",
+     "batch": "本科批征集",
+     "lbs": null,
+     "sec": 88405
+    }
+   ]
+  }
+ },
+ {
+  "cat": "物理类",
+  "name": "黑龙江外国语学院",
+  "group_code": "第7组",
+  "batch": "本科批征集",
+  "scores": {
+   "356": [
+    {
+     "src": "hlj_lzk2026_toudang_rank",
+     "batch": "本科批征集",
+     "lbs": null,
+     "sec": 77520
+    }
+   ],
+   "316": [
+    {
+     "src": "hlj_lzk2026_toudang_rank",
+     "batch": "本科批征集",
+     "lbs": null,
+     "sec": 89212
+    }
+   ]
+  }
+ },
+ {
+  "cat": "物理类",
+  "name": "黑龙江外国语学院",
+  "group_code": "第8组",
+  "batch": "本科批征集",
+  "scores": {
+   "342": [
+    {
+     "src": "hlj_lzk2026_toudang_rank",
+     "batch": "本科批征集",
+     "lbs": null,
+     "sec": 81831
+    }
+   ],
+   "307": [
+    {
+     "src": "hlj_lzk2026_toudang_rank",
+     "batch": "本科批征集",
+     "lbs": null,
+     "sec": 91494
+    }
+   ]
+  }
+ },
+ {
+  "cat": "物理类",
+  "name": "黑龙江外国语学院",
+  "group_code": "第11组",
+  "batch": "本科批征集",
+  "scores": {
+   "383": [
+    {
+     "src": "hlj_lzk2026_toudang_rank",
+     "batch": "本科批征集",
+     "lbs": null,
+     "sec": 68601
+    }
+   ],
+   "300": [
+    {
+     "src": "hlj_lzk2026_toudang_rank",
+     "batch": "本科批征集",
+     "lbs": null,
+     "sec": 93251
+    },
+    {
+     "src": "hlj_lzk2026_toudang_rank",
+     "batch": "本科批征集",
+     "lbs": null,
+     "sec": 93251
+    }
+   ]
+  }
+ },
+ {
+  "cat": "物理类",
+  "name": "黑龙江财经学院",
+  "group_code": "第5组",
+  "batch": "本科批征集",
+  "scores": {
+   "352": [
+    {
+     "src": "hlj_lzk2026_toudang_rank",
+     "batch": "本科批征集",
+     "lbs": null,
+     "sec": 78820
+    }
+   ],
+   "326": [
+    {
+     "src": "hlj_lzk2026_toudang_rank",
+     "batch": "本科批征集",
+     "lbs": null,
+     "sec": 86453
+    }
+   ]
+  }
+ },
+ {
+  "cat": "物理类",
+  "name": "哈尔滨石油学院",
+  "group_code": "第2组",
+  "batch": "本科批征集",
+  "scores": {
+   "351": [
+    {
+     "src": "hlj_lzk2026_toudang_rank",
+     "batch": "本科批征集",
+     "lbs": null,
+     "sec": 79161
+    }
+   ],
+   "332": [
+    {
+     "src": "hlj_lzk2026_toudang_rank",
+     "batch": "本科批征集",
+     "lbs": null,
+     "sec": 84798
+    }
+   ]
+  }
+ },
+ {
+  "cat": "物理类",
+  "name": "哈尔滨石油学院",
+  "group_code": "第4组",
+  "batch": "本科批征集",
+  "scores": {
+   "343": [
+    {
+     "src": "hlj_lzk2026_toudang_rank",
+     "batch": "本科批征集",
+     "lbs": null,
+     "sec": 81545
+    }
+   ],
+   "322": [
+    {
+     "src": "hlj_lzk2026_toudang_rank",
+     "batch": "本科批征集",
+     "lbs": null,
+     "sec": 87596
+    }
+   ]
+  }
+ },
+ {
+  "cat": "物理类",
+  "name": "哈尔滨石油学院",
+  "group_code": "第3组",
+  "batch": "本科批征集",
+  "scores": {
+   "340": [
+    {
+     "src": "hlj_lzk2026_toudang_rank",
+     "batch": "本科批征集",
+     "lbs": null,
+     "sec": 82444
+    }
+   ],
+   "316": [
+    {
+     "src": "hlj_lzk2026_toudang_rank",
+     "batch": "本科批征集",
+     "lbs": null,
+     "sec": 89212
+    }
+   ],
+   "300": [
+    {
+     "src": "hlj_lzk2026_toudang_rank",
+     "batch": "本科批征集",
+     "lbs": null,
+     "sec": 93251
+    }
+   ]
+  }
+ },
+ {
+  "cat": "物理类",
+  "name": "哈尔滨石油学院",
+  "group_code": "第5组",
+  "batch": "本科批征集",
+  "scores": {
+   "344": [
+    {
+     "src": "hlj_lzk2026_toudang_rank",
+     "batch": "本科批征集",
+     "lbs": null,
+     "sec": 81220
+    }
+   ],
+   "319": [
+    {
+     "src": "hlj_lzk2026_toudang_rank",
+     "batch": "本科批征集",
+     "lbs": null,
+     "sec": 88405
+    }
+   ]
+  }
+ },
+ {
+  "cat": "物理类",
+  "name": "黑龙江工商学院",
+  "group_code": "第2组",
+  "batch": "本科批征集",
+  "scores": {
+   "341": [
+    {
+     "src": "hlj_lzk2026_toudang_rank",
+     "batch": "本科批征集",
+     "lbs": null,
+     "sec": 82159
+    }
+   ],
+   "300": [
+    {
+     "src": "hlj_lzk2026_toudang_rank",
+     "batch": "本科批征集",
+     "lbs": null,
+     "sec": 93251
+    },
+    {
+     "src": "hlj_lzk2026_toudang_rank",
+     "batch": "本科批征集",
+     "lbs": null,
+     "sec": 93251
+    }
+   ]
+  }
+ },
+ {
+  "cat": "物理类",
+  "name": "黑龙江工商学院",
+  "group_code": "第3组",
+  "batch": "本科批征集",
+  "scores": {
+   "367": [
+    {
+     "src": "hlj_lzk2026_toudang_rank",
+     "batch": "本科批征集",
+     "lbs": null,
+     "sec": 73939
+    }
+   ],
+   "300": [
+    {
+     "src": "hlj_lzk2026_toudang_rank",
+     "batch": "本科批征集",
+     "lbs": null,
+     "sec": 93251
+    },
+    {
+     "src": "hlj_lzk2026_toudang_rank",
+     "batch": "本科批征集",
+     "lbs": null,
+     "sec": 93251
+    }
+   ]
+  }
+ },
+ {
+  "cat": "物理类",
+  "name": "哈尔滨远东理工学院",
+  "group_code": "第9组",
+  "batch": "本科批征集",
+  "scores": {
+   "346": [
+    {
+     "src": "hlj_lzk2026_toudang_rank",
+     "batch": "本科批征集",
+     "lbs": null,
+     "sec": 80638
+    }
+   ],
+   "310": [
+    {
+     "src": "hlj_lzk2026_toudang_rank",
+     "batch": "本科批征集",
+     "lbs": null,
+     "sec": 90716
+    }
+   ]
+  }
+ },
+ {
+  "cat": "物理类",
+  "name": "哈尔滨远东理工学院",
+  "group_code": "第10组",
+  "batch": "本科批征集",
+  "scores": {
+   "349": [
+    {
+     "src": "hlj_lzk2026_toudang_rank",
+     "batch": "本科批征集",
+     "lbs": null,
+     "sec": 79763
+    }
+   ],
+   "307": [
+    {
+     "src": "hlj_lzk2026_toudang_rank",
+     "batch": "本科批征集",
+     "lbs": null,
+     "sec": 91494
+    }
+   ]
+  }
+ },
+ {
+  "cat": "物理类",
+  "name": "哈尔滨远东理工学院",
+  "group_code": "第7组",
+  "batch": "本科批征集",
+  "scores": {
+   "364": [
+    {
+     "src": "hlj_lzk2026_toudang_rank",
+     "batch": "本科批征集",
+     "lbs": null,
+     "sec": 74873
+    }
+   ],
+   "313": [
+    {
+     "src": "hlj_lzk2026_toudang_rank",
+     "batch": "本科批征集",
+     "lbs": null,
+     "sec": 89970
+    }
+   ]
+  }
+ },
+ {
+  "cat": "物理类",
+  "name": "哈尔滨远东理工学院",
+  "group_code": "第5组",
+  "batch": "本科批征集",
+  "scores": {
+   "342": [
+    {
+     "src": "hlj_lzk2026_toudang_rank",
+     "batch": "本科批征集",
+     "lbs": null,
+     "sec": 81831
+    }
+   ],
+   "316": [
+    {
+     "src": "hlj_lzk2026_toudang_rank",
+     "batch": "本科批征集",
+     "lbs": null,
+     "sec": 89212
+    }
+   ]
+  }
+ },
+ {
+  "cat": "物理类",
+  "name": "哈尔滨远东理工学院",
+  "group_code": "第4组",
+  "batch": "本科批征集",
+  "scores": {
+   "368": [
+    {
+     "src": "hlj_lzk2026_toudang_rank",
+     "batch": "本科批征集",
+     "lbs": null,
+     "sec": 73608
+    }
+   ],
+   "316": [
+    {
+     "src": "hlj_lzk2026_toudang_rank",
+     "batch": "本科批征集",
+     "lbs": null,
+     "sec": 89212
+    }
+   ]
+  }
+ },
+ {
+  "cat": "物理类",
+  "name": "哈尔滨剑桥学院",
+  "group_code": "第3组",
+  "batch": "本科批征集",
+  "scores": {
+   "362": [
+    {
+     "src": "hlj_lzk2026_toudang_rank",
+     "batch": "本科批征集",
+     "lbs": null,
+     "sec": 75573
+    }
+   ],
+   "303": [
+    {
+     "src": "hlj_lzk2026_toudang_rank",
+     "batch": "本科批征集",
+     "lbs": null,
+     "sec": 92501
+    }
+   ],
+   "301": [
+    {
+     "src": "hlj_lzk2026_toudang_rank",
+     "batch": "本科批征集",
+     "lbs": null,
+     "sec": 93023
+    }
+   ]
+  }
+ },
+ {
+  "cat": "物理类",
+  "name": "哈尔滨剑桥学院",
+  "group_code": "第2组",
+  "batch": "本科批征集",
+  "scores": {
+   "349": [
+    {
+     "src": "hlj_lzk2026_toudang_rank",
+     "batch": "本科批征集",
+     "lbs": null,
+     "sec": 79763
+    }
+   ],
+   "300": [
+    {
+     "src": "hlj_lzk2026_toudang_rank",
+     "batch": "本科批征集",
+     "lbs": null,
+     "sec": 93251
+    },
+    {
+     "src": "hlj_lzk2026_toudang_rank",
+     "batch": "本科批征集",
+     "lbs": null,
+     "sec": 93251
+    }
+   ]
+  }
+ },
+ {
+  "cat": "物理类",
+  "name": "黑龙江工程学院昆仑旅游学院",
+  "group_code": "第2组",
+  "batch": "本科批征集",
+  "scores": {
+   "359": [
+    {
+     "src": "hlj_lzk2026_toudang_rank",
+     "batch": "本科批征集",
+     "lbs": null,
+     "sec": 76547
+    }
+   ],
+   "302": [
+    {
+     "src": "hlj_lzk2026_toudang_rank",
+     "batch": "本科批征集",
+     "lbs": null,
+     "sec": 92765
+    }
+   ],
+   "313": [
+    {
+     "src": "hlj_lzk2026_toudang_rank",
+     "batch": "本科批征集",
+     "lbs": null,
+     "sec": 89970
+    }
+   ]
+  }
+ },
+ {
+  "cat": "物理类",
+  "name": "黑龙江工程学院昆仑旅游学院",
+  "group_code": "第3组",
+  "batch": "本科批征集",
+  "scores": {
+   "370": [
+    {
+     "src": "hlj_lzk2026_toudang_rank",
+     "batch": "本科批征集",
+     "lbs": null,
+     "sec": 72962
+    }
+   ],
+   "305": [
+    {
+     "src": "hlj_lzk2026_toudang_rank",
+     "batch": "本科批征集",
+     "lbs": null,
+     "sec": 91977
+    }
+   ],
+   "304": [
+    {
+     "src": "hlj_lzk2026_toudang_rank",
+     "batch": "本科批征集",
+     "lbs": null,
+     "sec": 92252
+    }
+   ]
+  }
+ },
+ {
+  "cat": "物理类",
+  "name": "哈尔滨广厦学院",
+  "group_code": "第2组",
+  "batch": "本科批征集",
+  "scores": {
+   "344": [
+    {
+     "src": "hlj_lzk2026_toudang_rank",
+     "batch": "本科批征集",
+     "lbs": null,
+     "sec": 81220
+    }
+   ],
+   "327": [
+    {
+     "src": "hlj_lzk2026_toudang_rank",
+     "batch": "本科批征集",
+     "lbs": null,
+     "sec": 86181
+    }
+   ],
+   "339": [
+    {
+     "src": "hlj_lzk2026_toudang_rank",
+     "batch": "本科批征集",
+     "lbs": null,
+     "sec": 82731
+    }
+   ]
+  }
+ },
+ {
+  "cat": "物理类",
+  "name": "哈尔滨广厦学院",
+  "group_code": "第3组",
+  "batch": "本科批征集",
+  "scores": {
+   "341": [
+    {
+     "src": "hlj_lzk2026_toudang_rank",
+     "batch": "本科批征集",
+     "lbs": null,
+     "sec": 82159
+    }
+   ],
+   "328": [
+    {
+     "src": "hlj_lzk2026_toudang_rank",
+     "batch": "本科批征集",
+     "lbs": null,
+     "sec": 85898
+    }
+   ],
+   "348": [
+    {
+     "src": "hlj_lzk2026_toudang_rank",
+     "batch": "本科批征集",
+     "lbs": null,
+     "sec": 80048
+    }
+   ]
+  }
+ },
+ {
+  "cat": "物理类",
+  "name": "上海外国语大学贤达经济人文学院",
+  "group_code": "第2组",
+  "batch": "本科批征集",
+  "scores": {
+   "301": [
+    {
+     "src": "hlj_lzk2026_toudang_rank",
+     "batch": "本科批征集",
+     "lbs": null,
+     "sec": 93023
+    }
+   ],
+   "304": [
+    {
+     "src": "hlj_lzk2026_toudang_rank",
+     "batch": "本科批征集",
+     "lbs": null,
+     "sec": 92252
+    }
+   ]
+  }
+ },
+ {
+  "cat": "物理类",
+  "name": "浙江越秀外国语学院",
+  "group_code": "第2组",
+  "batch": "本科批征集",
+  "scores": {
+   "327": [
+    {
+     "src": "hlj_lzk2026_toudang_rank",
+     "batch": "本科批征集",
+     "lbs": null,
+     "sec": 86181
+    }
+   ],
+   "321": [
+    {
+     "src": "hlj_lzk2026_toudang_rank",
+     "batch": "本科批征集",
+     "lbs": null,
+     "sec": 87868
+    }
+   ]
+  }
+ },
+ {
+  "cat": "物理类",
+  "name": "合肥城市学院",
+  "group_code": "第2组",
+  "batch": "本科批征集",
+  "scores": {
+   "373": [
+    {
+     "src": "hlj_lzk2026_toudang_rank",
+     "batch": "本科批征集",
+     "lbs": null,
+     "sec": 72005
+    }
+   ],
+   "313": [
+    {
+     "src": "hlj_lzk2026_toudang_rank",
+     "batch": "本科批征集",
+     "lbs": null,
+     "sec": 89970
+    }
+   ]
+  }
+ },
+ {
+  "cat": "物理类",
+  "name": "厦门华厦学院",
+  "group_code": "第2组",
+  "batch": "本科批征集",
+  "scores": {
+   "344": [
+    {
+     "src": "hlj_lzk2026_toudang_rank",
+     "batch": "本科批征集",
+     "lbs": null,
+     "sec": 81220
+    }
+   ],
+   "313": [
+    {
+     "src": "hlj_lzk2026_toudang_rank",
+     "batch": "本科批征集",
+     "lbs": null,
+     "sec": 89970
+    }
+   ]
+  }
+ },
+ {
+  "cat": "物理类",
+  "name": "厦门工学院",
+  "group_code": "第2组",
+  "batch": "本科批征集",
+  "scores": {
+   "302": [
+    {
+     "src": "hlj_lzk2026_toudang_rank",
+     "batch": "本科批征集",
+     "lbs": null,
+     "sec": 92765
+    }
+   ],
+   "312": [
+    {
+     "src": "hlj_lzk2026_toudang_rank",
+     "batch": "本科批征集",
+     "lbs": null,
+     "sec": 90211
+    }
+   ]
+  }
+ },
+ {
+  "cat": "物理类",
+  "name": "泉州信息工程学院",
+  "group_code": "第3组",
+  "batch": "本科批征集",
+  "scores": {
+   "359": [
+    {
+     "src": "hlj_lzk2026_toudang_rank",
+     "batch": "本科批征集",
+     "lbs": null,
+     "sec": 76547
+    }
+   ],
+   "310": [
+    {
+     "src": "hlj_lzk2026_toudang_rank",
+     "batch": "本科批征集",
+     "lbs": null,
+     "sec": 90716
+    }
+   ]
+  }
+ },
+ {
+  "cat": "物理类",
+  "name": "南昌交通学院",
+  "group_code": "第3组",
+  "batch": "本科批征集",
+  "scores": {
+   "362": [
+    {
+     "src": "hlj_lzk2026_toudang_rank",
+     "batch": "本科批征集",
+     "lbs": null,
+     "sec": 75573
+    }
+   ],
+   "322": [
+    {
+     "src": "hlj_lzk2026_toudang_rank",
+     "batch": "本科批征集",
+     "lbs": null,
+     "sec": 87596
+    }
+   ]
+  }
+ },
+ {
+  "cat": "物理类",
+  "name": "武汉工程大学邮电与信息工程学院",
+  "group_code": "第1组",
+  "batch": "本科批征集",
+  "scores": {
+   "349": [
+    {
+     "src": "hlj_lzk2026_toudang_rank",
+     "batch": "本科批征集",
+     "lbs": null,
+     "sec": 79763
+    }
+   ],
+   "344": [
+    {
+     "src": "hlj_lzk2026_toudang_rank",
+     "batch": "本科批征集",
+     "lbs": null,
+     "sec": 81220
+    }
+   ]
+  }
+ },
+ {
+  "cat": "物理类",
+  "name": "湖南涉外经济学院",
+  "group_code": "第2组",
+  "batch": "本科批征集",
+  "scores": {
+   "302": [
+    {
+     "src": "hlj_lzk2026_toudang_rank",
+     "batch": "本科批征集",
+     "lbs": null,
+     "sec": 92765
+    }
+   ],
+   "325": [
+    {
+     "src": "hlj_lzk2026_toudang_rank",
+     "batch": "本科批征集",
+     "lbs": null,
+     "sec": 86755
+    }
+   ]
+  }
+ },
+ {
+  "cat": "物理类",
+  "name": "广州商学院",
+  "group_code": "第2组",
+  "batch": "本科批征集",
+  "scores": {
+   "361": [
+    {
+     "src": "hlj_lzk2026_toudang_rank",
+     "batch": "本科批征集",
+     "lbs": null,
+     "sec": 75903
+    }
+   ],
+   "319": [
+    {
+     "src": "hlj_lzk2026_toudang_rank",
+     "batch": "本科批征集",
+     "lbs": null,
+     "sec": 88405
+    }
+   ]
+  }
+ },
+ {
+  "cat": "物理类",
+  "name": "广东理工学院",
+  "group_code": "第2组",
+  "batch": "本科批征集",
+  "scores": {
+   "397": [
+    {
+     "src": "hlj_lzk2026_toudang_rank",
+     "batch": "本科批征集",
+     "lbs": null,
+     "sec": 63704
+    }
+   ],
+   "316": [
+    {
+     "src": "hlj_lzk2026_toudang_rank",
+     "batch": "本科批征集",
+     "lbs": null,
+     "sec": 89212
+    }
+   ]
+  }
+ },
+ {
+  "cat": "物理类",
+  "name": "桂林旅游学院",
+  "group_code": "第6组",
+  "batch": "本科批征集",
+  "scores": {
+   "356": [
+    {
+     "src": "hlj_lzk2026_toudang_rank",
+     "batch": "本科批征集",
+     "lbs": null,
+     "sec": 77520
+    }
+   ],
+   "334": [
+    {
+     "src": "hlj_lzk2026_toudang_rank",
+     "batch": "本科批征集",
+     "lbs": null,
+     "sec": 84172
+    }
+   ]
+  }
+ },
+ {
+  "cat": "物理类",
+  "name": "桂林信息科技学院",
+  "group_code": "第2组",
+  "batch": "本科批征集",
+  "scores": {
+   "373": [
+    {
+     "src": "hlj_lzk2026_toudang_rank",
+     "batch": "本科批征集",
+     "lbs": null,
+     "sec": 72005
+    }
+   ],
+   "301": [
+    {
+     "src": "hlj_lzk2026_toudang_rank",
+     "batch": "本科批征集",
+     "lbs": null,
+     "sec": 93023
+    }
+   ],
+   "307": [
+    {
+     "src": "hlj_lzk2026_toudang_rank",
+     "batch": "本科批征集",
+     "lbs": null,
+     "sec": 91494
+    }
+   ]
+  }
+ },
+ {
+  "cat": "物理类",
+  "name": "广西外国语学院",
+  "group_code": "第2组",
+  "batch": "本科批征集",
+  "scores": {
+   "316": [
+    {
+     "src": "hlj_lzk2026_toudang_rank",
+     "batch": "本科批征集",
+     "lbs": null,
+     "sec": 89212
+    }
+   ],
+   "335": [
+    {
+     "src": "hlj_lzk2026_toudang_rank",
+     "batch": "本科批征集",
+     "lbs": null,
+     "sec": 83891
+    }
+   ]
+  }
+ },
+ {
+  "cat": "物理类",
+  "name": "昆明学院",
+  "group_code": "第4组",
+  "batch": "本科批征集",
+  "scores": {
+   "341": [
+    {
+     "src": "hlj_lzk2026_toudang_rank",
+     "batch": "本科批征集",
+     "lbs": null,
+     "sec": 82159
+    }
+   ],
+   "378": [
+    {
+     "src": "hlj_lzk2026_toudang_rank",
+     "batch": "本科批征集",
+     "lbs": null,
+     "sec": 70285
+    }
+   ]
+  }
+ },
+ {
+  "cat": "物理类",
+  "name": "丽江文化旅游学院",
+  "group_code": "第3组",
+  "batch": "本科批征集",
+  "scores": {
+   "344": [
+    {
+     "src": "hlj_lzk2026_toudang_rank",
+     "batch": "本科批征集",
+     "lbs": null,
+     "sec": 81220
+    }
+   ],
+   "300": [
+    {
+     "src": "hlj_lzk2026_toudang_rank",
+     "batch": "本科批征集",
+     "lbs": null,
+     "sec": 93251
+    }
+   ],
+   "305": [
+    {
+     "src": "hlj_lzk2026_toudang_rank",
+     "batch": "本科批征集",
+     "lbs": null,
+     "sec": 91977
+    }
+   ]
+  }
+ },
+ {
+  "cat": "物理类",
+  "name": "丽江文化旅游学院",
+  "group_code": "第2组",
+  "batch": "本科批征集",
+  "scores": {
+   "303": [
+    {
+     "src": "hlj_lzk2026_toudang_rank",
+     "batch": "本科批征集",
+     "lbs": null,
+     "sec": 92501
+    }
+   ],
+   "309": [
+    {
+     "src": "hlj_lzk2026_toudang_rank",
+     "batch": "本科批征集",
+     "lbs": null,
+     "sec": 90976
+    }
+   ]
+  }
+ },
+ {
+  "cat": "物理类",
+  "name": "昆明理工大学津桥学院",
+  "group_code": "第2组",
+  "batch": "本科批征集",
+  "scores": {
+   "360": [
+    {
+     "src": "hlj_lzk2026_toudang_rank",
+     "batch": "本科批征集",
+     "lbs": null,
+     "sec": 76208
+    }
+   ],
+   "301": [
+    {
+     "src": "hlj_lzk2026_toudang_rank",
+     "batch": "本科批征集",
+     "lbs": null,
+     "sec": 93023
+    }
+   ]
+  }
+ },
+ {
+  "cat": "物理类",
+  "name": "西安建筑科技大学华清学院",
+  "group_code": "第1组",
+  "batch": "本科批征集",
+  "scores": {
+   "353": [
+    {
+     "src": "hlj_lzk2026_toudang_rank",
+     "batch": "本科批征集",
+     "lbs": null,
+     "sec": 78523
+    }
+   ],
+   "338": [
+    {
+     "src": "hlj_lzk2026_toudang_rank",
+     "batch": "本科批征集",
+     "lbs": null,
+     "sec": 83023
+    }
+   ]
+  }
+ },
+ {
+  "cat": "物理类",
+  "name": "兰州工商学院",
+  "group_code": "第4组",
+  "batch": "本科批征集",
+  "scores": {
+   "305": [
+    {
+     "src": "hlj_lzk2026_toudang_rank",
+     "batch": "本科批征集",
+     "lbs": null,
+     "sec": 91977
+    }
+   ],
+   "356": [
+    {
+     "src": "hlj_lzk2026_toudang_rank",
+     "batch": "本科批征集",
+     "lbs": null,
+     "sec": 77520
+    }
+   ]
+  }
+ },
+ {
+  "cat": "物理类",
+  "name": "宁夏理工学院",
+  "group_code": "第5组",
+  "batch": "本科批征集",
+  "scores": {
+   "368": [
+    {
+     "src": "hlj_lzk2026_toudang_rank",
+     "batch": "本科批征集",
+     "lbs": null,
+     "sec": 73608
+    }
+   ],
+   "328": [
+    {
+     "src": "hlj_lzk2026_toudang_rank",
+     "batch": "本科批征集",
+     "lbs": null,
+     "sec": 85898
+    }
+   ]
+  }
+ },
+ {
+  "cat": "物理类",
+  "name": "哈尔滨医科大学",
+  "group_code": "008",
+  "batch": "本科批",
+  "scores": {
+   "570": [
+    {
+     "src": "eol_gkcx_2026",
+     "batch": "本科批",
+     "lbs": null,
+     "sec": 11759
+    }
+   ],
+   "440": [
+    {
+     "src": "hljea_2026_pctdx",
+     "batch": "本科批",
+     "lbs": null,
+     "sec": 48693
+    }
+   ]
+  }
+ },
+ {
+  "cat": "物理类",
+  "name": "海军航空大学",
+  "group_code": "001",
+  "batch": "本科提前批",
+  "scores": {
+   "590": [
+    {
+     "src": "eol_gkcx_2026",
+     "batch": "本科提前批",
+     "lbs": null,
+     "sec": 8127
+    }
+   ],
+   "499": [
+    {
+     "src": "eol_gkcx_r6_2026",
+     "batch": "本科提前批",
+     "lbs": null,
+     "sec": 29627
+    }
+   ]
+  }
+ },
+ {
+  "cat": "物理类",
+  "name": "哈尔滨理工大学",
+  "group_code": "002",
+  "batch": "本科批",
+  "scores": {
+   "496": [
+    {
+     "src": "hljea_2026_pctdx",
+     "batch": "本科批",
+     "lbs": null,
+     "sec": 30569
+    }
+   ],
+   "455": [
+    {
+     "src": "hljea_2026_pctdx",
+     "batch": "本科批",
+     "lbs": null,
+     "sec": 43660
+    }
+   ]
+  }
+ },
+ {
+  "cat": "物理类",
+  "name": "哈尔滨理工大学",
+  "group_code": "003",
+  "batch": "本科批",
+  "scores": {
+   "542": [
+    {
+     "src": "hljea_2026_pctdx",
+     "batch": "本科批",
+     "lbs": null,
+     "sec": 17907
+    }
+   ],
+   "443": [
+    {
+     "src": "hljea_2026_pctdx",
+     "batch": "本科批",
+     "lbs": null,
+     "sec": 47658
+    }
+   ]
+  }
+ },
+ {
+  "cat": "物理类",
+  "name": "哈尔滨理工大学",
+  "group_code": "004",
+  "batch": "本科批",
+  "scores": {
+   "519": [
+    {
+     "src": "hljea_2026_pctdx",
+     "batch": "本科批",
+     "lbs": null,
+     "sec": 23867
+    }
+   ],
+   "437": [
+    {
+     "src": "hljea_2026_pctdx",
+     "batch": "本科批",
+     "lbs": null,
+     "sec": 49733
+    }
+   ]
+  }
+ },
+ {
+  "cat": "物理类",
+  "name": "哈尔滨理工大学",
+  "group_code": "005",
+  "batch": "本科批",
+  "scores": {
+   "564": [
+    {
+     "src": "hljea_2026_pctdx",
+     "batch": "本科批",
+     "lbs": null,
+     "sec": 12912
+    }
+   ],
+   "435": [
+    {
+     "src": "hljea_2026_pctdx",
+     "batch": "本科批",
+     "lbs": null,
+     "sec": 50433
+    }
+   ]
+  }
+ },
+ {
+  "cat": "物理类",
+  "name": "东北石油大学",
+  "group_code": "003",
+  "batch": "本科批",
+  "scores": {
+   "433": [
+    {
+     "src": "hljea_2026_pctdx",
+     "batch": "本科批",
+     "lbs": null,
+     "sec": 51111
+    }
+   ],
+   "428": [
+    {
+     "src": "hljea_2026_pctdx",
+     "batch": "本科批",
+     "lbs": null,
+     "sec": 52870
+    }
+   ]
+  }
+ },
+ {
+  "cat": "物理类",
+  "name": "黑龙江八一农垦大学",
+  "group_code": "003",
+  "batch": "本科批",
+  "scores": {
+   "440": [
+    {
+     "src": "hljea_2026_pctdx",
+     "batch": "本科批",
+     "lbs": null,
+     "sec": 48693
+    }
+   ],
+   "381": [
+    {
+     "src": "hljea_2026_pctdx",
+     "batch": "本科批",
+     "lbs": null,
+     "sec": 69266
+    }
+   ]
+  }
+ },
+ {
+  "cat": "物理类",
+  "name": "黑龙江八一农垦大学",
+  "group_code": "004",
+  "batch": "本科批",
+  "scores": {
+   "474": [
+    {
+     "src": "hljea_2026_pctdx",
+     "batch": "本科批",
+     "lbs": null,
+     "sec": 37358
+    }
+   ],
+   "361": [
+    {
+     "src": "hljea_2026_pctdx",
+     "batch": "本科批",
+     "lbs": null,
+     "sec": 75903
+    }
+   ]
+  }
+ },
+ {
+  "cat": "物理类",
+  "name": "黑龙江八一农垦大学",
+  "group_code": "005",
+  "batch": "本科批",
+  "scores": {
+   "437": [
+    {
+     "src": "hljea_2026_pctdx",
+     "batch": "本科批",
+     "lbs": null,
+     "sec": 49733
+    }
+   ],
+   "409": [
+    {
+     "src": "hljea_2026_pctdx",
+     "batch": "本科批",
+     "lbs": null,
+     "sec": 59559
+    }
+   ]
+  }
+ },
+ {
+  "cat": "物理类",
+  "name": "黑龙江八一农垦大学",
+  "group_code": "006",
+  "batch": "本科批",
+  "scores": {
+   "406": [
+    {
+     "src": "hljea_2026_pctdx",
+     "batch": "本科批",
+     "lbs": null,
+     "sec": 60618
+    }
+   ],
+   "373": [
+    {
+     "src": "hljea_2026_pctdx",
+     "batch": "本科批",
+     "lbs": null,
+     "sec": 72005
+    }
+   ]
+  }
+ },
+ {
+  "cat": "物理类",
+  "name": "哈尔滨医科大学",
+  "group_code": "003",
+  "batch": "本科批",
+  "scores": {
+   "561": [
+    {
+     "src": "hljea_2026_pctdx",
+     "batch": "本科批",
+     "lbs": null,
+     "sec": 13535
+    }
+   ],
+   "503": [
+    {
+     "src": "hljea_2026_pctdx",
+     "batch": "本科批",
+     "lbs": null,
+     "sec": 28446
+    }
+   ]
+  }
+ },
+ {
+  "cat": "物理类",
+  "name": "哈尔滨医科大学",
+  "group_code": "004",
+  "batch": "本科批",
+  "scores": {
+   "543": [
+    {
+     "src": "hljea_2026_pctdx",
+     "batch": "本科批",
+     "lbs": null,
+     "sec": 17687
+    }
+   ],
+   "422": [
+    {
+     "src": "hljea_2026_pctdx",
+     "batch": "本科批",
+     "lbs": null,
+     "sec": 54930
+    }
+   ]
+  }
+ },
+ {
+  "cat": "物理类",
+  "name": "哈尔滨医科大学",
+  "group_code": "005",
+  "batch": "本科批",
+  "scores": {
+   "522": [
+    {
+     "src": "hljea_2026_pctdx",
+     "batch": "本科批",
+     "lbs": null,
+     "sec": 23104
+    }
+   ],
+   "426": [
+    {
+     "src": "hljea_2026_pctdx",
+     "batch": "本科批",
+     "lbs": null,
+     "sec": 53560
+    }
+   ]
+  }
+ },
+ {
+  "cat": "物理类",
+  "name": "哈尔滨医科大学",
+  "group_code": "007",
+  "batch": "本科批",
+  "scores": {
+   "527": [
+    {
+     "src": "hljea_2026_pctdx",
+     "batch": "本科批",
+     "lbs": null,
+     "sec": 21763
+    }
+   ],
+   "432": [
+    {
+     "src": "hljea_2026_pctdx",
+     "batch": "本科批",
+     "lbs": null,
+     "sec": 51475
+    }
+   ]
+  }
+ },
+ {
+  "cat": "物理类",
+  "name": "牡丹江医科大学",
+  "group_code": "003",
+  "batch": "本科批",
+  "scores": {
+   "391": [
+    {
+     "src": "hljea_2026_pctdx",
+     "batch": "本科批",
+     "lbs": null,
+     "sec": 65855
+    }
+   ],
+   "398": [
+    {
+     "src": "hljea_2026_pctdx",
+     "batch": "本科批",
+     "lbs": null,
+     "sec": 63365
+    }
+   ]
+  }
+ },
+ {
+  "cat": "物理类",
+  "name": "辽宁何氏医学院",
+  "group_code": "004",
+  "batch": "专科批",
+  "scores": {
+   "328": [
+    {
+     "src": "hljea_2026_pctdx",
+     "batch": "专科批",
+     "lbs": null,
+     "sec": 85898
+    }
+   ],
+   "332": [
+    {
+     "src": "hljea_2026_pctdx",
+     "batch": "专科批",
+     "lbs": null,
+     "sec": 84798
+    }
+   ]
+  }
+ },
+ {
+  "cat": "物理类",
+  "name": "长春大学旅游学院",
+  "group_code": "010",
+  "batch": "专科批",
+  "scores": {
+   "305": [
+    {
+     "src": "hljea_2026_pctdx",
+     "batch": "专科批",
+     "lbs": null,
+     "sec": 91977
+    }
+   ],
+   "339": [
+    {
+     "src": "hljea_2026_pctdx",
+     "batch": "专科批",
+     "lbs": null,
+     "sec": 82731
+    }
+   ]
+  }
+ },
+ {
+  "cat": "物理类",
+  "name": "南昌职业大学",
+  "group_code": "003",
+  "batch": "专科批",
+  "scores": {
+   "300": [
+    {
+     "src": "hljea_2026_pctdx",
+     "batch": "专科批",
+     "lbs": null,
+     "sec": 93251
+    }
+   ],
+   "367": [
+    {
+     "src": "hljea_2026_pctdx",
+     "batch": "专科批",
+     "lbs": null,
+     "sec": 73939
+    }
+   ]
+  }
+ },
+ {
+  "cat": "物理类",
+  "name": "山东工程职业技术大学",
+  "group_code": "004",
+  "batch": "专科批",
+  "scores": {
+   "318": [
+    {
+     "src": "hljea_2026_pctdx",
+     "batch": "专科批",
+     "lbs": null,
+     "sec": 88676
+    }
+   ],
+   "306": [
+    {
+     "src": "hljea_2026_pctdx",
+     "batch": "专科批",
+     "lbs": null,
+     "sec": 91718
+    }
+   ]
+  }
+ },
+ {
+  "cat": "历史类",
+  "name": "天津仁爱学院",
+  "group_code": "第1组",
+  "batch": "本科批征集",
+  "scores": {
+   "422": [
+    {
+     "src": "hlj_lzk2026_toudang_rank",
+     "batch": "本科批征集",
+     "lbs": null,
+     "sec": 16083
+    }
+   ],
+   "380": [
+    {
+     "src": "hlj_lzk2026_toudang_rank",
+     "batch": "本科批征集",
+     "lbs": null,
+     "sec": 22183
+    }
+   ]
+  }
+ },
+ {
+  "cat": "历史类",
+  "name": "大连艺术学院",
+  "group_code": "第1组",
+  "batch": "本科批征集",
+  "scores": {
+   "349": [
+    {
+     "src": "hlj_lzk2026_toudang_rank",
+     "batch": "本科批征集",
+     "lbs": null,
+     "sec": 27002
+    }
+   ],
+   "346": [
+    {
+     "src": "hlj_lzk2026_toudang_rank",
+     "batch": "本科批征集",
+     "lbs": null,
+     "sec": 27420
+    }
+   ]
+  }
+ },
+ {
+  "cat": "历史类",
+  "name": "长春光华学院",
+  "group_code": "第1组",
+  "batch": "本科批征集",
+  "scores": {
+   "388": [
+    {
+     "src": "hlj_lzk2026_toudang_rank",
+     "batch": "本科批征集",
+     "lbs": null,
+     "sec": 20925
+    }
+   ],
+   "373": [
+    {
+     "src": "hlj_lzk2026_toudang_rank",
+     "batch": "本科批征集",
+     "lbs": null,
+     "sec": 23276
+    }
+   ]
+  }
+ },
+ {
+  "cat": "历史类",
+  "name": "长春工业大学人文信息学院",
+  "group_code": "第1组",
+  "batch": "本科批征集",
+  "scores": {
+   "423": [
+    {
+     "src": "hlj_lzk2026_toudang_rank",
+     "batch": "本科批征集",
+     "lbs": null,
+     "sec": 15970
+    }
+   ],
+   "353": [
+    {
+     "src": "hlj_lzk2026_toudang_rank",
+     "batch": "本科批征集",
+     "lbs": null,
+     "sec": 26373
+    }
+   ]
+  }
+ },
+ {
+  "cat": "历史类",
+  "name": "长春电子科技学院",
+  "group_code": "第1组",
+  "batch": "本科批征集",
+  "scores": {
+   "348": [
+    {
+     "src": "hlj_lzk2026_toudang_rank",
+     "batch": "本科批征集",
+     "lbs": null,
+     "sec": 27138
+    }
+   ],
+   "379": [
+    {
+     "src": "hlj_lzk2026_toudang_rank",
+     "batch": "本科批征集",
+     "lbs": null,
+     "sec": 22323
+    }
+   ]
+  }
+ },
+ {
+  "cat": "历史类",
+  "name": "长春财经学院",
+  "group_code": "第1组",
+  "batch": "本科批征集",
+  "scores": {
+   "412": [
+    {
+     "src": "hlj_lzk2026_toudang_rank",
+     "batch": "本科批征集",
+     "lbs": null,
+     "sec": 17463
+    }
+   ],
+   "363": [
+    {
+     "src": "hlj_lzk2026_toudang_rank",
+     "batch": "本科批征集",
+     "lbs": null,
+     "sec": 24852
+    }
+   ]
+  }
+ },
+ {
+  "cat": "历史类",
+  "name": "吉林建筑科技学院",
+  "group_code": "第1组",
+  "batch": "本科批征集",
+  "scores": {
+   "364": [
+    {
+     "src": "hlj_lzk2026_toudang_rank",
+     "batch": "本科批征集",
+     "lbs": null,
+     "sec": 24675
+    }
+   ],
+   "350": [
+    {
+     "src": "hlj_lzk2026_toudang_rank",
+     "batch": "本科批征集",
+     "lbs": null,
+     "sec": 26851
+    }
+   ]
+  }
+ },
+ {
+  "cat": "历史类",
+  "name": "吉林动画学院",
+  "group_code": "第1组",
+  "batch": "本科批征集",
+  "scores": {
+   "399": [
+    {
+     "src": "hlj_lzk2026_toudang_rank",
+     "batch": "本科批征集",
+     "lbs": null,
+     "sec": 19301
+    }
+   ],
+   "382": [
+    {
+     "src": "hlj_lzk2026_toudang_rank",
+     "batch": "本科批征集",
+     "lbs": null,
+     "sec": 21883
+    }
+   ]
+  }
+ },
+ {
+  "cat": "历史类",
+  "name": "长春人文学院",
+  "group_code": "第1组",
+  "batch": "本科批征集",
+  "scores": {
+   "418": [
+    {
+     "src": "hlj_lzk2026_toudang_rank",
+     "batch": "本科批征集",
+     "lbs": null,
+     "sec": 16639
+    }
+   ],
+   "353": [
+    {
+     "src": "hlj_lzk2026_toudang_rank",
+     "batch": "本科批征集",
+     "lbs": null,
+     "sec": 26373
+    }
+   ]
+  }
+ },
+ {
+  "cat": "历史类",
+  "name": "黑龙江大学",
+  "group_code": "第4组",
+  "batch": "本科批",
+  "scores": {
+   "563": [
+    {
+     "src": "hlj_lzk2026_toudang_rank",
+     "batch": "本科批",
+     "lbs": null,
+     "sec": 2311
+    }
+   ],
+   "590": [
+    {
+     "src": "hlj_lzk2026_toudang_rank",
+     "batch": "本科批",
+     "lbs": null,
+     "sec": 1171
+    }
+   ]
+  }
+ },
+ {
+  "cat": "历史类",
+  "name": "黑龙江大学",
+  "group_code": "第5组",
+  "batch": "本科批",
+  "scores": {
+   "514": [
+    {
+     "src": "hlj_lzk2026_toudang_rank",
+     "batch": "本科批",
+     "lbs": null,
+     "sec": 5606
+    }
+   ],
+   "564": [
+    {
+     "src": "hlj_lzk2026_toudang_rank",
+     "batch": "本科批",
+     "lbs": null,
+     "sec": 2259
+    }
+   ]
+  }
+ },
+ {
+  "cat": "历史类",
+  "name": "黑龙江大学",
+  "group_code": "第6组",
+  "batch": "本科批",
+  "scores": {
+   "505": [
+    {
+     "src": "hlj_lzk2026_toudang_rank",
+     "batch": "本科批",
+     "lbs": null,
+     "sec": 6407
+    }
+   ],
+   "562": [
+    {
+     "src": "hlj_lzk2026_toudang_rank",
+     "batch": "本科批",
+     "lbs": null,
+     "sec": 2353
+    }
+   ]
+  }
+ },
+ {
+  "cat": "历史类",
+  "name": "黑龙江大学",
+  "group_code": "第7组",
+  "batch": "本科批",
+  "scores": {
+   "499": [
+    {
+     "src": "hlj_lzk2026_toudang_rank",
+     "batch": "本科批",
+     "lbs": null,
+     "sec": 6980
+    }
+   ],
+   "565": [
+    {
+     "src": "hlj_lzk2026_toudang_rank",
+     "batch": "本科批",
+     "lbs": null,
+     "sec": 2204
+    }
+   ]
+  }
+ },
+ {
+  "cat": "历史类",
+  "name": "黑龙江大学",
+  "group_code": "第2组",
+  "batch": "本科批",
+  "scores": {
+   "472": [
+    {
+     "src": "hlj_lzk2026_toudang_rank",
+     "batch": "本科批",
+     "lbs": null,
+     "sec": 9803
+    }
+   ],
+   "464": [
+    {
+     "src": "hlj_lzk2026_toudang_rank",
+     "batch": "本科批",
+     "lbs": null,
+     "sec": 10747
+    }
+   ]
+  }
+ },
+ {
+  "cat": "历史类",
+  "name": "黑龙江大学",
+  "group_code": "第1组",
+  "batch": "提前批普通院校",
+  "scores": {
+   "530": [
+    {
+     "src": "hlj_lzk2026_toudang_rank",
+     "batch": "提前批普通院校",
+     "lbs": null,
+     "sec": 4380
+    }
+   ],
+   "479": [
+    {
+     "src": "hlj_lzk2026_toudang_rank",
+     "batch": "提前批普通院校",
+     "lbs": null,
+     "sec": 9043
+    }
+   ]
+  }
+ },
+ {
+  "cat": "历史类",
+  "name": "黑龙江中医药大学",
+  "group_code": "第2组",
+  "batch": "本科批",
+  "scores": {
+   "522": [
+    {
+     "src": "hlj_lzk2026_toudang_rank",
+     "batch": "本科批",
+     "lbs": null,
+     "sec": 5015
+    }
+   ],
+   "388": [
+    {
+     "src": "hlj_lzk2026_toudang_rank",
+     "batch": "本科批",
+     "lbs": null,
+     "sec": 20925
+    }
+   ]
+  }
+ },
+ {
+  "cat": "历史类",
+  "name": "黑龙江中医药大学",
+  "group_code": "第2组",
+  "batch": "本科批征集",
+  "scores": {
+   "391": [
+    {
+     "src": "hlj_lzk2026_toudang_rank",
+     "batch": "本科批征集",
+     "lbs": null,
+     "sec": 20457
+    }
+   ],
+   "378": [
+    {
+     "src": "hlj_lzk2026_toudang_rank",
+     "batch": "本科批征集",
+     "lbs": null,
+     "sec": 22464
+    }
+   ]
+  }
+ },
+ {
+  "cat": "历史类",
+  "name": "黑龙江中医药大学",
+  "group_code": "第1组",
+  "batch": "本科批征集",
+  "scores": {
+   "387": [
+    {
+     "src": "hlj_lzk2026_toudang_rank",
+     "batch": "本科批征集",
+     "lbs": null,
+     "sec": 21089
+    }
+   ],
+   "367": [
+    {
+     "src": "hlj_lzk2026_toudang_rank",
+     "batch": "本科批征集",
+     "lbs": null,
+     "sec": 24188
+    }
+   ]
+  }
+ },
+ {
+  "cat": "历史类",
+  "name": "哈尔滨金融学院",
+  "group_code": "第1组",
+  "batch": "本科批",
+  "scores": {
+   "453": [
+    {
+     "src": "hlj_lzk2026_toudang_rank",
+     "batch": "本科批",
+     "lbs": null,
+     "sec": 12035
+    }
+   ],
+   "424": [
+    {
+     "src": "hlj_lzk2026_toudang_rank",
+     "batch": "本科批",
+     "lbs": null,
+     "sec": 15830
+    }
+   ]
+  }
+ },
+ {
+  "cat": "历史类",
+  "name": "齐齐哈尔医学院",
+  "group_code": "第1组",
+  "batch": "本科批",
+  "scores": {
+   "468": [
+    {
+     "src": "hlj_lzk2026_toudang_rank",
+     "batch": "本科批",
+     "lbs": null,
+     "sec": 10289
+    }
+   ],
+   "407": [
+    {
+     "src": "hlj_lzk2026_toudang_rank",
+     "batch": "本科批",
+     "lbs": null,
+     "sec": 18152
+    }
+   ]
+  }
+ },
+ {
+  "cat": "历史类",
+  "name": "黑龙江东方学院",
+  "group_code": "第2组",
+  "batch": "本科批征集",
+  "scores": {
+   "386": [
+    {
+     "src": "hlj_lzk2026_toudang_rank",
+     "batch": "本科批征集",
+     "lbs": null,
+     "sec": 21245
+    }
+   ],
+   "345": [
+    {
+     "src": "hlj_lzk2026_toudang_rank",
+     "batch": "本科批征集",
+     "lbs": null,
+     "sec": 27570
+    }
+   ]
+  }
+ },
+ {
+  "cat": "历史类",
+  "name": "黑龙江东方学院",
+  "group_code": "第3组",
+  "batch": "本科批征集",
+  "scores": {
+   "386": [
+    {
+     "src": "hlj_lzk2026_toudang_rank",
+     "batch": "本科批征集",
+     "lbs": null,
+     "sec": 21245
+    }
+   ],
+   "362": [
+    {
+     "src": "hlj_lzk2026_toudang_rank",
+     "batch": "本科批征集",
+     "lbs": null,
+     "sec": 25003
+    }
+   ]
+  }
+ },
+ {
+  "cat": "历史类",
+  "name": "哈尔滨信息工程学院",
+  "group_code": "第1组",
+  "batch": "本科批征集",
+  "scores": {
+   "389": [
+    {
+     "src": "hlj_lzk2026_toudang_rank",
+     "batch": "本科批征集",
+     "lbs": null,
+     "sec": 20759
+    }
+   ],
+   "346": [
+    {
+     "src": "hlj_lzk2026_toudang_rank",
+     "batch": "本科批征集",
+     "lbs": null,
+     "sec": 27420
+    }
+   ]
+  }
+ },
+ {
+  "cat": "历史类",
+  "name": "齐齐哈尔工程学院",
+  "group_code": "第1组",
+  "batch": "本科批征集",
+  "scores": {
+   "345": [
+    {
+     "src": "hlj_lzk2026_toudang_rank",
+     "batch": "本科批征集",
+     "lbs": null,
+     "sec": 27570
+    }
+   ],
+   "349": [
+    {
+     "src": "hlj_lzk2026_toudang_rank",
+     "batch": "本科批征集",
+     "lbs": null,
+     "sec": 27002
+    }
+   ]
+  }
+ },
+ {
+  "cat": "历史类",
+  "name": "黑龙江外国语学院",
+  "group_code": "第5组",
+  "batch": "本科批征集",
+  "scores": {
+   "400": [
+    {
+     "src": "hlj_lzk2026_toudang_rank",
+     "batch": "本科批征集",
+     "lbs": null,
+     "sec": 19150
+    }
+   ],
+   "345": [
+    {
+     "src": "hlj_lzk2026_toudang_rank",
+     "batch": "本科批征集",
+     "lbs": null,
+     "sec": 27570
+    },
+    {
+     "src": "hlj_lzk2026_toudang_rank",
+     "batch": "本科批征集",
+     "lbs": null,
+     "sec": 27570
+    }
+   ]
+  }
+ },
+ {
+  "cat": "历史类",
+  "name": "黑龙江外国语学院",
+  "group_code": "第1组",
+  "batch": "本科批征集",
+  "scores": {
+   "386": [
+    {
+     "src": "hlj_lzk2026_toudang_rank",
+     "batch": "本科批征集",
+     "lbs": null,
+     "sec": 21245
+    }
+   ],
+   "365": [
+    {
+     "src": "hlj_lzk2026_toudang_rank",
+     "batch": "本科批征集",
+     "lbs": null,
+     "sec": 24520
+    }
+   ]
+  }
+ },
+ {
+  "cat": "历史类",
+  "name": "黑龙江外国语学院",
+  "group_code": "第3组",
+  "batch": "本科批征集",
+  "scores": {
+   "409": [
+    {
+     "src": "hlj_lzk2026_toudang_rank",
+     "batch": "本科批征集",
+     "lbs": null,
+     "sec": 17871
+    }
+   ],
+   "370": [
+    {
+     "src": "hlj_lzk2026_toudang_rank",
+     "batch": "本科批征集",
+     "lbs": null,
+     "sec": 23717
+    }
+   ]
+  }
+ },
+ {
+  "cat": "历史类",
+  "name": "黑龙江外国语学院",
+  "group_code": "第2组",
+  "batch": "本科批征集",
+  "scores": {
+   "393": [
+    {
+     "src": "hlj_lzk2026_toudang_rank",
+     "batch": "本科批征集",
+     "lbs": null,
+     "sec": 20177
+    }
+   ],
+   "346": [
+    {
+     "src": "hlj_lzk2026_toudang_rank",
+     "batch": "本科批征集",
+     "lbs": null,
+     "sec": 27420
+    }
+   ],
+   "350": [
+    {
+     "src": "hlj_lzk2026_toudang_rank",
+     "batch": "本科批征集",
+     "lbs": null,
+     "sec": 26851
+    }
+   ]
+  }
+ },
+ {
+  "cat": "历史类",
+  "name": "黑龙江财经学院",
+  "group_code": "第1组",
+  "batch": "本科批征集",
+  "scores": {
+   "385": [
+    {
+     "src": "hlj_lzk2026_toudang_rank",
+     "batch": "本科批征集",
+     "lbs": null,
+     "sec": 21417
+    }
+   ],
+   "366": [
+    {
+     "src": "hlj_lzk2026_toudang_rank",
+     "batch": "本科批征集",
+     "lbs": null,
+     "sec": 24346
+    }
+   ]
+  }
+ },
+ {
+  "cat": "历史类",
+  "name": "哈尔滨石油学院",
+  "group_code": "第1组",
+  "batch": "本科批征集",
+  "scores": {
+   "346": [
+    {
+     "src": "hlj_lzk2026_toudang_rank",
+     "batch": "本科批征集",
+     "lbs": null,
+     "sec": 27420
+    }
+   ],
+   "371": [
+    {
+     "src": "hlj_lzk2026_toudang_rank",
+     "batch": "本科批征集",
+     "lbs": null,
+     "sec": 23586
+    }
+   ]
+  }
+ },
+ {
+  "cat": "历史类",
+  "name": "黑龙江工商学院",
+  "group_code": "第1组",
+  "batch": "本科批征集",
+  "scores": {
+   "413": [
+    {
+     "src": "hlj_lzk2026_toudang_rank",
+     "batch": "本科批征集",
+     "lbs": null,
+     "sec": 17321
+    }
+   ],
+   "345": [
+    {
+     "src": "hlj_lzk2026_toudang_rank",
+     "batch": "本科批征集",
+     "lbs": null,
+     "sec": 27570
+    }
+   ],
+   "346": [
+    {
+     "src": "hlj_lzk2026_toudang_rank",
+     "batch": "本科批征集",
+     "lbs": null,
+     "sec": 27420
+    }
+   ]
+  }
+ },
+ {
+  "cat": "历史类",
+  "name": "哈尔滨远东理工学院",
+  "group_code": "第1组",
+  "batch": "本科批征集",
+  "scores": {
+   "388": [
+    {
+     "src": "hlj_lzk2026_toudang_rank",
+     "batch": "本科批征集",
+     "lbs": null,
+     "sec": 20925
+    }
+   ],
+   "345": [
+    {
+     "src": "hlj_lzk2026_toudang_rank",
+     "batch": "本科批征集",
+     "lbs": null,
+     "sec": 27570
+    }
+   ]
+  }
+ },
+ {
+  "cat": "历史类",
+  "name": "哈尔滨剑桥学院",
+  "group_code": "第1组",
+  "batch": "本科批征集",
+  "scores": {
+   "388": [
+    {
+     "src": "hlj_lzk2026_toudang_rank",
+     "batch": "本科批征集",
+     "lbs": null,
+     "sec": 20925
+    }
+   ],
+   "345": [
+    {
+     "src": "hlj_lzk2026_toudang_rank",
+     "batch": "本科批征集",
+     "lbs": null,
+     "sec": 27570
+    }
+   ],
+   "346": [
+    {
+     "src": "hlj_lzk2026_toudang_rank",
+     "batch": "本科批征集",
+     "lbs": null,
+     "sec": 27420
+    }
+   ]
+  }
+ },
+ {
+  "cat": "历史类",
+  "name": "黑龙江工程学院昆仑旅游学院",
+  "group_code": "第1组",
+  "batch": "本科批征集",
+  "scores": {
+   "413": [
+    {
+     "src": "hlj_lzk2026_toudang_rank",
+     "batch": "本科批征集",
+     "lbs": null,
+     "sec": 17321
+    }
+   ],
+   "345": [
+    {
+     "src": "hlj_lzk2026_toudang_rank",
+     "batch": "本科批征集",
+     "lbs": null,
+     "sec": 27570
+    }
+   ],
+   "349": [
+    {
+     "src": "hlj_lzk2026_toudang_rank",
+     "batch": "本科批征集",
+     "lbs": null,
+     "sec": 27002
+    }
+   ]
+  }
+ },
+ {
+  "cat": "历史类",
+  "name": "哈尔滨广厦学院",
+  "group_code": "第1组",
+  "batch": "本科批征集",
+  "scores": {
+   "394": [
+    {
+     "src": "hlj_lzk2026_toudang_rank",
+     "batch": "本科批征集",
+     "lbs": null,
+     "sec": 20034
+    }
+   ],
+   "345": [
+    {
+     "src": "hlj_lzk2026_toudang_rank",
+     "batch": "本科批征集",
+     "lbs": null,
+     "sec": 27570
+    }
+   ],
+   "412": [
+    {
+     "src": "hlj_lzk2026_toudang_rank",
+     "batch": "本科批征集",
+     "lbs": null,
+     "sec": 17463
+    }
+   ]
+  }
+ },
+ {
+  "cat": "历史类",
+  "name": "上海立达学院",
+  "group_code": "第1组",
+  "batch": "本科批征集",
+  "scores": {
+   "370": [
+    {
+     "src": "hlj_lzk2026_toudang_rank",
+     "batch": "本科批征集",
+     "lbs": null,
+     "sec": 23717
+    }
+   ],
+   "380": [
+    {
+     "src": "hlj_lzk2026_toudang_rank",
+     "batch": "本科批征集",
+     "lbs": null,
+     "sec": 22183
+    }
+   ]
+  }
+ },
+ {
+  "cat": "历史类",
+  "name": "浙江越秀外国语学院",
+  "group_code": "第1组",
+  "batch": "本科批征集",
+  "scores": {
+   "348": [
+    {
+     "src": "hlj_lzk2026_toudang_rank",
+     "batch": "本科批征集",
+     "lbs": null,
+     "sec": 27138
+    }
+   ],
+   "347": [
+    {
+     "src": "hlj_lzk2026_toudang_rank",
+     "batch": "本科批征集",
+     "lbs": null,
+     "sec": 27286
+    }
+   ]
+  }
+ },
+ {
+  "cat": "历史类",
+  "name": "厦门工学院",
+  "group_code": "第1组",
+  "batch": "本科批征集",
+  "scores": {
+   "398": [
+    {
+     "src": "hlj_lzk2026_toudang_rank",
+     "batch": "本科批征集",
+     "lbs": null,
+     "sec": 19436
+    }
+   ],
+   "380": [
+    {
+     "src": "hlj_lzk2026_toudang_rank",
+     "batch": "本科批征集",
+     "lbs": null,
+     "sec": 22183
+    }
+   ]
+  }
+ },
+ {
+  "cat": "历史类",
+  "name": "湖南涉外经济学院",
+  "group_code": "第1组",
+  "batch": "本科批征集",
+  "scores": {
+   "402": [
+    {
+     "src": "hlj_lzk2026_toudang_rank",
+     "batch": "本科批征集",
+     "lbs": null,
+     "sec": 18848
+    }
+   ],
+   "345": [
+    {
+     "src": "hlj_lzk2026_toudang_rank",
+     "batch": "本科批征集",
+     "lbs": null,
+     "sec": 27570
+    },
+    {
+     "src": "hlj_lzk2026_toudang_rank",
+     "batch": "本科批征集",
+     "lbs": null,
+     "sec": 27570
+    }
+   ]
+  }
+ },
+ {
+  "cat": "历史类",
+  "name": "广东理工学院",
+  "group_code": "第1组",
+  "batch": "本科批征集",
+  "scores": {
+   "420": [
+    {
+     "src": "hlj_lzk2026_toudang_rank",
+     "batch": "本科批征集",
+     "lbs": null,
+     "sec": 16361
+    }
+   ],
+   "367": [
+    {
+     "src": "hlj_lzk2026_toudang_rank",
+     "batch": "本科批征集",
+     "lbs": null,
+     "sec": 24188
+    }
+   ]
+  }
+ },
+ {
+  "cat": "历史类",
+  "name": "桂林旅游学院",
+  "group_code": "第2组",
+  "batch": "本科批征集",
+  "scores": {
+   "393": [
+    {
+     "src": "hlj_lzk2026_toudang_rank",
+     "batch": "本科批征集",
+     "lbs": null,
+     "sec": 20177
+    }
+   ],
+   "382": [
+    {
+     "src": "hlj_lzk2026_toudang_rank",
+     "batch": "本科批征集",
+     "lbs": null,
+     "sec": 21883
+    }
+   ]
+  }
+ },
+ {
+  "cat": "历史类",
+  "name": "广西外国语学院",
+  "group_code": "第1组",
+  "batch": "本科批征集",
+  "scores": {
+   "345": [
+    {
+     "src": "hlj_lzk2026_toudang_rank",
+     "batch": "本科批征集",
+     "lbs": null,
+     "sec": 27570
+    }
+   ],
+   "380": [
+    {
+     "src": "hlj_lzk2026_toudang_rank",
+     "batch": "本科批征集",
+     "lbs": null,
+     "sec": 22183
+    }
+   ]
+  }
+ },
+ {
+  "cat": "历史类",
+  "name": "丽江文化旅游学院",
+  "group_code": "第1组",
+  "batch": "本科批征集",
+  "scores": {
+   "347": [
+    {
+     "src": "hlj_lzk2026_toudang_rank",
+     "batch": "本科批征集",
+     "lbs": null,
+     "sec": 27286
+    }
+   ],
+   "346": [
+    {
+     "src": "hlj_lzk2026_toudang_rank",
+     "batch": "本科批征集",
+     "lbs": null,
+     "sec": 27420
+    }
+   ]
+  }
+ },
+ {
+  "cat": "历史类",
+  "name": "昆明理工大学津桥学院",
+  "group_code": "第1组",
+  "batch": "本科批征集",
+  "scores": {
+   "425": [
+    {
+     "src": "hlj_lzk2026_toudang_rank",
+     "batch": "本科批征集",
+     "lbs": null,
+     "sec": 15678
+    }
+   ],
+   "358": [
+    {
+     "src": "hlj_lzk2026_toudang_rank",
+     "batch": "本科批征集",
+     "lbs": null,
+     "sec": 25620
+    }
+   ]
+  }
+ },
+ {
+  "cat": "历史类",
+  "name": "兰州工商学院",
+  "group_code": "第1组",
+  "batch": "本科批征集",
+  "scores": {
+   "416": [
+    {
+     "src": "hlj_lzk2026_toudang_rank",
+     "batch": "本科批征集",
+     "lbs": null,
+     "sec": 16926
+    }
+   ],
+   "361": [
+    {
+     "src": "hlj_lzk2026_toudang_rank",
+     "batch": "本科批征集",
+     "lbs": null,
+     "sec": 25155
+    }
+   ]
+  }
+ },
+ {
+  "cat": "历史类",
+  "name": "东北农业大学",
+  "group_code": "001",
+  "batch": "本科批",
+  "scores": {
+   "573": [
+    {
+     "src": "eol_gkcx_2026",
+     "batch": "本科批",
+     "lbs": null,
+     "sec": 1823
+    }
+   ],
+   "507": [
+    {
+     "src": "hljea_2026_pctdx",
+     "batch": "本科批",
+     "lbs": null,
+     "sec": 6222
+    }
+   ]
+  }
+ },
+ {
+  "cat": "历史类",
+  "name": "黑龙江八一农垦大学",
+  "group_code": "001",
+  "batch": "本科批",
+  "scores": {
+   "450": [
+    {
+     "src": "eol_gkcx_2026",
+     "batch": "本科批",
+     "lbs": null,
+     "sec": 12442
+    }
+   ],
+   "413": [
+    {
+     "src": "hljea_2026_pctdx",
+     "batch": "本科批",
+     "lbs": null,
+     "sec": 17321
+    }
+   ]
+  }
+ },
+ {
+  "cat": "历史类",
+  "name": "哈尔滨理工大学",
+  "group_code": "001",
+  "batch": "本科批",
+  "scores": {
+   "464": [
+    {
+     "src": "hljea_2026_pctdx",
+     "batch": "本科批",
+     "lbs": null,
+     "sec": 10747
+    }
+   ],
+   "433": [
+    {
+     "src": "hljea_2026_pctdx",
+     "batch": "本科批",
+     "lbs": null,
+     "sec": 14600
+    }
+   ]
+  }
+ },
+ {
+  "cat": "历史类",
+  "name": "东北石油大学",
+  "group_code": "001",
+  "batch": "本科批",
+  "scores": {
+   "447": [
+    {
+     "src": "hljea_2026_pctdx",
+     "batch": "本科批",
+     "lbs": null,
+     "sec": 12825
+    }
+   ],
+   "424": [
+    {
+     "src": "hljea_2026_pctdx",
+     "batch": "本科批",
+     "lbs": null,
+     "sec": 15830
+    }
+   ]
+  }
+ },
+ {
+  "cat": "历史类",
+  "name": "哈尔滨医科大学",
+  "group_code": "001",
+  "batch": "本科批",
+  "scores": {
+   "523": [
+    {
+     "src": "hljea_2026_pctdx",
+     "batch": "本科批",
+     "lbs": null,
+     "sec": 4952
+    }
+   ],
+   "386": [
+    {
+     "src": "hljea_2026_pctdx",
+     "batch": "本科批",
+     "lbs": null,
+     "sec": 21245
+    }
+   ]
+  }
+ },
+ {
+  "cat": "历史类",
+  "name": "长春大学旅游学院",
+  "group_code": "001",
+  "batch": "专科批",
+  "scores": {
+   "347": [
+    {
+     "src": "hljea_2026_pctdx",
+     "batch": "专科批",
+     "lbs": null,
+     "sec": 27286
+    }
+   ],
+   "371": [
+    {
+     "src": "hljea_2026_pctdx",
+     "batch": "专科批",
+     "lbs": null,
+     "sec": 23586
+    }
+   ]
+  }
+ },
+ {
+  "cat": "历史类",
+  "name": "山东现代学院",
+  "group_code": "001",
+  "batch": "专科批",
+  "scores": {
+   "350": [
+    {
+     "src": "hljea_2026_pctdx",
+     "batch": "专科批",
+     "lbs": null,
+     "sec": 26851
+    }
+   ],
+   "373": [
+    {
+     "src": "hljea_2026_pctdx",
+     "batch": "专科批",
+     "lbs": null,
+     "sec": 23276
+    }
+   ]
+  }
+ }
+]

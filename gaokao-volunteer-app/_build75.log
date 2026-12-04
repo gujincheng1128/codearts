@@ -1,0 +1,130 @@
+
+[1/5] 环境校验
+  Python: 3.8.10  (D:\ruanjian\python38\python.exe)
+  [OK] Python 3.8 —— win7 兼容基线
+  [OK] 内置数据: 173.9 MB
+
+[2/5] 注入 safe-delete 绕过
+  [OK] 已注入
+
+[3/5] PyInstaller 打包（onedir，内置 ~160MB 数据，耗时较长）
+662 INFO: PyInstaller: 6.20.0, contrib hooks: 2026.5
+662 INFO: Python: 3.8.10
+925 INFO: Platform: Windows-10-10.0.19041-SP0
+925 INFO: Python environment: D:\ruanjian\python38
+982 INFO: Removing temporary files and cleaning cache in C:\Users\Administrator\AppData\Local\pyinstaller
+1050 INFO: Module search paths (PYTHONPATH):
+['D:\\CodeArts\\gz\\gaokao-volunteer-app',
+ 'D:\\AiSof\\WorkBuddy\\WorkBuddy\\resources\\app.asar.unpacked\\cli\\vendor\\shim',
+ 'D:\\ruanjian\\python38\\python38.zip',
+ 'D:\\ruanjian\\python38\\DLLs',
+ 'D:\\ruanjian\\python38\\lib',
+ 'D:\\ruanjian\\python38',
+ 'D:\\ruanjian\\python38\\lib\\site-packages',
+ 'D:\\CodeArts\\gz\\gaokao-volunteer-app']
+3319 INFO: Appending 'datas' from .spec
+3321 INFO: checking Analysis
+3321 INFO: Building Analysis because Analysis-00.toc is non existent
+3321 INFO: Looking for Python shared library...
+3321 INFO: Using Python shared library: D:\ruanjian\python38\python38.dll
+3321 INFO: Running Analysis Analysis-00.toc
+3321 INFO: Target bytecode optimization level: 0
+3321 INFO: Initializing module dependency graph...
+3326 INFO: Initializing module graph hook caches...
+3378 INFO: Analyzing modules for base_library.zip ...
+7728 INFO: Processing standard module hook 'hook-heapq.py' from 'D:\\ruanjian\\python38\\lib\\site-packages\\PyInstaller\\hooks'
+7864 INFO: Processing standard module hook 'hook-encodings.py' from 'D:\\ruanjian\\python38\\lib\\site-packages\\PyInstaller\\hooks'
+10963 INFO: Processing standard module hook 'hook-pickle.py' from 'D:\\ruanjian\\python38\\lib\\site-packages\\PyInstaller\\hooks'
+12363 INFO: Caching module dependency graph...
+12480 INFO: Analyzing D:\CodeArts\gz\gaokao-volunteer-app\main.py
+12601 INFO: Processing standard module hook 'hook-orjson.py' from 'D:\\ruanjian\\python38\\lib\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks'
+13229 INFO: Processing standard module hook 'hook-customtkinter.py' from 'D:\\ruanjian\\python38\\lib\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks'
+13758 INFO: Processing pre-find-module-path hook 'hook-tkinter.py' from 'D:\\ruanjian\\python38\\lib\\site-packages\\PyInstaller\\hooks\\pre_find_module_path'
+13760 INFO: TclTkInfo: initializing cached Tcl/Tk info...
+15266 INFO: Processing standard module hook 'hook-_tkinter.py' from 'D:\\ruanjian\\python38\\lib\\site-packages\\PyInstaller\\hooks'
+15361 INFO: Processing standard module hook 'hook-platform.py' from 'D:\\ruanjian\\python38\\lib\\site-packages\\PyInstaller\\hooks'
+15397 INFO: Processing standard module hook 'hook-_ctypes.py' from 'D:\\ruanjian\\python38\\lib\\site-packages\\PyInstaller\\hooks'
+15403 INFO: Processing pre-safe-import-module hook 'hook-packaging.py' from 'D:\\ruanjian\\python38\\lib\\site-packages\\PyInstaller\\hooks\\pre_safe_import_module'
+15406 INFO: SetuptoolsInfo: initializing cached setuptools info...
+17875 INFO: Processing pre-safe-import-module hook 'hook-typing_extensions.py' from 'D:\\ruanjian\\python38\\lib\\site-packages\\PyInstaller\\hooks\\pre_safe_import_module'
+18288 INFO: Processing standard module hook 'hook-multiprocessing.util.py' from 'D:\\ruanjian\\python38\\lib\\site-packages\\PyInstaller\\hooks'
+18768 INFO: Processing standard module hook 'hook-xml.py' from 'D:\\ruanjian\\python38\\lib\\site-packages\\PyInstaller\\hooks'
+20003 INFO: Processing standard module hook 'hook-PIL.py' from 'D:\\ruanjian\\python38\\lib\\site-packages\\PyInstaller\\hooks'
+20141 INFO: Processing standard module hook 'hook-PIL.Image.py' from 'D:\\ruanjian\\python38\\lib\\site-packages\\PyInstaller\\hooks'
+22234 INFO: Processing standard module hook 'hook-pycparser.py' from 'D:\\ruanjian\\python38\\lib\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks'
+23053 INFO: Processing standard module hook 'hook-setuptools.py' from 'D:\\ruanjian\\python38\\lib\\site-packages\\PyInstaller\\hooks'
+23066 INFO: Processing pre-safe-import-module hook 'hook-distutils.py' from 'D:\\ruanjian\\python38\\lib\\site-packages\\PyInstaller\\hooks\\pre_safe_import_module'
+23067 INFO: Processing pre-find-module-path hook 'hook-distutils.py' from 'D:\\ruanjian\\python38\\lib\\site-packages\\PyInstaller\\hooks\\pre_find_module_path'
+23075 INFO: Processing standard module hook 'hook-distutils.py' from 'D:\\ruanjian\\python38\\lib\\site-packages\\PyInstaller\\hooks'
+23149 INFO: Processing standard module hook 'hook-distutils.util.py' from 'D:\\ruanjian\\python38\\lib\\site-packages\\PyInstaller\\hooks'
+23197 INFO: Processing standard module hook 'hook-_osx_support.py' from 'D:\\ruanjian\\python38\\lib\\site-packages\\PyInstaller\\hooks'
+23443 INFO: Processing standard module hook 'hook-pkg_resources.py' from 'D:\\ruanjian\\python38\\lib\\site-packages\\PyInstaller\\hooks'
+29365 INFO: Processing standard module hook 'hook-sysconfig.py' from 'D:\\ruanjian\\python38\\lib\\site-packages\\PyInstaller\\hooks'
+30269 INFO: Processing pre-safe-import-module hook 'hook-backports.py' from 'D:\\ruanjian\\python38\\lib\\site-packages\\PyInstaller\\hooks\\pre_safe_import_module'
+31351 INFO: Processing standard module hook 'hook-PIL.ImageFilter.py' from 'D:\\ruanjian\\python38\\lib\\site-packages\\PyInstaller\\hooks'
+31831 INFO: Processing standard module hook 'hook-docx.py' from 'D:\\ruanjian\\python38\\lib\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks'
+32524 INFO: Processing standard module hook 'hook-lxml.py' from 'D:\\ruanjian\\python38\\lib\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks'
+34562 INFO: Processing standard module hook 'hook-lxml.etree.py' from 'D:\\ruanjian\\python38\\lib\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks'
+35586 INFO: Analyzing hidden import 'PIL._tkinter_finder'
+35590 INFO: Processing module hooks (post-graph stage)...
+35787 INFO: Processing standard module hook 'hook-difflib.py' from 'D:\\ruanjian\\python38\\lib\\site-packages\\PyInstaller\\hooks'
+36192 INFO: Processing standard module hook 'hook-lxml.isoschematron.py' from 'D:\\ruanjian\\python38\\lib\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks'
+36353 WARNING: Hidden import "zoneinfo" not found!
+36741 INFO: Processing standard module hook 'hook-PIL.SpiderImagePlugin.py' from 'D:\\ruanjian\\python38\\lib\\site-packages\\PyInstaller\\hooks'
+36830 INFO: Processing pre-safe-import-module hook 'hook-win32com.py' from 'D:\\ruanjian\\python38\\lib\\site-packages\\_pyinstaller_hooks_contrib\\pre_safe_import_module'
+38274 INFO: Processing standard module hook 'hook-_tkinter.py' from 'D:\\ruanjian\\python38\\lib\\site-packages\\PyInstaller\\hooks'
+38277 INFO: Processing standard module hook 'hook-lxml.objectify.py' from 'D:\\ruanjian\\python38\\lib\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks'
+38304 INFO: Performing binary vs. data reclassification (961 entries)
+38967 INFO: Looking for ctypes DLLs
+39059 WARNING: Ignoring AppKit.framework/AppKit imported from D:\ruanjian\python38\lib\site-packages\darkdetect\_mac_detect.py - only basenames are supported with ctypes imports!
+39242 INFO: Analyzing run-time hooks ...
+39248 INFO: Including run-time hook 'pyi_rth_inspect.py' from 'D:\\ruanjian\\python38\\lib\\site-packages\\PyInstaller\\hooks\\rthooks'
+39251 INFO: Including run-time hook 'pyi_rth_pkgutil.py' from 'D:\\ruanjian\\python38\\lib\\site-packages\\PyInstaller\\hooks\\rthooks'
+39257 INFO: Including run-time hook 'pyi_rth_multiprocessing.py' from 'D:\\ruanjian\\python38\\lib\\site-packages\\PyInstaller\\hooks\\rthooks'
+39261 INFO: Including run-time hook 'pyi_rth_setuptools.py' from 'D:\\ruanjian\\python38\\lib\\site-packages\\PyInstaller\\hooks\\rthooks'
+39263 INFO: Including run-time hook 'pyi_rth_pkgres.py' from 'D:\\ruanjian\\python38\\lib\\site-packages\\PyInstaller\\hooks\\rthooks'
+39269 INFO: Including run-time hook 'pyi_rth__tkinter.py' from 'D:\\ruanjian\\python38\\lib\\site-packages\\PyInstaller\\hooks\\rthooks'
+39336 INFO: Creating base_library.zip...
+39380 INFO: Looking for dynamic libraries
+42304 INFO: Extra DLL search directories (AddDllDirectory): ['D:\\ruanjian\\python38\\lib\\site-packages\\numpy\\.libs']
+42304 INFO: Extra DLL search directories (PATH): []
+48157 INFO: Warnings written to C:\Users\Administrator\AppData\Local\Temp\gaokao_build_win7\work\gaokao_app\warn-gaokao_app.txt
+48293 INFO: Graph cross-reference written to C:\Users\Administrator\AppData\Local\Temp\gaokao_build_win7\work\gaokao_app\xref-gaokao_app.html
+48375 INFO: checking PYZ
+48376 INFO: Building PYZ because PYZ-00.toc is non existent
+48376 INFO: Building PYZ (ZlibArchive) C:\Users\Administrator\AppData\Local\Temp\gaokao_build_win7\work\gaokao_app\PYZ-00.pyz
+49086 INFO: Building PYZ (ZlibArchive) C:\Users\Administrator\AppData\Local\Temp\gaokao_build_win7\work\gaokao_app\PYZ-00.pyz completed successfully.
+49107 INFO: checking PKG
+49107 INFO: Building PKG because PKG-00.toc is non existent
+49107 INFO: Building PKG (CArchive) gaokao_volunteer.pkg
+49140 INFO: Building PKG (CArchive) gaokao_volunteer.pkg completed successfully.
+49142 INFO: Bootloader D:\ruanjian\python38\lib\site-packages\PyInstaller\bootloader\Windows-64bit-intel\runw.exe
+49143 INFO: checking EXE
+49143 INFO: Building EXE because EXE-00.toc is non existent
+49143 INFO: Building EXE from EXE-00.toc
+49144 INFO: Copying bootloader EXE to C:\Users\Administrator\AppData\Local\Temp\gaokao_build_win7\work\gaokao_app\gaokao_volunteer.exe
+49156 INFO: Copying icon to EXE
+49167 INFO: Copying 0 resources to EXE
+49167 INFO: Embedding manifest in EXE
+49176 INFO: Appending PKG archive to EXE
+49183 INFO: Fixing EXE headers
+49349 INFO: Building EXE from EXE-00.toc completed successfully.
+49370 INFO: checking COLLECT
+49370 INFO: Building COLLECT because COLLECT-00.toc is non existent
+49374 INFO: Building COLLECT COLLECT-00.toc
+54981 INFO: Building COLLECT COLLECT-00.toc completed successfully.
+55008 INFO: Build complete! The results are available in: C:\Users\Administrator\AppData\Local\Temp\gaokao_build_win7\dist
+  [OK] PyInstaller 完成
+
+[4/5] 复制产物
+  [提示] 旧产物已避让至 高考志愿填报助手.old7
+  [OK] EXE 已重命名: gaokao_volunteer.exe -> 高考志愿填报助手.exe
+  [OK] 产物目录: D:/CodeArts/gz/gaokao-volunteer-app\dist\高考志愿填报助手
+
+[5/5] 产物自检
+  EXE: D:/CodeArts/gz/gaokao-volunteer-app\dist\高考志愿填报助手\高考志愿填报助手.exe  (3.9 MB)
+  内置数据: 173.9 MB
+  目录总大小: 382.8 MB
+  版本校验：请运行 verify_win7_exe.py（解包 PYZ 取常量，权威）
+
+BUILD_DONE D:/CodeArts/gz/gaokao-volunteer-app\dist\高考志愿填报助手\高考志愿填报助手.exe

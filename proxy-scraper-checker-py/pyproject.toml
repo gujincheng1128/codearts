@@ -1,0 +1,24 @@
+[project]
+name = "proxy-scraper-checker-py"
+version = "0.6.0"
+description = "Python port of monosans/proxy-scraper-checker: scrapes HTTP/SOCKS4/SOCKS5 proxies, verifies each one really works, and saves the survivors"
+requires-python = ">=3.11"
+dependencies = [
+    "aiohttp>=3.9",
+    "aiohttp-socks>=0.8",
+    "maxminddb>=2.0",
+    'tomli>=1.1.0; python_version < "3.11"',
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0"]
+
+[project.scripts]
+proxy-scraper-checker-py = "proxy_scraper_checker.__main__:main"
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+include = ["proxy_scraper_checker*"]

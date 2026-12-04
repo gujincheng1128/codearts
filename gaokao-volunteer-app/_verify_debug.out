@@ -1,0 +1,10 @@
+PY38 exists: True
+RC 1
+OUT: MODS=25
+
+ERR: Traceback (most recent call last):
+  File "<string>", line 16, in <module>
+  File "D:\ruanjian\python38\lib\site-packages\PyInstaller\loader\pyimod01_archive.py", line 136, in extract
+    obj = marshal.loads(obj)
+ValueError: bad marshal data (unknown type code)
+

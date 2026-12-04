@@ -1,0 +1,128 @@
+{
+  "dynamic_layer_activation": {
+    "enabled": true,
+    "version": "2.1.0",
+    "last_updated": "2026-06-05T12:45:00+08:00",
+    "task_type_rules": {
+      "very_simple": {
+        "activated_layers": ["L1"],
+        "execution_time_target": 1.0,
+        "token_consumption_target": 150,
+        "description": "极简单任务：只激活L1（AROS）",
+        "condition": "complexity_score < 10 && requires_creativity == false"
+      },
+      "simple": {
+        "activated_layers": ["L1", "L2"],
+        "execution_time_target": 1.5,
+        "token_consumption_target": 200,
+        "description": "简单任务：激活L1（AROS）、L2（IOS）",
+        "condition": "complexity_score >= 10 && complexity_score < 30"
+      },
+      "medium": {
+        "activated_layers": ["L1", "L2", "L4"],
+        "execution_time_target": 3.0,
+        "token_consumption_target": 400,
+        "description": "中等任务：激活L1、L2、L4",
+        "condition": "complexity_score >= 30 && complexity_score < 60"
+      },
+      "complex": {
+        "activated_layers": ["L1", "L2", "L3", "L4", "L5", "L6"],
+        "execution_time_target": 5.0,
+        "token_consumption_target": 650,
+        "description": "复杂任务：激活L1-L6",
+        "condition": "complexity_score >= 60 && complexity_score < 80"
+      },
+      "very_complex": {
+        "activated_layers": ["L1", "L2", "L3", "L4", "L5", "L6", "L7", "L8"],
+        "execution_time_target": 8.0,
+        "token_consumption_target": 1000,
+        "description": "极复杂任务：激活L1-L8",
+        "condition": "complexity_score >= 80"
+      },
+      "optimization": {
+        "activated_layers": ["L4", "L5", "L6", "L8"],
+        "execution_time_target": 4.0,
+        "token_consumption_target": 550,
+        "description": "优化任务：激活L4、L5、L6、L8",
+        "condition": "task_type == 'optimization'"
+      },
+      "error_recovery": {
+        "activated_layers": ["L3", "L4", "L6"],
+        "execution_time_target": 3.0,
+        "token_consumption_target": 350,
+        "description": "错误恢复任务：激活L3、L4、L6",
+        "condition": "has_error == true"
+      },
+      "closed_loop": {
+        "activated_layers": ["L7", "L8", "L9"],
+        "execution_time_target": 6.0,
+        "token_consumption_target": 750,
+        "description": "闭环任务：激活L7、L8、L9",
+        "condition": "task_type == 'closed_loop'"
+      }
+    },
+    "complexity_threshold": {
+      "very_high": 90,
+      "high": 70,
+      "medium": 40,
+      "low": 20,
+      "very_low": 10,
+      "description": "优化后的复杂度评分阈值（更精细）"
+    },
+    "priority_rules": {
+      "urgent": {
+        "additional_layers": ["L9", "L3"],
+        "execution_time_multiplier": 0.6,
+        "description": "紧急优先级：增加协调层和错误恢复层，大幅缩短执行时间"
+      },
+      "high": {
+        "additional_layers": ["L9"],
+        "execution_time_multiplier": 0.8,
+        "description": "高优先级：增加协调层，缩短执行时间"
+      },
+      "medium": {
+        "additional_layers": [],
+        "execution_time_multiplier": 1.0,
+        "description": "中优先级：无额外层，正常执行时间"
+      },
+      "low": {
+        "additional_layers": [],
+        "execution_time_multiplier": 1.3,
+        "description": "低优先级：无额外层，延长执行时间"
+      }
+    },
+    "adaptive_rules": {
+      "enabled": true,
+      "learning_rate": 0.1,
+      "performance_window": 10,
+      "adjustment_thresholds": {
+        "execution_time": 0.15,
+        "token_consumption": 0.15,
+        "accuracy": 0.05
+      },
+      "description": "自适应规则：根据历史性能数据动态调整激活规则"
+    },
+    "performance_targets": {
+      "execution_time_improvement": -0.475,
+      "token_consumption_improvement": -0.447,
+      "memory_usage_improvement": -0.125,
+      "accuracy_improvement": 0.10,
+      "user_satisfaction_improvement": 0.072,
+      "description": "根据实际测试结果更新的性能提升目标"
+    },
+    "logging": {
+      "enabled": true,
+      "log_file": "activation_log.json",
+      "log_level": "INFO",
+      "max_log_entries": 2000,
+      "description": "日志记录配置（增加最大日志条目）"
+    },
+    "caching_strategy": {
+      "enabled": true,
+      "cache_layers": ["L6", "L7", "L8"],
+      "cache_ttl": 3600,
+      "max_cache_size": 100,
+      "description": "缓存策略：缓存L6、L7、L8层的输出"
+    }
+  }
+}

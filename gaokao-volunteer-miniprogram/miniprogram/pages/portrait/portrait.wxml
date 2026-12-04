@@ -1,0 +1,82 @@
+<view class="page">
+  <view class="header">
+    <text class="title">考生画像</text>
+    <text class="subtitle">分数、位次、批次线一键测算</text>
+  </view>
+
+  <view class="card">
+    <view class="form">
+      <view class="field">
+        <label>省份</label>
+        <picker mode="selector" range="{{provinces}}" value="{{provinceIdx}}" bindchange="onProvinceChange">
+          <view class="picker-box">{{selectedProvince}}</view>
+        </picker>
+      </view>
+      <view class="field">
+        <label>高考总分</label>
+        <input type="number" value="{{score}}" bindinput="onScoreInput" placeholder="例如 580" />
+      </view>
+      <view class="field">
+        <label>科类</label>
+        <picker mode="selector" range="{{categories}}" value="{{categoryIdx}}" bindchange="onCategoryChange">
+          <view class="picker-box">{{selectedCategory}}</view>
+        </picker>
+      </view>
+      <view class="field">
+        <label>位次（可选）</label>
+        <input type="number" value="{{rank}}" bindinput="onRankInput" placeholder="如不确定可留空" />
+      </view>
+      <button class="btn-primary" type="primary" bindtap="onCalculate">生成画像</button>
+    </view>
+  </view>
+
+  <view wx:if="{{result}}" class="result-card card">
+    <view class="result-title">画像结果</view>
+    <view class="metrics">
+      <view class="metric">
+        <text class="label">省份</text>
+        <text class="value">{{result.province}}</text>
+      </view>
+      <view class="metric">
+        <text class="label">分数</text>
+        <text class="value">{{result.score}}</text>
+      </view>
+      <view class="metric">
+        <text class="label">科类</text>
+        <text class="value">{{result.category}}</text>
+      </view>
+      <view class="metric">
+        <text class="label">位次</text>
+        <text class="value">{{result.rank ?? '—'}}</text>
+      </view>
+      <view class="metric">
+        <text class="label">预期位次</text>
+        <text class="value">{{result.expected_rank ?? '—'}}</text>
+      </view>
+      <view class="metric">
+        <text class="label">本科批控制线</text>
+        <text class="value">{{result.control_score ?? '—'}}</text>
+      </view>
+      <view class="metric">
+        <text class="label">线差</text>
+        <text class="value">{{result.line_diff ?? '—'}}</text>
+      </view>
+    </view>
+
+    <view wx:if="{{result.warnings && result.warnings.length}}" class="warn-box">
+      <text class="warn-label">⚠ 提示</text>
+      <block wx:for="{{result.warnings}}" wx:key="*this">{{item}}</block>
+    </view>
+
+    <view wx:if="{{result.errors && result.errors.length}}" class="err-box">
+      <text class="err-label">✖ 错误</text>
+      <block wx:for="{{result.errors}}" wx:key="*this">{{item}}</block>
+    </view>
+
+    <view wx:if="{{result.valid && !result.errors?.length}}" class="next-tip">
+      画像已生成，前往「冲稳保方案」查看推荐院校。
+    </view>
+  </view>
+
+  <view wx:if="{{loading}}" class="loading">计算中...</view>
+</view>

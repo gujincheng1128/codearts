@@ -1,0 +1,2002 @@
+[
+  {
+    "name": "上海交通职业技术学院",
+    "score": 180,
+    "level": "专科",
+    "province": "上海市",
+    "kzy_code": 46960,
+    "f985": true,
+    "f211": true,
+    "dual_class": true
+  },
+  {
+    "name": "中山职业技术学院",
+    "score": 180,
+    "level": "专科",
+    "province": "广东省",
+    "kzy_code": 88510,
+    "f985": true,
+    "f211": true,
+    "dual_class": true
+  },
+  {
+    "name": "兰州职业技术学院",
+    "score": 180,
+    "level": "专科",
+    "province": "甘肃省",
+    "kzy_code": 14869,
+    "f985": true,
+    "f211": true,
+    "dual_class": true
+  },
+  {
+    "name": "中央音乐学院",
+    "score": 100,
+    "level": "本科",
+    "province": "北京市",
+    "kzy_code": 65384,
+    "f985": false,
+    "f211": true,
+    "dual_class": true
+  },
+  {
+    "name": "苏州职业技术大学",
+    "score": 100,
+    "level": "本科",
+    "province": "江苏省",
+    "kzy_code": 31839,
+    "f985": false,
+    "f211": true,
+    "dual_class": true
+  },
+  {
+    "name": "安徽职业技术大学",
+    "score": 100,
+    "level": "本科",
+    "province": "安徽省",
+    "kzy_code": 46323,
+    "f985": false,
+    "f211": true,
+    "dual_class": true
+  },
+  {
+    "name": "福州职业技术大学",
+    "score": 100,
+    "level": "本科",
+    "province": "福建省",
+    "kzy_code": 61344,
+    "f985": false,
+    "f211": true,
+    "dual_class": true
+  },
+  {
+    "name": "广西职业技术大学",
+    "score": 100,
+    "level": "本科",
+    "province": "广西壮族自治区",
+    "kzy_code": 28853,
+    "f985": false,
+    "f211": true,
+    "dual_class": true
+  },
+  {
+    "name": "青海职业技术大学",
+    "score": 100,
+    "level": "本科",
+    "province": "青海省",
+    "kzy_code": 23265,
+    "f985": false,
+    "f211": true,
+    "dual_class": true
+  },
+  {
+    "name": "宁夏职业技术大学",
+    "score": 100,
+    "level": "本科",
+    "province": "宁夏回族自治区",
+    "kzy_code": 8227,
+    "f985": false,
+    "f211": true,
+    "dual_class": true
+  },
+  {
+    "name": "石河子职业技术大学",
+    "score": 100,
+    "level": "本科",
+    "province": "新疆维吾尔自治区",
+    "kzy_code": 88189,
+    "f985": false,
+    "f211": true,
+    "dual_class": true
+  },
+  {
+    "name": "北京体育职业学院",
+    "score": 80,
+    "level": "专科",
+    "province": "北京市",
+    "kzy_code": 80872,
+    "f985": false,
+    "f211": true,
+    "dual_class": true
+  },
+  {
+    "name": "郑州职业技术学院",
+    "score": 80,
+    "level": "专科",
+    "province": "河南省",
+    "kzy_code": 16284,
+    "f985": false,
+    "f211": true,
+    "dual_class": true
+  },
+  {
+    "name": "贵州职业技术学院",
+    "score": 80,
+    "level": "专科",
+    "province": "贵州省",
+    "kzy_code": 42370,
+    "f985": false,
+    "f211": true,
+    "dual_class": true
+  },
+  {
+    "name": "中国音乐学院",
+    "score": 50,
+    "level": "本科",
+    "province": "北京市",
+    "kzy_code": 24379,
+    "f985": false,
+    "f211": false,
+    "dual_class": true
+  },
+  {
+    "name": "上海中医药大学",
+    "score": 50,
+    "level": "本科",
+    "province": "上海市",
+    "kzy_code": 42994,
+    "f985": false,
+    "f211": false,
+    "dual_class": true
+  },
+  {
+    "name": "上海音乐学院",
+    "score": 50,
+    "level": "本科",
+    "province": "上海市",
+    "kzy_code": 17762,
+    "f985": false,
+    "f211": false,
+    "dual_class": true
+  },
+  {
+    "name": "上海科技大学",
+    "score": 50,
+    "level": "本科",
+    "province": "上海市",
+    "kzy_code": 11432,
+    "f985": false,
+    "f211": false,
+    "dual_class": true
+  },
+  {
+    "name": "南京医科大学",
+    "score": 50,
+    "level": "本科",
+    "province": "江苏省",
+    "kzy_code": 13615,
+    "f985": false,
+    "f211": false,
+    "dual_class": true
+  },
+  {
+    "name": "南京中医药大学",
+    "score": 50,
+    "level": "本科",
+    "province": "江苏省",
+    "kzy_code": 54374,
+    "f985": false,
+    "f211": false,
+    "dual_class": true
+  },
+  {
+    "name": "宁波职业技术大学",
+    "score": 50,
+    "level": "本科",
+    "province": "浙江省",
+    "kzy_code": 48279,
+    "f985": false,
+    "f211": false,
+    "dual_class": true
+  },
+  {
+    "name": "南方科技大学",
+    "score": 50,
+    "level": "本科",
+    "province": "广东省",
+    "kzy_code": 41023,
+    "f985": false,
+    "f211": false,
+    "dual_class": true
+  },
+  {
+    "name": "河南职业技术学院",
+    "score": 30,
+    "level": "专科",
+    "province": "河南省",
+    "kzy_code": 48302,
+    "f985": false,
+    "f211": false,
+    "dual_class": true
+  },
+  {
+    "name": "北京服装学院",
+    "score": 20,
+    "level": "本科",
+    "province": "北京市",
+    "kzy_code": 29999,
+    "f985": false,
+    "f211": false,
+    "dual_class": false
+  },
+  {
+    "name": "首都体育学院",
+    "score": 20,
+    "level": "本科",
+    "province": "北京市",
+    "kzy_code": 74282,
+    "f985": false,
+    "f211": false,
+    "dual_class": false
+  },
+  {
+    "name": "北京舞蹈学院",
+    "score": 20,
+    "level": "本科",
+    "province": "北京市",
+    "kzy_code": 9578,
+    "f985": false,
+    "f211": false,
+    "dual_class": false
+  },
+  {
+    "name": "中国青年政治学院",
+    "score": 20,
+    "level": "本科",
+    "province": "北京市",
+    "kzy_code": 40661,
+    "f985": false,
+    "f211": false,
+    "dual_class": false
+  },
+  {
+    "name": "北京警察学院",
+    "score": 20,
+    "level": "本科",
+    "province": "北京市",
+    "kzy_code": 74526,
+    "f985": false,
+    "f211": false,
+    "dual_class": false
+  },
+  {
+    "name": "天津音乐学院",
+    "score": 20,
+    "level": "本科",
+    "province": "天津市",
+    "kzy_code": 42730,
+    "f985": false,
+    "f211": false,
+    "dual_class": false
+  },
+  {
+    "name": "天津美术学院",
+    "score": 20,
+    "level": "本科",
+    "province": "天津市",
+    "kzy_code": 55407,
+    "f985": false,
+    "f211": false,
+    "dual_class": false
+  },
+  {
+    "name": "天津中德应用技术大学",
+    "score": 20,
+    "level": "本科",
+    "province": "天津市",
+    "kzy_code": 80269,
+    "f985": false,
+    "f211": false,
+    "dual_class": false
+  },
+  {
+    "name": "天津传媒学院",
+    "score": 20,
+    "level": "本科",
+    "province": "天津市",
+    "kzy_code": 39186,
+    "f985": false,
+    "f211": false,
+    "dual_class": false
+  },
+  {
+    "name": "河北水利电力学院",
+    "score": 20,
+    "level": "本科",
+    "province": "河北省",
+    "kzy_code": 48701,
+    "f985": false,
+    "f211": false,
+    "dual_class": false
+  },
+  {
+    "name": "石家庄学院",
+    "score": 20,
+    "level": "本科",
+    "province": "河北省",
+    "kzy_code": 45130,
+    "f985": false,
+    "f211": false,
+    "dual_class": false
+  },
+  {
+    "name": "河北体育学院",
+    "score": 20,
+    "level": "本科",
+    "province": "河北省",
+    "kzy_code": 46087,
+    "f985": false,
+    "f211": false,
+    "dual_class": false
+  },
+  {
+    "name": "河北传媒学院",
+    "score": 20,
+    "level": "本科",
+    "province": "河北省",
+    "kzy_code": 64347,
+    "f985": false,
+    "f211": false,
+    "dual_class": false
+  },
+  {
+    "name": "河北美术学院",
+    "score": 20,
+    "level": "本科",
+    "province": "河北省",
+    "kzy_code": 29379,
+    "f985": false,
+    "f211": false,
+    "dual_class": false
+  },
+  {
+    "name": "河北师范大学汇华学院",
+    "score": 20,
+    "level": "本科",
+    "province": "河北省",
+    "kzy_code": 42386,
+    "f985": false,
+    "f211": false,
+    "dual_class": false
+  },
+  {
+    "name": "河北经贸大学经济管理学院",
+    "score": 20,
+    "level": "本科",
+    "province": "河北省",
+    "kzy_code": 7169,
+    "f985": false,
+    "f211": false,
+    "dual_class": false
+  },
+  {
+    "name": "河北工程大学科信学院",
+    "score": 20,
+    "level": "本科",
+    "province": "河北省",
+    "kzy_code": 48714,
+    "f985": false,
+    "f211": false,
+    "dual_class": false
+  },
+  {
+    "name": "河北农业大学现代科技学院",
+    "score": 20,
+    "level": "本科",
+    "province": "河北省",
+    "kzy_code": 49279,
+    "f985": false,
+    "f211": false,
+    "dual_class": false
+  },
+  {
+    "name": "山西警察学院",
+    "score": 20,
+    "level": "本科",
+    "province": "山西省",
+    "kzy_code": 69002,
+    "f985": false,
+    "f211": false,
+    "dual_class": false
+  },
+  {
+    "name": "山西工程科技职业大学",
+    "score": 20,
+    "level": "本科",
+    "province": "山西省",
+    "kzy_code": 85197,
+    "f985": false,
+    "f211": false,
+    "dual_class": false
+  },
+  {
+    "name": "山西电子科技学院",
+    "score": 20,
+    "level": "本科",
+    "province": "山西省",
+    "kzy_code": 36088,
+    "f985": false,
+    "f211": false,
+    "dual_class": false
+  },
+  {
+    "name": "山西科技学院",
+    "score": 20,
+    "level": "本科",
+    "province": "山西省",
+    "kzy_code": 71965,
+    "f985": false,
+    "f211": false,
+    "dual_class": false
+  },
+  {
+    "name": "晋中健康学院",
+    "score": 20,
+    "level": "本科",
+    "province": "山西省",
+    "kzy_code": 12343,
+    "f985": false,
+    "f211": false,
+    "dual_class": false
+  },
+  {
+    "name": "山西财经大学华商学院",
+    "score": 20,
+    "level": "本科",
+    "province": "山西省",
+    "kzy_code": 36357,
+    "f985": false,
+    "f211": false,
+    "dual_class": false
+  },
+  {
+    "name": "山西能源学院",
+    "score": 20,
+    "level": "本科",
+    "province": "山西省",
+    "kzy_code": 86966,
+    "f985": false,
+    "f211": false,
+    "dual_class": false
+  },
+  {
+    "name": "山西医药学院",
+    "score": 20,
+    "level": "本科",
+    "province": "山西省",
+    "kzy_code": 579219,
+    "f985": false,
+    "f211": false,
+    "dual_class": false
+  },
+  {
+    "name": "山西文化旅游职业大学",
+    "score": 20,
+    "level": "本科",
+    "province": "山西省",
+    "kzy_code": 4128,
+    "f985": false,
+    "f211": false,
+    "dual_class": false
+  },
+  {
+    "name": "集宁师范学院",
+    "score": 20,
+    "level": "本科",
+    "province": "内蒙古自治区",
+    "kzy_code": 79121,
+    "f985": false,
+    "f211": false,
+    "dual_class": false
+  },
+  {
+    "name": "河套学院",
+    "score": 20,
+    "level": "本科",
+    "province": "内蒙古自治区",
+    "kzy_code": 73401,
+    "f985": false,
+    "f211": false,
+    "dual_class": false
+  },
+  {
+    "name": "内蒙古大学创业学院",
+    "score": 20,
+    "level": "本科",
+    "province": "内蒙古自治区",
+    "kzy_code": 92186,
+    "f985": false,
+    "f211": false,
+    "dual_class": false
+  },
+  {
+    "name": "内蒙古鸿德文理学院",
+    "score": 20,
+    "level": "本科",
+    "province": "内蒙古自治区",
+    "kzy_code": 75870,
+    "f985": false,
+    "f211": false,
+    "dual_class": false
+  },
+  {
+    "name": "鄂尔多斯应用技术学院",
+    "score": 20,
+    "level": "本科",
+    "province": "内蒙古自治区",
+    "kzy_code": 70568,
+    "f985": false,
+    "f211": false,
+    "dual_class": false
+  },
+  {
+    "name": "内蒙古警察学院",
+    "score": 20,
+    "level": "本科",
+    "province": "内蒙古自治区",
+    "kzy_code": 68685,
+    "f985": false,
+    "f211": false,
+    "dual_class": false
+  },
+  {
+    "name": "内蒙古建筑职业技术大学",
+    "score": 20,
+    "level": "本科",
+    "province": "内蒙古自治区",
+    "kzy_code": 27599,
+    "f985": false,
+    "f211": false,
+    "dual_class": false
+  },
+  {
+    "name": "鲁迅美术学院",
+    "score": 20,
+    "level": "本科",
+    "province": "辽宁省",
+    "kzy_code": 18753,
+    "f985": false,
+    "f211": false,
+    "dual_class": false
+  },
+  {
+    "name": "辽宁警察学院",
+    "score": 20,
+    "level": "本科",
+    "province": "辽宁省",
+    "kzy_code": 66709,
+    "f985": false,
+    "f211": false,
+    "dual_class": false
+  },
+  {
+    "name": "朝阳师范学院",
+    "score": 20,
+    "level": "本科",
+    "province": "辽宁省",
+    "kzy_code": 70834,
+    "f985": false,
+    "f211": false,
+    "dual_class": false
+  },
+  {
+    "name": "上海公安学院",
+    "score": 20,
+    "level": "本科",
+    "province": "上海市",
+    "kzy_code": 8167,
+    "f985": false,
+    "f211": false,
+    "dual_class": false
+  },
+  {
+    "name": "上海纽约大学",
+    "score": 20,
+    "level": "本科",
+    "province": "上海市",
+    "kzy_code": 9273,
+    "f985": false,
+    "f211": false,
+    "dual_class": false
+  },
+  {
+    "name": "徐州医科大学",
+    "score": 20,
+    "level": "本科",
+    "province": "江苏省",
+    "kzy_code": 71342,
+    "f985": false,
+    "f211": false,
+    "dual_class": false
+  },
+  {
+    "name": "江苏师范大学",
+    "score": 20,
+    "level": "本科",
+    "province": "江苏省",
+    "kzy_code": 3677,
+    "f985": false,
+    "f211": false,
+    "dual_class": false
+  },
+  {
+    "name": "江苏警官学院",
+    "score": 20,
+    "level": "本科",
+    "province": "江苏省",
+    "kzy_code": 8010,
+    "f985": false,
+    "f211": false,
+    "dual_class": false
+  },
+  {
+    "name": "南京体育学院",
+    "score": 20,
+    "level": "本科",
+    "province": "江苏省",
+    "kzy_code": 89194,
+    "f985": false,
+    "f211": false,
+    "dual_class": false
+  },
+  {
+    "name": "苏州工学院",
+    "score": 20,
+    "level": "本科",
+    "province": "江苏省",
+    "kzy_code": 33721,
+    "f985": false,
+    "f211": false,
+    "dual_class": false
+  },
+  {
+    "name": "南京晓庄学院",
+    "score": 20,
+    "level": "本科",
+    "province": "江苏省",
+    "kzy_code": 81056,
+    "f985": false,
+    "f211": false,
+    "dual_class": false
+  },
+  {
+    "name": "南通理工学院",
+    "score": 20,
+    "level": "本科",
+    "province": "江苏省",
+    "kzy_code": 75121,
+    "f985": false,
+    "f211": false,
+    "dual_class": false
+  },
+  {
+    "name": "南京警察学院",
+    "score": 20,
+    "level": "本科",
+    "province": "江苏省",
+    "kzy_code": 86611,
+    "f985": false,
+    "f211": false,
+    "dual_class": false
+  },
+  {
+    "name": "泰州学院",
+    "score": 20,
+    "level": "本科",
+    "province": "江苏省",
+    "kzy_code": 11603,
+    "f985": false,
+    "f211": false,
+    "dual_class": false
+  },
+  {
+    "name": "南京师范大学泰州学院",
+    "score": 20,
+    "level": "本科",
+    "province": "江苏省",
+    "kzy_code": 49194,
+    "f985": false,
+    "f211": false,
+    "dual_class": false
+  },
+  {
+    "name": "南京师范大学中北学院",
+    "score": 20,
+    "level": "本科",
+    "province": "江苏省",
+    "kzy_code": 75155,
+    "f985": false,
+    "f211": false,
+    "dual_class": false
+  },
+  {
+    "name": "南京医科大学康达学院",
+    "score": 20,
+    "level": "本科",
+    "province": "江苏省",
+    "kzy_code": 73638,
+    "f985": false,
+    "f211": false,
+    "dual_class": false
+  },
+  {
+    "name": "南京中医药大学翰林学院",
+    "score": 20,
+    "level": "本科",
+    "province": "江苏省",
+    "kzy_code": 223965,
+    "f985": false,
+    "f211": false,
+    "dual_class": false
+  },
+  {
+    "name": "苏州城市学院",
+    "score": 20,
+    "level": "本科",
+    "province": "江苏省",
+    "kzy_code": 66853,
+    "f985": false,
+    "f211": false,
+    "dual_class": false
+  },
+  {
+    "name": "苏州大学应用技术学院",
+    "score": 20,
+    "level": "本科",
+    "province": "江苏省",
+    "kzy_code": 19376,
+    "f985": false,
+    "f211": false,
+    "dual_class": false
+  },
+  {
+    "name": "苏州科技大学天平学院",
+    "score": 20,
+    "level": "本科",
+    "province": "江苏省",
+    "kzy_code": 24652,
+    "f985": false,
+    "f211": false,
+    "dual_class": false
+  },
+  {
+    "name": "江苏师范大学科文学院",
+    "score": 20,
+    "level": "本科",
+    "province": "江苏省",
+    "kzy_code": 32041,
+    "f985": false,
+    "f211": false,
+    "dual_class": false
+  },
+  {
+    "name": "南京财经大学红山学院",
+    "score": 20,
+    "level": "本科",
+    "province": "江苏省",
+    "kzy_code": 72382,
+    "f985": false,
+    "f211": false,
+    "dual_class": false
+  },
+  {
+    "name": "南通大学杏林学院",
+    "score": 20,
+    "level": "本科",
+    "province": "江苏省",
+    "kzy_code": 29254,
+    "f985": false,
+    "f211": false,
+    "dual_class": false
+  },
+  {
+    "name": "宿迁学院",
+    "score": 20,
+    "level": "本科",
+    "province": "江苏省",
+    "kzy_code": 29596,
+    "f985": false,
+    "f211": false,
+    "dual_class": false
+  },
+  {
+    "name": "江苏第二师范学院",
+    "score": 20,
+    "level": "本科",
+    "province": "江苏省",
+    "kzy_code": 65471,
+    "f985": false,
+    "f211": false,
+    "dual_class": false
+  },
+  {
+    "name": "昆山杜克大学",
+    "score": 20,
+    "level": "本科",
+    "province": "江苏省",
+    "kzy_code": 45911,
+    "f985": false,
+    "f211": false,
+    "dual_class": false
+  },
+  {
+    "name": "连云港师范学院",
+    "score": 20,
+    "level": "本科",
+    "province": "江苏省",
+    "kzy_code": 21713,
+    "f985": false,
+    "f211": false,
+    "dual_class": false
+  },
+  {
+    "name": "无锡职业技术大学",
+    "score": 20,
+    "level": "本科",
+    "province": "江苏省",
+    "kzy_code": 24836,
+    "f985": false,
+    "f211": false,
+    "dual_class": false
+  },
+  {
+    "name": "丽水学院",
+    "score": 20,
+    "level": "本科",
+    "province": "浙江省",
+    "kzy_code": 56357,
+    "f985": false,
+    "f211": false,
+    "dual_class": false
+  },
+  {
+    "name": "宁波工程学院",
+    "score": 20,
+    "level": "本科",
+    "province": "浙江省",
+    "kzy_code": 66613,
+    "f985": false,
+    "f211": false,
+    "dual_class": false
+  },
+  {
+    "name": "浙江水利水电学院",
+    "score": 20,
+    "level": "本科",
+    "province": "浙江省",
+    "kzy_code": 65849,
+    "f985": false,
+    "f211": false,
+    "dual_class": false
+  },
+  {
+    "name": "浙江警察学院",
+    "score": 20,
+    "level": "本科",
+    "province": "浙江省",
+    "kzy_code": 19742,
+    "f985": false,
+    "f211": false,
+    "dual_class": false
+  },
+  {
+    "name": "浙江树人学院",
+    "score": 20,
+    "level": "本科",
+    "province": "浙江省",
+    "kzy_code": 79681,
+    "f985": false,
+    "f211": false,
+    "dual_class": false
+  },
+  {
+    "name": "宁波财经学院",
+    "score": 20,
+    "level": "本科",
+    "province": "浙江省",
+    "kzy_code": 15916,
+    "f985": false,
+    "f211": false,
+    "dual_class": false
+  },
+  {
+    "name": "浙大城市学院",
+    "score": 20,
+    "level": "本科",
+    "province": "浙江省",
+    "kzy_code": 52765,
+    "f985": false,
+    "f211": false,
+    "dual_class": false
+  },
+  {
+    "name": "浙大宁波理工学院",
+    "score": 20,
+    "level": "本科",
+    "province": "浙江省",
+    "kzy_code": 80990,
+    "f985": false,
+    "f211": false,
+    "dual_class": false
+  },
+  {
+    "name": "杭州医学院",
+    "score": 20,
+    "level": "本科",
+    "province": "浙江省",
+    "kzy_code": 5774,
+    "f985": false,
+    "f211": false,
+    "dual_class": false
+  },
+  {
+    "name": "浙江广厦建设职业技术大学",
+    "score": 20,
+    "level": "本科",
+    "province": "浙江省",
+    "kzy_code": 51361,
+    "f985": false,
+    "f211": false,
+    "dual_class": false
+  },
+  {
+    "name": "浙江工业大学之江学院",
+    "score": 20,
+    "level": "本科",
+    "province": "浙江省",
+    "kzy_code": 89889,
+    "f985": false,
+    "f211": false,
+    "dual_class": false
+  },
+  {
+    "name": "浙江师范大学行知学院",
+    "score": 20,
+    "level": "本科",
+    "province": "浙江省",
+    "kzy_code": 84575,
+    "f985": false,
+    "f211": false,
+    "dual_class": false
+  },
+  {
+    "name": "宁波大学科学技术学院",
+    "score": 20,
+    "level": "本科",
+    "province": "浙江省",
+    "kzy_code": 81609,
+    "f985": false,
+    "f211": false,
+    "dual_class": false
+  },
+  {
+    "name": "杭州电子科技大学信息工程学院",
+    "score": 20,
+    "level": "本科",
+    "province": "浙江省",
+    "kzy_code": 21827,
+    "f985": false,
+    "f211": false,
+    "dual_class": false
+  },
+  {
+    "name": "浙江理工大学科技与艺术学院",
+    "score": 20,
+    "level": "本科",
+    "province": "浙江省",
+    "kzy_code": 72000,
+    "f985": false,
+    "f211": false,
+    "dual_class": false
+  },
+  {
+    "name": "浙江农林大学暨阳学院",
+    "score": 20,
+    "level": "本科",
+    "province": "浙江省",
+    "kzy_code": 88997,
+    "f985": false,
+    "f211": false,
+    "dual_class": false
+  },
+  {
+    "name": "温州医科大学仁济学院",
+    "score": 20,
+    "level": "本科",
+    "province": "浙江省",
+    "kzy_code": 77965,
+    "f985": false,
+    "f211": false,
+    "dual_class": false
+  },
+  {
+    "name": "浙江中医药大学滨江学院",
+    "score": 20,
+    "level": "本科",
+    "province": "浙江省",
+    "kzy_code": 83921,
+    "f985": false,
+    "f211": false,
+    "dual_class": false
+  },
+  {
+    "name": "杭州师范大学钱江学院",
+    "score": 20,
+    "level": "本科",
+    "province": "浙江省",
+    "kzy_code": 46152,
+    "f985": false,
+    "f211": false,
+    "dual_class": false
+  },
+  {
+    "name": "绍兴理工学院",
+    "score": 20,
+    "level": "本科",
+    "province": "浙江省",
+    "kzy_code": 50579,
+    "f985": false,
+    "f211": false,
+    "dual_class": false
+  },
+  {
+    "name": "温州理工学院",
+    "score": 20,
+    "level": "本科",
+    "province": "浙江省",
+    "kzy_code": 88397,
+    "f985": false,
+    "f211": false,
+    "dual_class": false
+  },
+  {
+    "name": "浙江工商大学杭州商学院",
+    "score": 20,
+    "level": "本科",
+    "province": "浙江省",
+    "kzy_code": 46887,
+    "f985": false,
+    "f211": false,
+    "dual_class": false
+  },
+  {
+    "name": "浙江财经大学东方学院",
+    "score": 20,
+    "level": "本科",
+    "province": "浙江省",
+    "kzy_code": 33528,
+    "f985": false,
+    "f211": false,
+    "dual_class": false
+  },
+  {
+    "name": "温州商学院",
+    "score": 20,
+    "level": "本科",
+    "province": "浙江省",
+    "kzy_code": 56144,
+    "f985": false,
+    "f211": false,
+    "dual_class": false
+  },
+  {
+    "name": "浙江外国语学院",
+    "score": 20,
+    "level": "本科",
+    "province": "浙江省",
+    "kzy_code": 22863,
+    "f985": false,
+    "f211": false,
+    "dual_class": false
+  },
+  {
+    "name": "浙江音乐学院",
+    "score": 20,
+    "level": "本科",
+    "province": "浙江省",
+    "kzy_code": 92696,
+    "f985": false,
+    "f211": false,
+    "dual_class": false
+  },
+  {
+    "name": "西湖大学",
+    "score": 20,
+    "level": "本科",
+    "province": "浙江省",
+    "kzy_code": 66601,
+    "f985": false,
+    "f211": false,
+    "dual_class": false
+  },
+  {
+    "name": "金华职业技术大学",
+    "score": 20,
+    "level": "本科",
+    "province": "浙江省",
+    "kzy_code": 39922,
+    "f985": false,
+    "f211": false,
+    "dual_class": false
+  },
+  {
+    "name": "浙江机电职业技术大学",
+    "score": 20,
+    "level": "本科",
+    "province": "浙江省",
+    "kzy_code": 8224,
+    "f985": false,
+    "f211": false,
+    "dual_class": false
+  },
+  {
+    "name": "杭州职业技术大学",
+    "score": 20,
+    "level": "本科",
+    "province": "浙江省",
+    "kzy_code": 37315,
+    "f985": false,
+    "f211": false,
+    "dual_class": false
+  },
+  {
+    "name": "宁波东方理工大学",
+    "score": 20,
+    "level": "本科",
+    "province": "浙江省",
+    "kzy_code": 784036,
+    "f985": false,
+    "f211": false,
+    "dual_class": false
+  },
+  {
+    "name": "温州职业技术大学",
+    "score": 20,
+    "level": "本科",
+    "province": "浙江省",
+    "kzy_code": 46598,
+    "f985": false,
+    "f211": false,
+    "dual_class": false
+  },
+  {
+    "name": "黄山学院",
+    "score": 20,
+    "level": "本科",
+    "province": "安徽省",
+    "kzy_code": 5645,
+    "f985": false,
+    "f211": false,
+    "dual_class": false
+  },
+  {
+    "name": "皖西学院",
+    "score": 20,
+    "level": "本科",
+    "province": "安徽省",
+    "kzy_code": 61600,
+    "f985": false,
+    "f211": false,
+    "dual_class": false
+  },
+  {
+    "name": "滁州学院",
+    "score": 20,
+    "level": "本科",
+    "province": "安徽省",
+    "kzy_code": 21473,
+    "f985": false,
+    "f211": false,
+    "dual_class": false
+  },
+  {
+    "name": "宿州学院",
+    "score": 20,
+    "level": "本科",
+    "province": "安徽省",
+    "kzy_code": 89051,
+    "f985": false,
+    "f211": false,
+    "dual_class": false
+  },
+  {
+    "name": "巢湖学院",
+    "score": 20,
+    "level": "本科",
+    "province": "安徽省",
+    "kzy_code": 8318,
+    "f985": false,
+    "f211": false,
+    "dual_class": false
+  },
+  {
+    "name": "淮南师范学院",
+    "score": 20,
+    "level": "本科",
+    "province": "安徽省",
+    "kzy_code": 44047,
+    "f985": false,
+    "f211": false,
+    "dual_class": false
+  },
+  {
+    "name": "铜陵学院",
+    "score": 20,
+    "level": "本科",
+    "province": "安徽省",
+    "kzy_code": 14707,
+    "f985": false,
+    "f211": false,
+    "dual_class": false
+  },
+  {
+    "name": "安徽三联学院",
+    "score": 20,
+    "level": "本科",
+    "province": "安徽省",
+    "kzy_code": 7876,
+    "f985": false,
+    "f211": false,
+    "dual_class": false
+  },
+  {
+    "name": "蚌埠学院",
+    "score": 20,
+    "level": "本科",
+    "province": "安徽省",
+    "kzy_code": 41846,
+    "f985": false,
+    "f211": false,
+    "dual_class": false
+  },
+  {
+    "name": "池州学院",
+    "score": 20,
+    "level": "本科",
+    "province": "安徽省",
+    "kzy_code": 13861,
+    "f985": false,
+    "f211": false,
+    "dual_class": false
+  },
+  {
+    "name": "安徽文达信息工程学院",
+    "score": 20,
+    "level": "本科",
+    "province": "安徽省",
+    "kzy_code": 17798,
+    "f985": false,
+    "f211": false,
+    "dual_class": false
+  },
+  {
+    "name": "亳州学院",
+    "score": 20,
+    "level": "本科",
+    "province": "安徽省",
+    "kzy_code": 75704,
+    "f985": false,
+    "f211": false,
+    "dual_class": false
+  },
+  {
+    "name": "安徽外国语学院",
+    "score": 20,
+    "level": "本科",
+    "province": "安徽省",
+    "kzy_code": 4546,
+    "f985": false,
+    "f211": false,
+    "dual_class": false
+  },
+  {
+    "name": "合肥理工学院",
+    "score": 20,
+    "level": "本科",
+    "province": "安徽省",
+    "kzy_code": 88467,
+    "f985": false,
+    "f211": false,
+    "dual_class": false
+  },
+  {
+    "name": "马鞍山学院",
+    "score": 20,
+    "level": "本科",
+    "province": "安徽省",
+    "kzy_code": 54975,
+    "f985": false,
+    "f211": false,
+    "dual_class": false
+  },
+  {
+    "name": "合肥经济学院",
+    "score": 20,
+    "level": "本科",
+    "province": "安徽省",
+    "kzy_code": 89031,
+    "f985": false,
+    "f211": false,
+    "dual_class": false
+  },
+  {
+    "name": "芜湖学院",
+    "score": 20,
+    "level": "本科",
+    "province": "安徽省",
+    "kzy_code": 5271,
+    "f985": false,
+    "f211": false,
+    "dual_class": false
+  },
+  {
+    "name": "安徽医科大学临床医学院",
+    "score": 20,
+    "level": "本科",
+    "province": "安徽省",
+    "kzy_code": 89958,
+    "f985": false,
+    "f211": false,
+    "dual_class": false
+  },
+  {
+    "name": "阜阳理工学院",
+    "score": 20,
+    "level": "本科",
+    "province": "安徽省",
+    "kzy_code": 83986,
+    "f985": false,
+    "f211": false,
+    "dual_class": false
+  },
+  {
+    "name": "淮北理工学院",
+    "score": 20,
+    "level": "本科",
+    "province": "安徽省",
+    "kzy_code": 66903,
+    "f985": false,
+    "f211": false,
+    "dual_class": false
+  },
+  {
+    "name": "合肥师范学院",
+    "score": 20,
+    "level": "本科",
+    "province": "安徽省",
+    "kzy_code": 58821,
+    "f985": false,
+    "f211": false,
+    "dual_class": false
+  },
+  {
+    "name": "安徽艺术学院",
+    "score": 20,
+    "level": "本科",
+    "province": "安徽省",
+    "kzy_code": 68258,
+    "f985": false,
+    "f211": false,
+    "dual_class": false
+  },
+  {
+    "name": "安徽公安学院",
+    "score": 20,
+    "level": "本科",
+    "province": "安徽省",
+    "kzy_code": 35042,
+    "f985": false,
+    "f211": false,
+    "dual_class": false
+  },
+  {
+    "name": "芜湖职业技术大学",
+    "score": 20,
+    "level": "本科",
+    "province": "安徽省",
+    "kzy_code": 18293,
+    "f985": false,
+    "f211": false,
+    "dual_class": false
+  },
+  {
+    "name": "安徽应用技术职业大学",
+    "score": 20,
+    "level": "本科",
+    "province": "安徽省",
+    "kzy_code": 50697,
+    "f985": false,
+    "f211": false,
+    "dual_class": false
+  },
+  {
+    "name": "福建中医药大学",
+    "score": 20,
+    "level": "本科",
+    "province": "福建省",
+    "kzy_code": 36674,
+    "f985": false,
+    "f211": false,
+    "dual_class": false
+  },
+  {
+    "name": "宁德师范学院",
+    "score": 20,
+    "level": "本科",
+    "province": "福建省",
+    "kzy_code": 68403,
+    "f985": false,
+    "f211": false,
+    "dual_class": false
+  },
+  {
+    "name": "龙岩学院",
+    "score": 20,
+    "level": "本科",
+    "province": "福建省",
+    "kzy_code": 44195,
+    "f985": false,
+    "f211": false,
+    "dual_class": false
+  },
+  {
+    "name": "福建警察学院",
+    "score": 20,
+    "level": "本科",
+    "province": "福建省",
+    "kzy_code": 17094,
+    "f985": false,
+    "f211": false,
+    "dual_class": false
+  },
+  {
+    "name": "莆田学院",
+    "score": 20,
+    "level": "本科",
+    "province": "福建省",
+    "kzy_code": 55783,
+    "f985": false,
+    "f211": false,
+    "dual_class": false
+  },
+  {
+    "name": "厦门医学院",
+    "score": 20,
+    "level": "本科",
+    "province": "福建省",
+    "kzy_code": 82875,
+    "f985": false,
+    "f211": false,
+    "dual_class": false
+  },
+  {
+    "name": "闽南理工学院",
+    "score": 20,
+    "level": "本科",
+    "province": "福建省",
+    "kzy_code": 7009,
+    "f985": false,
+    "f211": false,
+    "dual_class": false
+  },
+  {
+    "name": "泉州职业技术大学",
+    "score": 20,
+    "level": "本科",
+    "province": "福建省",
+    "kzy_code": 51227,
+    "f985": false,
+    "f211": false,
+    "dual_class": false
+  },
+  {
+    "name": "福州工商学院",
+    "score": 20,
+    "level": "本科",
+    "province": "福建省",
+    "kzy_code": 8140,
+    "f985": false,
+    "f211": false,
+    "dual_class": false
+  },
+  {
+    "name": "阳光学院",
+    "score": 20,
+    "level": "本科",
+    "province": "福建省",
+    "kzy_code": 59833,
+    "f985": false,
+    "f211": false,
+    "dual_class": false
+  },
+  {
+    "name": "福建师范大学协和学院",
+    "score": 20,
+    "level": "本科",
+    "province": "福建省",
+    "kzy_code": 72676,
+    "f985": false,
+    "f211": false,
+    "dual_class": false
+  },
+  {
+    "name": "福建江夏学院",
+    "score": 20,
+    "level": "本科",
+    "province": "福建省",
+    "kzy_code": 7313,
+    "f985": false,
+    "f211": false,
+    "dual_class": false
+  },
+  {
+    "name": "福州理工学院",
+    "score": 20,
+    "level": "本科",
+    "province": "福建省",
+    "kzy_code": 3359,
+    "f985": false,
+    "f211": false,
+    "dual_class": false
+  },
+  {
+    "name": "福建农林大学金山学院",
+    "score": 20,
+    "level": "本科",
+    "province": "福建省",
+    "kzy_code": 9116,
+    "f985": false,
+    "f211": false,
+    "dual_class": false
+  },
+  {
+    "name": "福建福耀科技大学",
+    "score": 20,
+    "level": "本科",
+    "province": "福建省",
+    "kzy_code": 957310,
+    "f985": false,
+    "f211": false,
+    "dual_class": false
+  },
+  {
+    "name": "黎明职业大学",
+    "score": 20,
+    "level": "本科",
+    "province": "福建省",
+    "kzy_code": 66737,
+    "f985": false,
+    "f211": false,
+    "dual_class": false
+  },
+  {
+    "name": "景德镇陶瓷大学",
+    "score": 20,
+    "level": "本科",
+    "province": "江西省",
+    "kzy_code": 32680,
+    "f985": false,
+    "f211": false,
+    "dual_class": false
+  },
+  {
+    "name": "景德镇学院",
+    "score": 20,
+    "level": "本科",
+    "province": "江西省",
+    "kzy_code": 64647,
+    "f985": false,
+    "f211": false,
+    "dual_class": false
+  },
+  {
+    "name": "萍乡学院",
+    "score": 20,
+    "level": "本科",
+    "province": "江西省",
+    "kzy_code": 45465,
+    "f985": false,
+    "f211": false,
+    "dual_class": false
+  },
+  {
+    "name": "江西警察学院",
+    "score": 20,
+    "level": "本科",
+    "province": "江西省",
+    "kzy_code": 69743,
+    "f985": false,
+    "f211": false,
+    "dual_class": false
+  },
+  {
+    "name": "南昌大学共青学院",
+    "score": 20,
+    "level": "本科",
+    "province": "江西省",
+    "kzy_code": 77497,
+    "f985": false,
+    "f211": false,
+    "dual_class": false
+  },
+  {
+    "name": "赣南师范大学科技学院",
+    "score": 20,
+    "level": "本科",
+    "province": "江西省",
+    "kzy_code": 71677,
+    "f985": false,
+    "f211": false,
+    "dual_class": false
+  },
+  {
+    "name": "南昌应用技术师范学院",
+    "score": 20,
+    "level": "本科",
+    "province": "江西省",
+    "kzy_code": 86537,
+    "f985": false,
+    "f211": false,
+    "dual_class": false
+  },
+  {
+    "name": "豫章师范学院",
+    "score": 20,
+    "level": "本科",
+    "province": "江西省",
+    "kzy_code": 21616,
+    "f985": false,
+    "f211": false,
+    "dual_class": false
+  },
+  {
+    "name": "江西软件职业技术大学",
+    "score": 20,
+    "level": "本科",
+    "province": "江西省",
+    "kzy_code": 54977,
+    "f985": false,
+    "f211": false,
+    "dual_class": false
+  },
+  {
+    "name": "江西飞行学院",
+    "score": 20,
+    "level": "本科",
+    "province": "江西省",
+    "kzy_code": 18253,
+    "f985": false,
+    "f211": false,
+    "dual_class": false
+  },
+  {
+    "name": "江西职业技术大学",
+    "score": 20,
+    "level": "本科",
+    "province": "江西省",
+    "kzy_code": 27769,
+    "f985": false,
+    "f211": false,
+    "dual_class": false
+  },
+  {
+    "name": "九江科技职业大学",
+    "score": 20,
+    "level": "本科",
+    "province": "江西省",
+    "kzy_code": 61005,
+    "f985": false,
+    "f211": false,
+    "dual_class": false
+  },
+  {
+    "name": "南昌科技职业大学",
+    "score": 20,
+    "level": "本科",
+    "province": "江西省",
+    "kzy_code": 14779,
+    "f985": false,
+    "f211": false,
+    "dual_class": false
+  },
+  {
+    "name": "江西外语外贸职业大学",
+    "score": 20,
+    "level": "本科",
+    "province": "江西省",
+    "kzy_code": 11769,
+    "f985": false,
+    "f211": false,
+    "dual_class": false
+  },
+  {
+    "name": "山东体育学院",
+    "score": 20,
+    "level": "本科",
+    "province": "山东省",
+    "kzy_code": 46106,
+    "f985": false,
+    "f211": false,
+    "dual_class": false
+  },
+  {
+    "name": "山东艺术学院",
+    "score": 20,
+    "level": "本科",
+    "province": "山东省",
+    "kzy_code": 16262,
+    "f985": false,
+    "f211": false,
+    "dual_class": false
+  },
+  {
+    "name": "山东工艺美术学院",
+    "score": 20,
+    "level": "本科",
+    "province": "山东省",
+    "kzy_code": 77675,
+    "f985": false,
+    "f211": false,
+    "dual_class": false
+  },
+  {
+    "name": "山东警察学院",
+    "score": 20,
+    "level": "本科",
+    "province": "山东省",
+    "kzy_code": 54696,
+    "f985": false,
+    "f211": false,
+    "dual_class": false
+  },
+  {
+    "name": "山东财经大学燕山学院",
+    "score": 20,
+    "level": "本科",
+    "province": "山东省",
+    "kzy_code": 83640,
+    "f985": false,
+    "f211": false,
+    "dual_class": false
+  },
+  {
+    "name": "齐鲁师范学院",
+    "score": 20,
+    "level": "本科",
+    "province": "山东省",
+    "kzy_code": 50318,
+    "f985": false,
+    "f211": false,
+    "dual_class": false
+  },
+  {
+    "name": "康复大学",
+    "score": 20,
+    "level": "本科",
+    "province": "山东省",
+    "kzy_code": 96987,
+    "f985": false,
+    "f211": false,
+    "dual_class": false
+  },
+  {
+    "name": "淄博职业技术大学",
+    "score": 20,
+    "level": "本科",
+    "province": "山东省",
+    "kzy_code": 80230,
+    "f985": false,
+    "f211": false,
+    "dual_class": false
+  },
+  {
+    "name": "临沂工学院",
+    "score": 20,
+    "level": "本科",
+    "province": "山东省",
+    "kzy_code": 368609,
+    "f985": false,
+    "f211": false,
+    "dual_class": false
+  },
+  {
+    "name": "山东科技职业大学",
+    "score": 20,
+    "level": "本科",
+    "province": "山东省",
+    "kzy_code": 22119,
+    "f985": false,
+    "f211": false,
+    "dual_class": false
+  },
+  {
+    "name": "河南牧业经济学院",
+    "score": 20,
+    "level": "本科",
+    "province": "河南省",
+    "kzy_code": 38631,
+    "f985": false,
+    "f211": false,
+    "dual_class": false
+  },
+  {
+    "name": "信阳师范大学",
+    "score": 20,
+    "level": "本科",
+    "province": "河南省",
+    "kzy_code": 54684,
+    "f985": false,
+    "f211": false,
+    "dual_class": false
+  },
+  {
+    "name": "信阳农林学院",
+    "score": 20,
+    "level": "本科",
+    "province": "河南省",
+    "kzy_code": 73536,
+    "f985": false,
+    "f211": false,
+    "dual_class": false
+  },
+  {
+    "name": "河南工学院",
+    "score": 20,
+    "level": "本科",
+    "province": "河南省",
+    "kzy_code": 39027,
+    "f985": false,
+    "f211": false,
+    "dual_class": false
+  },
+  {
+    "name": "河南警察学院",
+    "score": 20,
+    "level": "本科",
+    "province": "河南省",
+    "kzy_code": 32774,
+    "f985": false,
+    "f211": false,
+    "dual_class": false
+  },
+  {
+    "name": "黄河科技学院",
+    "score": 20,
+    "level": "本科",
+    "province": "河南省",
+    "kzy_code": 49483,
+    "f985": false,
+    "f211": false,
+    "dual_class": false
+  },
+  {
+    "name": "郑州警察学院",
+    "score": 20,
+    "level": "本科",
+    "province": "河南省",
+    "kzy_code": 10505,
+    "f985": false,
+    "f211": false,
+    "dual_class": false
+  },
+  {
+    "name": "黄河交通学院",
+    "score": 20,
+    "level": "本科",
+    "province": "河南省",
+    "kzy_code": 65080,
+    "f985": false,
+    "f211": false,
+    "dual_class": false
+  },
+  {
+    "name": "河南开封科技传媒学院",
+    "score": 20,
+    "level": "本科",
+    "province": "河南省",
+    "kzy_code": 15287,
+    "f985": false,
+    "f211": false,
+    "dual_class": false
+  },
+  {
+    "name": "中原科技学院",
+    "score": 20,
+    "level": "本科",
+    "province": "河南省",
+    "kzy_code": 53455,
+    "f985": false,
+    "f211": false,
+    "dual_class": false
+  },
+  {
+    "name": "信阳学院",
+    "score": 20,
+    "level": "本科",
+    "province": "河南省",
+    "kzy_code": 5663,
+    "f985": false,
+    "f211": false,
+    "dual_class": false
+  },
+  {
+    "name": "安阳学院",
+    "score": 20,
+    "level": "本科",
+    "province": "河南省",
+    "kzy_code": 18799,
+    "f985": false,
+    "f211": false,
+    "dual_class": false
+  },
+  {
+    "name": "豫北医学院",
+    "score": 20,
+    "level": "本科",
+    "province": "河南省",
+    "kzy_code": 60267,
+    "f985": false,
+    "f211": false,
+    "dual_class": false
+  },
+  {
+    "name": "新乡工程学院",
+    "score": 20,
+    "level": "本科",
+    "province": "河南省",
+    "kzy_code": 15341,
+    "f985": false,
+    "f211": false,
+    "dual_class": false
+  },
+  {
+    "name": "郑州工商学院",
+    "score": 20,
+    "level": "本科",
+    "province": "河南省",
+    "kzy_code": 56194,
+    "f985": false,
+    "f211": false,
+    "dual_class": false
+  },
+  {
+    "name": "商丘学院",
+    "score": 20,
+    "level": "本科",
+    "province": "河南省",
+    "kzy_code": 79549,
+    "f985": false,
+    "f211": false,
+    "dual_class": false
+  },
+  {
+    "name": "河南科技职业大学",
+    "score": 20,
+    "level": "本科",
+    "province": "河南省",
+    "kzy_code": 33734,
+    "f985": false,
+    "f211": false,
+    "dual_class": false
+  }
+]

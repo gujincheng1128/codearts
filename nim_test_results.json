@@ -1,0 +1,191 @@
+{
+  "chat": [
+    [
+      "z-ai/glm-5.3-flash",
+      false,
+      "TimeoutError: The read operation timed out",
+      {}
+    ],
+    [
+      "moonshotai/kimi-k3.1-pro",
+      false,
+      "TimeoutError: The read operation timed out",
+      {}
+    ],
+    [
+      "nvidia/nemotron-3-ultra-550b-a55b",
+      true,
+      "你好，我是由NVIDIA的研究人员训练的语言模型Nemotron 3 Ultra。",
+      {
+        "prompt_tokens": 35,
+        "completion_tokens": 48,
+        "total_tokens": 83,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 19
+        }
+      }
+    ],
+    [
+      "nvidia/nemotron-3.5-lightning-30b-a3b",
+      true,
+      "[仅思考] Here's a thinking process:\n\n1.  **Analyze User Input:**\n   - User says: \"你好，请用一句",
+      {
+        "prompt_tokens": 35,
+        "completion_tokens": 60,
+        "total_tokens": 95,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 60
+        }
+      }
+    ],
+    [
+      "nvidia/nemotron-3.5-super-vl-120b-a12b",
+      true,
+      "[仅思考] 用户要求用一句话介绍自己，并说明模型名称。我需要简洁明了地回答，用中文。\n\n我是由 NVIDIA 研究人员训练的语言模型。\n\n一句话介绍：我是一个由 N",
+      {
+        "prompt_tokens": 35,
+        "completion_tokens": 60,
+        "total_tokens": 95,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 60
+        }
+      }
+    ],
+    [
+      "nvidia/nemotron-3.5-bolt-e4b",
+      true,
+      "我是一个大型语言模型，我的模型名称是未明确指定的，但我可以为您提供信息和帮助。",
+      {
+        "prompt_tokens": 24,
+        "completion_tokens": 23,
+        "total_tokens": 47,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        }
+      }
+    ],
+    [
+      "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
+      true,
+      "[仅思考] The user asks in Chinese: \"你好，请用一句话介绍你自己，并说明你的模型名称。\" They want a one-sentence in",
+      {
+        "prompt_tokens": 35,
+        "completion_tokens": 60,
+        "total_tokens": 95,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 60
+        }
+      }
+    ],
+    [
+      "mistralai/mistral-large-4-1t-a52b",
+      true,
+      "[仅思考] 用户要求我用一句话介绍自己，并说明模型名称。需要简洁明了。\n\n我是AI助手，由Mistral AI开发，模型名称是Mistral Large。\n\n一句话介绍：我",
+      {
+        "prompt_tokens": 30,
+        "completion_tokens": 60,
+        "total_tokens": 90,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 59
+        }
+      }
+    ],
+    [
+      "minimaxai/minimax-m3.1-flash",
+      true,
+      "[仅思考] We need answer in Chinese, one sentence introduce self and state model name. Nee",
+      {
+        "prompt_tokens": 190,
+        "completion_tokens": 60,
+        "total_tokens": 250,
+        "prompt_tokens_details": {
+          "cached_tokens": 128
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 59
+        }
+      }
+    ],
+    [
+      "google/gemma-3-12b-it",
+      false,
+      "HTTP 404: {\"status\":404,\"title\":\"Not Found\",\"detail\":\"Function 'ee47df99-c92b-4dc9-b3a7-f3fb0f087b73': Not found for account 'ZNQ9CzZXjD5we3feCXWlxpQtDd-a0MaM8WeyCRwDKMQ'\"}",
+      {}
+    ],
+    [
+      "google/gemma-3-4b-it",
+      false,
+      "HTTP 404: {\"status\":404,\"title\":\"Not Found\",\"detail\":\"Function 'c322f327-55a3-4af3-a91f-c757e2b8b135': Not found for account 'ZNQ9CzZXjD5we3feCXWlxpQtDd-a0MaM8WeyCRwDKMQ'\"}",
+      {}
+    ],
+    [
+      "stepfun-ai/step-5-preview",
+      true,
+      "[仅思考] 好的，用户让我用一句话介绍自己并说明模型名称。首先，我需要确认用户的需求是什么。可能他们想快速了解我的身份和背景，或者是在测试我的回应是否简洁准确。\n\n接下来，",
+      {
+        "prompt_tokens": 25,
+        "completion_tokens": 60,
+        "total_tokens": 85,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 60
+        }
+      }
+    ],
+    [
+      "poolside/laguna-xs-2.1",
+      true,
+      "你好！我是通义千问，阿里巴巴集团旗下的超大规模语言模型。",
+      {
+        "prompt_tokens": 58,
+        "completion_tokens": 29,
+        "total_tokens": 87,
+        "prompt_tokens_details": {
+          "cached_tokens": 32
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        }
+      }
+    ],
+    [
+      "bigcode/starcoder2-15b",
+      false,
+      "HTTP 404: 404 page not found\n",
+      {}
+    ],
+    [
+      "nvidia/riva-translate-4b-instruct-v2",
+      false,
+      "TimeoutError: The read operation timed out",
+      {}
+    ],
+    [
+      "nvidia/cosmos-reason2-8b",
+      false,
+      "HTTP 404: {\"status\":404,\"title\":\"Not Found\",\"detail\":\"Function 'e199b43b-6c62-4a63-9379-f60e1a953236': Not found for account 'ZNQ9CzZXjD5we3feCXWlxpQtDd-a0MaM8WeyCRwDKMQ'\"}",
+      {}
+    ]
+  ],
+  "vision_only": true
+}

@@ -1,0 +1,318 @@
+{
+  "layer_name": "ACOS (Automated Closed-Loop Operating System)",
+  "layer_id": "L7",
+  "description": "自动化闭环操作系统，负责学习、测试、复盘、沉淀、迭代自动化闭环",
+  "version": "2.0.0",
+  "created_at": "2026-06-05T12:28:00+08:00",
+  "updated_at": "2026-06-05T12:28:00+08:00",
+  
+  "input": {
+    "description": "知识沉淀结果、知识检索结果、知识更新结果、知识复用结果、自动更新结果、避坑库管理结果",
+    "parameters": {
+      "knowledge_precipitation_result": {
+        "type": "object",
+        "required": true,
+        "description": "来自KMOS+KRAS的知识沉淀结果"
+      },
+      "knowledge_retrieval_result": {
+        "type": "object",
+        "required": true,
+        "description": "来自KMOS+KRAS的知识检索结果"
+      },
+      "knowledge_update_result": {
+        "type": "object",
+        "required": true,
+        "description": "来自KMOS+KRAS的知识更新结果"
+      },
+      "knowledge_reuse_result": {
+        "type": "object",
+        "required": false,
+        "description": "来自KMOS+KRAS的知识复用结果"
+      },
+      "automatic_update_result": {
+        "type": "object",
+        "required": false,
+        "description": "来自KMOS+KRAS的自动更新结果"
+      },
+      "pitfall_library_management_result": {
+        "type": "object",
+        "required": false,
+        "description": "来自KMOS+KRAS的避坑库管理结果"
+      }
+    }
+  },
+  
+  "output": {
+    "description": "学习结果、测试结果、复盘结果、沉淀结果、迭代结果",
+    "parameters": {
+      "learning_result": {
+        "type": "object",
+        "required": true,
+        "description": "学习结果"
+      },
+      "testing_result": {
+        "type": "object",
+        "required": true,
+        "description": "测试结果"
+      },
+      "review_result": {
+        "type": "object",
+        "required": true,
+        "description": "复盘结果"
+      },
+      "precipitation_result": {
+        "type": "object",
+        "required": true,
+        "description": "沉淀结果"
+      },
+      "iteration_result": {
+        "type": "object",
+        "required": true,
+        "description": "迭代结果"
+      }
+    }
+  },
+  
+  "trigger_conditions": {
+    "description": "KMOS+KRAS Layer处理完成后，或定时触发，或用户反馈时，或异常检测时",
+    "rules": [
+      {
+        "condition": "KMOS+KRAS Layer完成处理",
+        "action": "激活ACOS Layer"
+      },
+      {
+        "condition": "定时触发（如每天凌晨2点）",
+        "action": "激活ACOS Layer"
+      },
+      {
+        "condition": "用户反馈",
+        "action": "立即激活ACOS Layer"
+      },
+      {
+        "condition": "异常检测",
+        "action": "立即激活ACOS Layer"
+      }
+    ]
+  },
+  
+  "next_layer": {
+    "description": "SMS+VMOS Layer",
+    "layer_id": "L8",
+    "layer_name": "SMS+VMOS (Self-improvement & Version Management Operating System)"
+  },
+  
+  "dynamic_activation": {
+    "description": "仅当学习、测试、复盘、沉淀、迭代任务时激活",
+    "activation_condition": "learning_testing_review_precipitation_iteration_task",
+    "priority": "medium"
+  },
+  
+  "closed_loop_stages": {
+    "description": "闭环阶段（5阶段）",
+    "stages": [
+      {
+        "stage": 1,
+        "name": "学习",
+        "description": "知识获取、分类、验证",
+        "metrics": [
+          {
+            "name": "知识获取率",
+            "formula": "获取的知识数 / 总知识数",
+            "target_value": 0.80,
+            "current_value": 0.76
+          },
+          {
+            "name": "验证通过率",
+            "formula": "通过验证的知识数 / 总验证知识数",
+            "target_value": 0.90,
+            "current_value": 0.87
+          }
+        ]
+      },
+      {
+        "stage": 2,
+        "name": "测试",
+        "description": "场景生成、执行、结果收集",
+        "metrics": [
+          {
+            "name": "测试通过率",
+            "formula": "通过的测试数 / 总测试数",
+            "target_value": 0.85,
+            "current_value": 0.82
+          },
+          {
+            "name": "测试覆盖率",
+            "formula": "覆盖的场景数 / 总场景数",
+            "target_value": 0.90,
+            "current_value": 0.86
+          }
+        ]
+      },
+      {
+        "stage": 3,
+        "name": "复盘",
+        "description": "结果分析、不足识别、改进方向",
+        "metrics": [
+          {
+            "name": "不足识别准确率",
+            "formula": "正确识别的不足数 / 总不足数",
+            "target_value": 0.80,
+            "current_value": 0.77
+          },
+          {
+            "name": "改进方向有效性",
+            "formula": "有效的改进方向数 / 总改进方向数",
+            "target_value": 0.75,
+            "current_value": 0.72
+          }
+        ]
+      },
+      {
+        "stage": 4,
+        "name": "沉淀",
+        "description": "知识固化、索引、更新",
+        "metrics": [
+          {
+            "name": "固化率",
+            "formula": "固化的知识数 / 总知识数",
+            "target_value": 0.95,
+            "current_value": 0.92
+          },
+          {
+            "name": "检索准确率",
+            "formula": "正确检索的知识数 / 总检索数",
+            "target_value": 0.90,
+            "current_value": 0.87
+          }
+        ]
+      },
+      {
+        "stage": 5,
+        "name": "迭代",
+        "description": "流程优化、参数调整、新循环",
+        "metrics": [
+          {
+            "name": "流程优化率",
+            "formula": "优化的流程数 / 总流程数",
+            "target_value": 0.70,
+            "current_value": 0.67
+          },
+          {
+            "name": "循环时间",
+            "formula": "完成一个闭环的时间",
+            "target_value": 24,
+            "current_value": 28,
+            "unit": "小时"
+          }
+        ]
+      }
+    ]
+  },
+  
+  "trigger_types": {
+    "description": "触发器类型（4类）",
+    "types": [
+      {
+        "type": "任务完成触发器",
+        "description": "当一个任务完成时，触发学习阶段"
+      },
+      {
+        "type": "定时触发器",
+        "description": "定时触发测试阶段（如每天凌晨2点）"
+      },
+      {
+        "type": "用户反馈触发器",
+        "description": "当用户提供反馈时，触发复盘阶段"
+      },
+      {
+        "type": "异常触发器",
+        "description": "当检测到异常时，触发沉淀阶段"
+      }
+    ]
+  },
+  
+  "performance_metrics": {
+    "description": "性能指标",
+    "metrics": [
+      {
+        "name": "学习效果",
+        "formula": "f(知识获取率, 验证通过率)",
+        "target_value": 0.85,
+        "current_value": 0.82
+      },
+      {
+        "name": "测试效果",
+        "formula": "f(测试通过率, 测试覆盖率)",
+        "target_value": 0.88,
+        "current_value": 0.84
+      },
+      {
+        "name": "复盘效果",
+        "formula": "f(不足识别准确率, 改进方向有效性)",
+        "target_value": 0.78,
+        "current_value": 0.75
+      },
+      {
+        "name": "沉淀效果",
+        "formula": "f(固化率, 检索准确率)",
+        "target_value": 0.93,
+        "current_value": 0.90
+      },
+      {
+        "name": "迭代效果",
+        "formula": "f(流程优化率, 循环时间)",
+        "target_value": 0.72,
+        "current_value": 0.69
+      }
+    ]
+  },
+  
+  "error_handling": {
+    "description": "错误处理",
+    "error_types": [
+      {
+        "type": "学习失败",
+        "handling_strategy": "记录错误，重试学习"
+      },
+      {
+        "type": "测试失败",
+        "handling_strategy": "记录错误，重试测试"
+      },
+      {
+        "type": "复盘失败",
+        "handling_strategy": "记录错误，重试复盘"
+      },
+      {
+        "type": "沉淀失败",
+        "handling_strategy": "记录错误，重试沉淀"
+      },
+      {
+        "type": "迭代失败",
+        "handling_strategy": "记录错误，重试迭代"
+      }
+    ]
+  },
+  
+  "examples": [
+    {
+      "input": "任务完成：Python性能优化任务完成",
+      "output": {
+        "learning_result": "学习结果：获取了Python性能优化知识，验证通过",
+        "testing_result": "测试结果：生成了Python性能优化测试场景，测试通过",
+        "review_result": "复盘结果：识别了Python性能优化的不足，改进方向为优化算法",
+        "precipitation_result": "沉淀结果：固化了Python性能优化知识，更新了索引",
+        "iteration_result": "迭代结果：优化了Python性能优化流程，调整了参数"
+      }
+    },
+    {
+      "input": "定时触发：每天凌晨2点",
+      "output": {
+        "learning_result": "学习结果：获取了每日新知识，验证通过",
+        "testing_result": "测试结果：生成了每日测试场景，测试通过",
+        "review_result": "复盘结果：识别了每日不足，改进方向为优化流程",
+        "precipitation_result": "沉淀结果：固化了每日知识，更新了索引",
+        "iteration_result": "迭代结果：优化了每日流程，调整了参数"
+      }
+    }
+  ]
+}

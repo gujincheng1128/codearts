@@ -1,0 +1,59 @@
+def _eol_url(uri: str, year, page: int, size: int, category: str = '',
+             province_id=None) -> str:
+    """构造 EOL(gaokao.cn) 接口 URL。
+
+    :param uri: 接口路径，如 ``apidata/api/gk/score/special``
+    :param year: 年份
+    :param page: 页码（从 1 开始）
+    :param size: 每页条数（special 上限 20、school 上限 100，超限返回空）
+    :param category: 科类（物理类/历史类）；为空则不拼该参数
+    :param province_id: 省份 ID，默认黑龙江（``HLJ_PROVINCE_ID``）
+    """
+    url = (f'{CRAWL_BASE_URLS["eol_api"]}'
+           f'&local_province_id={HLJ_PROVINCE_ID if province_id is None else province_id}'
+           f'&uri={uri}'
+           f'&year={year}&page={page}&size={size}')
+    if category:
+        url += f'&local_type_name={urllib.parse.quote(category)}'
+    return url
+
+
+def _eol_rate_limit_wait(rate_limits: int) -> int:
+    """按累计限速次数返回退避秒数（90s 起线性增长，上限 600s）。"""
+    return min(90 * rate_limits, 600)
+
+
+def _eol_parse_score(item: dict):
+    """从 EOL 条目解析 ``(最低分, 最低位次)``。
+
+    分数缺失或非法时返回 ``(None, None)``（调用方应跳过该条）；
+    位次缺失属常见情况（部分年份不公布），此时位次为 None 而分数仍有效。
+    非 dict 入参（脏数据）按缺分处理，避免 AttributeError。
+    """
+    if not isinstance(item, dict):
+        return None, None
+    raw_score = item.get('min')
+    if raw_score in ('-', '', None):
+        return None, None
+    try:
+        score = int(raw_score)
+    except (ValueError, TypeError):
+        return None, None
+
+    raw_rank = item.get('min_section')
+    if raw_rank in ('-', '', None, 0):
+        return score, None
+    try:
+        return score, int(raw_rank)
+    except (ValueError, TypeError):
+        return score, None
+
+
+def _eol_special_record(item: dict, year, score: int, rank, with_series: bool = True) -> dict:
+    """构建专业级(score/special)记录。
+
+    非 dict 入参（脏数据）按空条目处理，保证始终返回 dict 契约。
+    """
+    if not isinstance(item, dict):
+        item = {}
+    lt = item.get('local_type_nam

@@ -1,0 +1,73 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>GaokaoVolunteer.Models</name>
+    </assembly>
+    <members>
+        <member name="T:GaokaoVolunteer.Models.AdmissionLineData">
+            <summary>
+            投档线数据（内部使用）
+            </summary>
+        </member>
+        <member name="T:GaokaoVolunteer.Models.MajorData">
+            <summary>
+            专业数据（内部使用）
+            </summary>
+        </member>
+        <member name="T:GaokaoVolunteer.Models.ScoreSegment">
+            <summary>
+            一分一段表数据
+            </summary>
+        </member>
+        <member name="T:GaokaoVolunteer.Models.AdmissionLine">
+            <summary>
+            投档线数据
+            </summary>
+        </member>
+        <member name="T:GaokaoVolunteer.Models.AdmissionPlan">
+            <summary>
+            招生计划
+            </summary>
+        </member>
+        <member name="T:GaokaoVolunteer.Models.University">
+            <summary>
+            院校信息
+            </summary>
+        </member>
+        <member name="T:GaokaoVolunteer.Models.User">
+            <summary>
+            用户信息
+            </summary>
+        </member>
+        <member name="T:GaokaoVolunteer.Models.StudentProfile">
+            <summary>
+            考生档案
+            </summary>
+        </member>
+        <member name="P:GaokaoVolunteer.Models.StudentProfile.Score">
+            <summary>
+            高考分数（有效范围 0-750）
+            </summary>
+        </member>
+        <member name="P:GaokaoVolunteer.Models.StudentProfile.Rank">
+            <summary>
+            全省位次（必须为正数）
+            </summary>
+        </member>
+        <member name="T:GaokaoVolunteer.Models.VolunteerScheme">
+            <summary>
+            志愿方案
+            </summary>
+        </member>
+        <member name="T:GaokaoVolunteer.Models.VolunteerItem">
+            <summary>
+            志愿条目
+            </summary>
+        </member>
+        <member name="T:GaokaoVolunteer.Models.CandidateUniversity">
+            <summary>
+            候选院校信息（推荐算法输出）
+            </summary>
+        </member>
+    </members>
+</doc>

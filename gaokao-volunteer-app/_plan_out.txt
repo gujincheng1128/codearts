@@ -1,0 +1,91 @@
+方法总数 119，唯一 119，重名 无
+
+未分组方法: ['fetch_gaokao_cn_supplement', '_gaokao_cn_fetch_pages', '_gaokao_cn_merge', 'watchdog_running']
+
+=== 各组跨组依赖 (调用方组 → 被调方组) ===
+
+[net] 外部依赖 top25:
+   kzy      _search_kzy_code_v2                        x2
+   kzy      _crawl_school_v2                           x2
+   kzy      _new_kzy_session                           x1
+   kzy      _probe_has_data_v2                         x1
+
+[kzy] 外部依赖 top25:
+   net      _log                                       x34
+   net      _safe_save_builtin                         x4
+   net      _load_builtin_dict                         x2
+   net      _seed_dedup_caches                         x2
+   net      _merge_kzy_record                          x2
+   helper   _eol_url                                   x2
+   helper   _eol_parse_score                           x2
+   net      _normalize_category                        x1
+   net      _rebuild_toudang_groups_from_mt            x1
+   net      _count_coverage                            x1
+   helper   _norm_province_key                         x1
+   helper   _seed_mt_dedup                             x1
+   helper   _collect_school_names                      x1
+   helper   _eol_rate_limit_wait                       x1
+   helper   _eol_special_record                        x1
+   helper   _eol_school_record                         x1
+   net      _append_dedup_tg                           x1
+
+[chsi] 外部依赖 top25:
+   net      _log                                       x18
+   net      _load_builtin_dict                         x2
+   net      _log_coverage                              x2
+   net      _safe_save_builtin                         x2
+   net      _fetch_html                                x1
+   net      _get_covered_schools                       x1
+
+[gk100] 外部依赖 top25:
+   net      _log                                       x36
+   net      _safe_save_builtin                         x4
+   net      _load_builtin_dict                         x3
+   net      _log_coverage                              x1
+   net      _seed_dedup_caches                         x1
+   net      _rebuild_toudang_groups_from_mt            x1
+   net      _count_coverage                            x1
+   net      _append_dedup_tg                           x1
+
+[eol] 外部依赖 top25:
+   net      _log                                       x57
+   net      _safe_save_builtin                         x8
+   net      _load_builtin_dict                         x4
+   helper   _eol_url                                   x3
+   net      _seed_dedup_caches                         x3
+   helper   _eol_rate_limit_wait                       x2
+   helper   _eol_parse_score                           x2
+   net      _normalize_category                        x2
+   net      _rebuild_toudang_groups_from_mt            x1
+   net      _log_coverage                              x1
+   helper   _collect_school_names                      x1
+   helper   _eol_special_record                        x1
+   helper   _eol_school_record                         x1
+   helper   _rec_eol_school_id                         x1
+   net      _safe_json_get                             x1
+
+[auto] 外部依赖 top25:
+   net      _log                                       x34
+   net      _save_crawl_cache                          x3
+   net      _save_probe_cache                          x3
+   net      _merge_crawl_to_builtin                    x2
+   net      _safe_save_builtin                         x2
+   chsi     fetch_chsi_supplement                      x2
+   ?        fetch_gaokao_cn_supplement                 x2
+   kzy      _new_kzy_session                           x2
+   net      _load_builtin_dict                         x1
+   net      _load_probe_cache                          x1
+   net      _load_crawl_cache                          x1
+   net      _count_coverage                            x1
+   net      _log_coverage                              x1
+   helper   _norm_province_key                         x1
+   kzy      _probe_has_data_v2                         x1
+   kzy      _crawl_school_v2                           x1
+   kzy      _search_kzy_code_v2                        x1
+
+[watchdog] 外部依赖 top25:
+   eol      _fetch_all_provinces_table                 x1
+   net      _load_builtin_dict                         x1
+   eol      _fetch_all_provinces_crawl                 x1
+   net      _safe_save_builtin                         x1
+   net      cancel                                     x1

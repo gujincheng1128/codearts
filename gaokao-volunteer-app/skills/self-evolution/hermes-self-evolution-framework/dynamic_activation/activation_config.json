@@ -1,0 +1,77 @@
+{
+  "dynamic_layer_activation": {
+    "enabled": true,
+    "version": "2.0.0",
+    "last_updated": "2026-06-05T12:22:00+08:00",
+    "task_type_rules": {
+      "simple": {
+        "activated_layers": ["L1", "L2"],
+        "execution_time_target": 2.0,
+        "token_consumption_target": 300,
+        "description": "简单任务：激活L1（AROS）、L2（IOS）"
+      },
+      "complex": {
+        "activated_layers": ["L1", "L2", "L3", "L4", "L5", "L6"],
+        "execution_time_target": 6.0,
+        "token_consumption_target": 800,
+        "description": "复杂任务：激活L1-L6"
+      },
+      "optimization": {
+        "activated_layers": ["L4", "L5", "L6", "L8"],
+        "execution_time_target": 5.0,
+        "token_consumption_target": 700,
+        "description": "优化任务：激活L4、L5、L6、L8"
+      },
+      "error_recovery": {
+        "activated_layers": ["L3", "L4", "L6"],
+        "execution_time_target": 4.0,
+        "token_consumption_target": 500,
+        "description": "错误恢复任务：激活L3、L4、L6"
+      },
+      "closed_loop": {
+        "activated_layers": ["L7", "L8", "L9"],
+        "execution_time_target": 7.0,
+        "token_consumption_target": 900,
+        "description": "闭环任务：激活L7、L8、L9"
+      }
+    },
+    "complexity_threshold": {
+      "high": 80,
+      "medium": 50,
+      "low": 20,
+      "description": "复杂度评分阈值"
+    },
+    "priority_rules": {
+      "high": {
+        "additional_layers": ["L9"],
+        "execution_time_multiplier": 0.8,
+        "description": "高优先级：增加协调层，缩短执行时间"
+      },
+      "medium": {
+        "additional_layers": [],
+        "execution_time_multiplier": 1.0,
+        "description": "中优先级：无额外层，正常执行时间"
+      },
+      "low": {
+        "additional_layers": [],
+        "execution_time_multiplier": 1.2,
+        "description": "低优先级：无额外层，延长执行时间"
+      }
+    },
+    "performance_targets": {
+      "execution_time_improvement": -0.388,
+      "token_consumption_improvement": -0.271,
+      "memory_usage_improvement": -0.125,
+      "accuracy_improvement": 0.061,
+      "user_satisfaction_improvement": 0.071,
+      "description": "性能提升目标（负值表示减少，正值表示增加）"
+    },
+    "logging": {
+      "enabled": true,
+      "log_file": "activation_log.json",
+      "log_level": "INFO",
+      "max_log_entries": 1000,
+      "description": "日志记录配置"
+    }
+  }
+}

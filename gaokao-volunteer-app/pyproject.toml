@@ -1,0 +1,33 @@
+[tool.mypy]
+# 基础类型检查：严格但不过度，允许项目逐步引入类型注解
+python_version = "3.13"
+warn_return_any = true
+warn_unused_ignores = true
+disallow_untyped_defs = false
+disallow_any_generics = false
+
+# 忽略第三方未提供类型桩的模块
+ignore_missing_imports = true
+follow_imports = "silent"
+
+# 排除构建产物和第三方代码
+exclude = [
+    'archive',
+    'build',
+    'dist',
+    'dist_win10_v3',
+    'dist_win7_v3',
+    '_internal',
+    '_libs',
+    '.git',
+    '.venv',
+    '.workbuddy',
+]
+
+[[tool.mypy.overrides]]
+# 测试文件放宽检查
+module = [
+    "tests.*",
+]
+warn_return_any = false
+disallow_untyped_defs = false

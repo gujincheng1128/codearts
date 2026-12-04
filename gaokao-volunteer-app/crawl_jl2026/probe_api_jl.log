@@ -1,0 +1,10 @@
+prov=22 type=2073 code=0 numFound=24 got=10
+    {"name": "吉林大学", "local_batch_name": "本科批", "local_type_name": "物理类", "sg_name": "（030）", "sg_info": "首选物理，再选化学", "min": 653, "min_section": 1169, "year": 2026}
+    {"name": "吉林大学", "local_batch_name": "本科批", "local_type_name": "物理类", "sg_name": "（034）", "sg_info": "首选物理，再选化学", "min": 632, "min_section": 2655, "year": 2026}
+    {"name": "吉林大学", "local_batch_name": "本科批", "local_type_name": "物理类", "sg_name": "（041）", "sg_info": "首选物理，再选化学", "min": 625, "min_section": 3289, "year": 2026}
+
+prov=22 type=2074 code=0 numFound=7 got=7
+    {"name": "吉林大学", "local_batch_name": "本科批", "local_type_name": "历史类", "sg_name": "（004）", "sg_info": "首选历史，再选不限", "min": 631, "min_section": 337, "year": 2026}
+    {"name": "吉林大学", "local_batch_name": "提前批A段", "local_type_name": "历史类", "sg_name": "（001）", "sg_info": "首选历史，再选思想政治", "min": 618, "min_section": 555, "year": 2026}
+    {"name": "吉林大学", "local_batch_name": "本科批", "local_type_name": "历史类", "sg_name": "（007）", "sg_info": "首选历史，再选思想政治", "min": 604, "min_section": 895, "year": 2026}
+

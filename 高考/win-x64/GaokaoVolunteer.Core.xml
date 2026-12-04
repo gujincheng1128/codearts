@@ -1,0 +1,220 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>GaokaoVolunteer.Core</name>
+    </assembly>
+    <members>
+        <member name="T:GaokaoVolunteer.Core.VolunteerHelper">
+            <summary>
+            志愿填报通用工具方法（消除各处重复代码）
+            </summary>
+        </member>
+        <member name="F:GaokaoVolunteer.Core.VolunteerHelper.TotalSlots">
+            <summary>志愿总数量（黑龙江平行志愿）</summary>
+        </member>
+        <member name="F:GaokaoVolunteer.Core.VolunteerHelper.SteadyAllocation">
+            <summary>稳妥型分配方案（冲、稳、保、垫）</summary>
+        </member>
+        <member name="F:GaokaoVolunteer.Core.VolunteerHelper.AggressiveAllocation">
+            <summary>冲刺型分配方案（冲、稳、保、垫）</summary>
+        </member>
+        <member name="F:GaokaoVolunteer.Core.VolunteerHelper.ProbabilityRushHigh">
+            <summary>录取概率边界（冲）</summary>
+        </member>
+        <member name="F:GaokaoVolunteer.Core.VolunteerHelper.ProbabilityRushLow">
+            <summary>录取概率边界（冲）</summary>
+        </member>
+        <member name="F:GaokaoVolunteer.Core.VolunteerHelper.ProbabilityStableHigh">
+            <summary>录取概率边界（稳）</summary>
+        </member>
+        <member name="F:GaokaoVolunteer.Core.VolunteerHelper.ProbabilityStableLow">
+            <summary>录取概率边界（稳）</summary>
+        </member>
+        <member name="F:GaokaoVolunteer.Core.VolunteerHelper.ProbabilitySafeHigh">
+            <summary>录取概率边界（保）</summary>
+        </member>
+        <member name="F:GaokaoVolunteer.Core.VolunteerHelper.ProbabilitySafeLow">
+            <summary>录取概率边界（保）</summary>
+        </member>
+        <member name="F:GaokaoVolunteer.Core.VolunteerHelper.ProbabilityCushionHigh">
+            <summary>录取概率边界（垫）</summary>
+        </member>
+        <member name="F:GaokaoVolunteer.Core.VolunteerHelper.ProbabilityCushionLow">
+            <summary>录取概率边界（垫）</summary>
+        </member>
+        <member name="F:GaokaoVolunteer.Core.VolunteerHelper.RankPercentRushHigh">
+            <summary>位次百分比阈值（冲：院校位次比考生高）</summary>
+        </member>
+        <member name="F:GaokaoVolunteer.Core.VolunteerHelper.RankPercentRushLow">
+            <summary>位次百分比阈值（冲：院校位次比考生高）</summary>
+        </member>
+        <member name="F:GaokaoVolunteer.Core.VolunteerHelper.RankPercentCushionHigh">
+            <summary>位次百分比阈值（垫：院校位次比考生低）</summary>
+        </member>
+        <member name="F:GaokaoVolunteer.Core.VolunteerHelper.RankPercentCushionLow">
+            <summary>位次百分比阈值（垫：院校位次比考生低）</summary>
+        </member>
+        <member name="F:GaokaoVolunteer.Core.VolunteerHelper.TrendThreshold">
+            <summary>趋势判定阈值（分数波动）</summary>
+        </member>
+        <member name="F:GaokaoVolunteer.Core.VolunteerHelper.MaxScore">
+            <summary>高考满分</summary>
+        </member>
+        <member name="F:GaokaoVolunteer.Core.VolunteerHelper.PhysicsRankMultiplier">
+            <summary>物理类位次估算乘数</summary>
+        </member>
+        <member name="F:GaokaoVolunteer.Core.VolunteerHelper.HistoryRankMultiplier">
+            <summary>历史类位次估算乘数</summary>
+        </member>
+        <member name="F:GaokaoVolunteer.Core.VolunteerHelper.MinEstimatedRank">
+            <summary>位次估算最小值</summary>
+        </member>
+        <member name="M:GaokaoVolunteer.Core.VolunteerHelper.EstimateRank(System.Int32,System.String)">
+            <summary>
+            根据分数估算位次（当无一分一段数据时的备用方法）
+            </summary>
+            <param name="score">高考分数（有效范围 0-750）</param>
+            <param name="subject">科类（含"历史"为历史类，否则为物理类）</param>
+        </member>
+        <member name="M:GaokaoVolunteer.Core.VolunteerHelper.MapSubjectType(System.String)">
+            <summary>
+            标准化科类名称：含"历史"→"历史类"，否则→"物理类"
+            </summary>
+        </member>
+        <member name="F:GaokaoVolunteer.Core.VolunteerHelper.TopUniversityKeywords">
+            <summary>
+            顶尖院校名称关键词集合（C9 + 人大/北航/同济），使用 HashSet 实现 O(1) 查找
+            </summary>
+        </member>
+        <member name="M:GaokaoVolunteer.Core.VolunteerHelper.IsTopUniversity(System.String)">
+            <summary>
+            判断是否为顶尖院校（C9级别 + 人大/北航/同济）
+            </summary>
+        </member>
+        <member name="M:GaokaoVolunteer.Core.VolunteerHelper.GetUniversityLevel(System.String)">
+            <summary>
+            根据院校名称判断层次：985 / 211 / 省属重点 / 普通
+            </summary>
+            <remarks>
+            仅按名称推断，无法覆盖所有 211 院校。如需精确判断，请使用重载方法
+            <see cref="M:GaokaoVolunteer.Core.VolunteerHelper.GetUniversityLevel(System.String,System.String)"/> 并传入院校类型数据。
+            </remarks>
+        </member>
+        <member name="M:GaokaoVolunteer.Core.VolunteerHelper.GetUniversityLevel(System.String,System.String)">
+            <summary>
+            根据院校名称和类型数据判断层次：985 / 211 / 省属重点 / 普通
+            </summary>
+            <param name="name">院校名称</param>
+            <param name="universityType">院校类型标签（来自 University.Type，如 "985"、"211"、"双一流"、"普通"）</param>
+        </member>
+        <member name="F:GaokaoVolunteer.Core.VolunteerHelper.MajorCategoryKeywords">
+            <summary>
+            专业类别关键词映射（全项目统一，避免三处重复定义）
+            </summary>
+        </member>
+        <member name="M:GaokaoVolunteer.Core.VolunteerHelper.MatchMajor(System.String,System.String)">
+            <summary>
+            判断专业名称是否属于指定类别
+            </summary>
+        </member>
+        <member name="M:GaokaoVolunteer.Core.VolunteerHelper.FilterByMajorCategory``1(System.Collections.Generic.List{``0},System.String,System.Func{``0,System.String})">
+            <summary>
+            按专业类别筛选
+            </summary>
+        </member>
+        <member name="F:GaokaoVolunteer.Core.VolunteerHelper.DefaultControlLinePhysics">
+            <summary>物理类默认省控线</summary>
+        </member>
+        <member name="F:GaokaoVolunteer.Core.VolunteerHelper.DefaultControlLineHistory">
+            <summary>历史类默认省控线</summary>
+        </member>
+        <member name="M:GaokaoVolunteer.Core.VolunteerHelper.GetDefaultControlLine(System.String)">
+            <summary>
+            获取默认省控线
+            </summary>
+        </member>
+        <member name="M:GaokaoVolunteer.Core.VolunteerHelper.CalculateTrend(System.Collections.Generic.Dictionary{System.Int32,System.Int32},System.Int32)">
+            <summary>
+            计算趋势（上升/下降/稳定）
+            </summary>
+            <param name="yearScores">年份→分数映射，至少需要2年数据</param>
+            <param name="threshold">判定为稳定的分数波动阈值（默认10分）</param>
+        </member>
+        <member name="M:GaokaoVolunteer.Core.VolunteerHelper.CalculateSuggestion(System.Int32,System.Double)">
+            <summary>
+            计算建议（冲/稳/保/风险）
+            </summary>
+            <param name="studentScore">考生分数</param>
+            <param name="avgScore">院校近年平均录取分</param>
+        </member>
+        <member name="T:GaokaoVolunteer.Core.RiskLevel">
+            <summary>
+            统一风险等级枚举（全项目共享，消除 Algorithms/Services 重复定义）
+            </summary>
+        </member>
+        <member name="T:GaokaoVolunteer.Core.PerformanceMonitor">
+            <summary>
+            性能监控工具类（轻量级，零依赖）
+            </summary>
+        </member>
+        <member name="P:GaokaoVolunteer.Core.PerformanceMonitor.TotalQueries">
+            <summary>总查询数</summary>
+        </member>
+        <member name="P:GaokaoVolunteer.Core.PerformanceMonitor.SlowQueries">
+            <summary>慢查询数（&gt;100ms）</summary>
+        </member>
+        <member name="P:GaokaoVolunteer.Core.PerformanceMonitor.AverageTimeMs">
+            <summary>平均查询耗时（毫秒）</summary>
+        </member>
+        <member name="M:GaokaoVolunteer.Core.PerformanceMonitor.MeasureAsync``1(System.Func{System.Threading.Tasks.Task{``0}},System.String)">
+            <summary>
+            测量数据库查询性能
+            </summary>
+            <typeparam name="T">返回类型</typeparam>
+            <param name="operation">数据库操作</param>
+            <param name="operationName">操作名称（用于日志）</param>
+            <returns>操作结果</returns>
+        </member>
+        <member name="M:GaokaoVolunteer.Core.PerformanceMonitor.Measure``1(System.Func{``0},System.String)">
+            <summary>
+            测量同步操作性能
+            </summary>
+        </member>
+        <member name="M:GaokaoVolunteer.Core.PerformanceMonitor.MeasureAsync(System.Func{System.Threading.Tasks.Task},System.String)">
+            <summary>
+            测量无返回值操作性能
+            </summary>
+        </member>
+        <member name="M:GaokaoVolunteer.Core.PerformanceMonitor.RecordQuery(System.Int64,System.String,System.Boolean,System.String)">
+            <summary>
+            记录查询统计
+            </summary>
+        </member>
+        <member name="M:GaokaoVolunteer.Core.PerformanceMonitor.GetReport">
+            <summary>
+            获取性能统计报告
+            </summary>
+        </member>
+        <member name="M:GaokaoVolunteer.Core.PerformanceMonitor.Reset">
+            <summary>
+            重置统计数据
+            </summary>
+        </member>
+        <member name="M:GaokaoVolunteer.Core.PerformanceMonitor.BeginScope(System.String)">
+            <summary>
+            性能诊断范围（using语句块）
+            </summary>
+        </member>
+        <member name="T:GaokaoVolunteer.Core.PerformanceMonitor.PerformanceScope">
+            <summary>
+            性能诊断范围（IDisposable）
+            </summary>
+        </member>
+        <member name="T:GaokaoVolunteer.Core.Repositories.IRepository`1">
+            <summary>
+            通用仓储接口（预留，项目中暂无实现）
+            </summary>
+            <typeparam name="T">实体类型</typeparam>
+        </member>
+    </members>
+</doc>

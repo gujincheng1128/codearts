@@ -1,0 +1,63 @@
+..............................F.......................F................. [  8%]
+........................................................................ [ 16%]
+........................................................................ [ 24%]
+..............................................s.........F............... [ 32%]
+........................................................................ [ 40%]
+........................................................................ [ 48%]
+........................................................................ [ 56%]
+........................................................................ [ 65%]
+........................................................................ [ 73%]
+........................................................................ [ 81%]
+........................................................................ [ 89%]
+....................................F................................... [ 97%]
+.....................                                                    [100%]
+================================== FAILURES ===================================
+_____________ TestParseSectionValue.test_zero_string_returns_zero _____________
+
+self = <test_data_updater.TestParseSectionValue testMethod=test_zero_string_returns_zero>
+
+    def test_zero_string_returns_zero(self):
+>       self.assertEqual(DataUpdater._parse_section_value('0'), 0)
+E       AssertionError: None != 0
+
+tests\test_data_updater.py:176: AssertionError
+________________ test_parse_section_value_treats_zero_as_none _________________
+
+    def test_parse_section_value_treats_zero_as_none():
+        # 位次把整数 0 视为缺失（与分数不同）；字符串 "0" 仍解析为 0（保留原语义）
+        assert DataUpdater._parse_section_value(0) is None
+>       assert DataUpdater._parse_section_value("0") == 0
+E       AssertionError: assert None == 0
+E        +  where None = <function CoreMixin._parse_section_value at 0x000002AAB8A0D9E0>('0')
+E        +    where <function CoreMixin._parse_section_value at 0x000002AAB8A0D9E0> = DataUpdater._parse_section_value
+
+tests\test_data_updater_v31329.py:30: AssertionError
+_____________________________ test_eol_url_basic ______________________________
+
+    def test_eol_url_basic():
+        url = du._eol_url('apidata/api/gk/score/special', 2026, 1, 20, '物理类')
+        assert 'uri=apidata/api/gk/score/special' in url
+        assert 'year=2026' in url and 'page=1' in url and 'size=20' in url
+>       assert f'local_province_id={du.HLJ_PROVINCE_ID}' in url
+                                    ^^^^^^^^^^^^^^^^^^
+E       AttributeError: module 'gaokao_app.data_updater' has no attribute 'HLJ_PROVINCE_ID'
+
+tests\test_refactor_v31340.py:19: AttributeError
+_______ TestUtilsBoundaryGuards.test_match_province_category_bad_inputs _______
+
+self = <test_robustness_v31374.TestUtilsBoundaryGuards testMethod=test_match_province_category_bad_inputs>
+
+    def test_match_province_category_bad_inputs(self):
+        from gaokao_app.utils import match_province_category
+        self.assertFalse(match_province_category(None, "黑龙江", "物理类"))
+        self.assertFalse(match_province_category({"province": "黑龙江"}, None, "物理类"))
+>       self.assertFalse(match_province_category({"province": "黑龙江"}, "黑龙江", None))
+E       AssertionError: True is not false
+
+tests\test_robustness_v31374.py:165: AssertionError
+=========================== short test summary info ===========================
+FAILED tests/test_data_updater.py::TestParseSectionValue::test_zero_string_returns_zero
+FAILED tests/test_data_updater_v31329.py::test_parse_section_value_treats_zero_as_none
+FAILED tests/test_refactor_v31340.py::test_eol_url_basic - AttributeError: mo...
+FAILED tests/test_robustness_v31374.py::TestUtilsBoundaryGuards::test_match_province_category_bad_inputs
+4 failed, 880 passed, 1 skipped in 87.38s (0:01:27)

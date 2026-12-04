@@ -1,0 +1,75 @@
+[14:56:01] ==================================================================
+[14:56:01] 4000 截断分片补抓启动 (limit=None dry=False)
+[14:56:03] 落点已载入；截断组合 2 个；校库 ID 映射 2990 所
+[14:56:03] 候选池合计 276 所（有 ID）；预计请求 >= 276 次，约 0.2h
+[14:56:03]   河南   物理类   头部校=202  池=149   无ID=0    本次=149
+[14:56:03]   福建   物理类   头部校=589  池=127   无ID=1    本次=127
+[14:56:03] 河南|物理类: 开始，待抓 146 校（现有 4000 条）
+[14:56:07]     [20/146] 河南|物理类 本组合+0 总+0 | 20 req | 0.1min
+[14:56:20]     [40/146] 河南|物理类 本组合+56 总+56 | 42 req | 0.3min
+[14:56:27]     [60/146] 河南|物理类 本组合+56 总+56 | 62 req | 0.4min
+[14:56:34]     [80/146] 河南|物理类 本组合+56 总+56 | 82 req | 0.5min
+[14:56:41]     [100/146] 河南|物理类 本组合+56 总+56 | 102 req | 0.6min
+[14:56:48]     [120/146] 河南|物理类 本组合+56 总+56 | 122 req | 0.7min
+[14:56:55]     [140/146] 河南|物理类 本组合+56 总+56 | 142 req | 0.9min
+[14:57:24]     鹤壁职业技术学院 请求失败放弃: 'str' object has no attribute 'get'
+[14:57:49]     鹤壁能源化工职业学院 请求失败放弃: 'str' object has no attribute 'get'
+[14:58:15]     黄河水利职业技术大学 请求失败放弃: 'str' object has no attribute 'get'
+[14:58:40]     黄河科技学院 请求失败放弃: 'str' object has no attribute 'get'
+[14:59:05]     黄淮学院 请求失败放弃: 'str' object has no attribute 'get'
+[14:59:09]     [146/146] 河南|物理类 本组合+96 总+96 | 150 req | 3.1min
+[14:59:15] 河南|物理类: 完成 +96 条 (4000 -> 4096)
+[14:59:15] 福建|物理类: 开始，待抓 124 校（现有 4000 条）
+[14:59:37]     上海交通大学医学院 请求失败放弃: 'str' object has no attribute 'get'
+[15:00:02]     上海外国语大学 请求失败放弃: 'str' object has no attribute 'get'
+[15:00:27]     上海大学 请求失败放弃: 'str' object has no attribute 'get'
+[15:00:52]     上海政法学院 请求失败放弃: 'str' object has no attribute 'get'
+[15:01:17]     东北大学 请求失败放弃: 'str' object has no attribute 'get'
+[15:01:42]     东北大学秦皇岛分校 请求失败放弃: 'str' object has no attribute 'get'
+[15:02:07]     东北师范大学 请求失败放弃: 'str' object has no attribute 'get'
+[15:02:32]     东华大学 请求失败放弃: 'str' object has no attribute 'get'
+[15:02:57]     东南大学 请求失败放弃: 'str' object has no attribute 'get'
+[15:03:22]     中南大学 请求失败放弃: 'str' object has no attribute 'get'
+[15:03:47]     中南财经政法大学 请求失败放弃: 'str' object has no attribute 'get'
+[15:04:13]     中国人民大学 请求失败放弃: 'str' object has no attribute 'get'
+[15:04:38]     中国人民大学（苏州校区） 请求失败放弃: 'str' object has no attribute 'get'
+[15:05:03]     中国传媒大学 请求失败放弃: 'str' object has no attribute 'get'
+[15:05:28]     中国农业大学 请求失败放弃: 'str' object has no attribute 'get'
+[15:05:53]     中国政法大学 请求失败放弃: 'str' object has no attribute 'get'
+[15:06:18]     中国社会科学院大学 请求失败放弃: 'str' object has no attribute 'get'
+[15:06:43]     中国科学技术大学 请求失败放弃: 'str' object has no attribute 'get'
+[15:07:08]     中国科学院大学 请求失败放弃: 'str' object has no attribute 'get'
+[15:07:33]     中央财经大学 请求失败放弃: 'str' object has no attribute 'get'
+[15:07:39]     [20/124] 福建|物理类 本组合+0 总+96 | 170 req | 11.6min
+[15:08:03]     中山大学 请求失败放弃: 'str' object has no attribute 'get'
+[15:08:29]     仰恩大学 请求失败放弃: 'str' object has no attribute 'get'
+[15:08:54]     兰州大学 请求失败放弃: 'str' object has no attribute 'get'
+[15:09:19]     北京交通大学 请求失败放弃: 'str' object has no attribute 'get'
+[15:09:44]     北京外国语大学 请求失败放弃: 'str' object has no attribute 'get'
+[15:10:09]     北京大学 请求失败放弃: 'str' object has no attribute 'get'
+[15:10:34]     北京大学医学部 请求失败放弃: 'str' object has no attribute 'get'
+[15:10:59]     北京师范大学 请求失败放弃: 'str' object has no attribute 'get'
+[15:11:24]     北京师范大学（珠海校区） 请求失败放弃: 'str' object has no attribute 'get'
+[15:11:49]     北京理工大学 请求失败放弃: 'str' object has no attribute 'get'
+[15:12:14]     北京电影学院 请求失败放弃: 'str' object has no attribute 'get'
+[15:12:39]     北京科技大学 请求失败放弃: 'str' object has no attribute 'get'
+[15:13:05]     北京航空航天大学 请求失败放弃: 'str' object has no attribute 'get'
+[15:13:30]     北京邮电大学 请求失败放弃: 'str' object has no attribute 'get'
+[15:13:55]     华东师范大学 请求失败放弃: 'str' object has no attribute 'get'
+[15:14:20]     华东政法大学 请求失败放弃: 'str' object has no attribute 'get'
+[15:14:45]     华东理工大学 请求失败放弃: 'str' object has no attribute 'get'
+[15:15:10]     华中科技大学 请求失败放弃: 'str' object has no attribute 'get'
+[15:15:35]     华侨大学 请求失败放弃: 'str' object has no attribute 'get'
+[15:16:00]     华南师范大学 请求失败放弃: 'str' object has no attribute 'get'
+[15:16:04]     [40/124] 福建|物理类 本组合+0 总+96 | 190 req | 20.0min
+[15:16:28]     华南理工大学 请求失败放弃: 'str' object has no attribute 'get'
+[15:16:59]     [60/124] 福建|物理类 本组合+52 总+148 | 211 req | 20.9min
+[15:17:11]     [80/124] 福建|物理类 本组合+120 总+216 | 233 req | 21.1min
+[15:17:19]     [100/124] 福建|物理类 本组合+135 总+231 | 253 req | 21.3min
+[15:17:26]     [120/124] 福建|物理类 本组合+135 总+231 | 273 req | 21.4min
+[15:17:30]     [124/124] 福建|物理类 本组合+135 总+231 | 277 req | 21.4min
+[15:17:36] 福建|物理类: 完成 +135 条 (4000 -> 4135)
+[15:17:36] ------------------------------------------------------------------
+[15:17:36] 分片补抓结束: 新增 231 条，请求 277 次，耗时 21.5 分钟，限速 0 次
+[15:17:36] 落点: D:\CodeArts\gz\gaokao-volunteer-app\.gaokao-volunteer\builtin_data.json  基线: D:\CodeArts\gz\gaokao-volunteer-app\builtin_data_land_before_shard.json
+[15:17:36] ==================================================================

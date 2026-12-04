@@ -1,0 +1,1 @@
+BUILD_TMP_PATH=/c/Users/Administrator/AppData/Local/Temp/gk31313_3540

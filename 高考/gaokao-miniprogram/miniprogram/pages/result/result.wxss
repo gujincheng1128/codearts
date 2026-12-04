@@ -1,0 +1,183 @@
+/* pages/result/result.wxss */
+.university-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 24rpx;
+}
+
+.university-name {
+  font-size: 40rpx;
+  font-weight: bold;
+  color: #333;
+}
+
+.university-tags {
+  display: flex;
+  gap: 8rpx;
+}
+
+.university-meta {
+  margin-top: 16rpx;
+}
+
+.meta-item {
+  font-size: 28rpx;
+  color: #666;
+  margin-bottom: 12rpx;
+}
+
+.meta-label {
+  color: #999;
+}
+
+.probability-section {
+  text-align: center;
+  padding: 40rpx 0;
+}
+
+.probability-circle {
+  display: inline-flex;
+  align-items: baseline;
+  justify-content: center;
+  width: 200rpx;
+  height: 200rpx;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #E6F7FF 0%, #BAE7FF 100%);
+  border: 6rpx solid #1890FF;
+}
+
+.probability-value {
+  font-size: 80rpx;
+  font-weight: bold;
+  color: #1890FF;
+  line-height: 1;
+}
+
+.probability-unit {
+  font-size: 32rpx;
+  color: #1890FF;
+  margin-left: 4rpx;
+}
+
+.probability-label {
+  font-size: 32rpx;
+  font-weight: bold;
+  color: #1890FF;
+  margin-top: 16rpx;
+}
+
+.probability-detail {
+  display: flex;
+  justify-content: space-around;
+  margin-top: 32rpx;
+  padding-top: 24rpx;
+  border-top: 2rpx solid #f0f0f0;
+}
+
+.detail-item {
+  text-align: center;
+}
+
+.detail-label {
+  display: block;
+  font-size: 24rpx;
+  color: #999;
+  margin-bottom: 8rpx;
+}
+
+.detail-value {
+  display: block;
+  font-size: 32rpx;
+  font-weight: bold;
+  color: #333;
+}
+
+.text-danger {
+  color: #F5222D !important;
+}
+
+.text-warning {
+  color: #FA8C16 !important;
+}
+
+.text-success {
+  color: #52C41A !important;
+}
+
+.text-primary {
+  color: #1890FF !important;
+}
+
+.chart-container {
+  height: 400rpx;
+  margin: 24rpx 0;
+  background: #fafafa;
+  border-radius: 12rpx;
+}
+
+.chart-canvas {
+  width: 100%;
+  height: 100%;
+}
+
+.score-table {
+  margin-top: 24rpx;
+  border-radius: 12rpx;
+  overflow: hidden;
+  border: 2rpx solid #f0f0f0;
+}
+
+.table-row {
+  display: flex;
+  border-bottom: 2rpx solid #f0f0f0;
+}
+
+.table-row:last-child {
+  border-bottom: none;
+}
+
+.table-header {
+  background: #fafafa;
+}
+
+.table-cell {
+  flex: 1;
+  padding: 20rpx 16rpx;
+  text-align: center;
+  font-size: 26rpx;
+}
+
+.table-header .table-cell {
+  font-weight: bold;
+  color: #666;
+  font-size: 24rpx;
+}
+
+.major-list {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16rpx;
+}
+
+.major-item {
+  display: flex;
+  align-items: center;
+  gap: 12rpx;
+  padding: 16rpx;
+  background: #f9fafb;
+  border-radius: 12rpx;
+}
+
+.major-name {
+  font-size: 26rpx;
+  color: #333;
+}
+
+.trend-analysis {
+  margin-top: 16rpx;
+}
+
+.action-buttons {
+  padding: 24rpx 0;
+}

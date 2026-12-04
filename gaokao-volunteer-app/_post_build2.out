@@ -1,0 +1,16 @@
+== _guardtest.out ==
+....s.s                                                                  [100%]
+
+
+== _build_v31377b.log ==
+ 
+ [1/5] 环境校验
+   Python: 3.13.12  (C:\Users\Administrator\.workbuddy\binaries\python\envs\gaokao-tk\Scripts\python.exe)
+   [重入] 当前解释器 Python 3.13 不支持 Win7 —— 自动改用 D:/ruanjian/python38/python.exe 重新执行…
+ ...
+ 
+ [1/5] 环境校验
+   Python: 3.13.12  (C:\Users\Administrator\.workbuddy\binaries\python\envs\gaokao-tk\Scripts\python.exe)
+   [重入] 当前解释器 Python 3.13 不支持 Win7 —— 自动改用 D:/ruanjian/python38/python.exe 重新执行…
+
+产物存在: False

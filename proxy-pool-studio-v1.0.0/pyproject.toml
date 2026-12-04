@@ -1,0 +1,24 @@
+[project]
+name = "proxy-pool-studio"
+version = "1.2.1"
+description = "代理池采集验证管理软件: crawles HTTP/SOCKS4/SOCKS5 proxies from the internet, verifies anonymity (elite/anonymous/transparent), enriches geolocation, deduplicates and manages a 500k+-scale pool with GUI"
+requires-python = ">=3.11"
+dependencies = [
+    "aiohttp>=3.9",
+    "aiohttp-socks>=0.8",
+    "maxminddb>=2.0",
+    'tomli>=1.1.0; python_version < "3.11"',
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0"]
+
+[project.scripts]
+proxy-pool-studio = "proxy_pool_studio.__main__:main"
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+include = ["proxy_pool_studio*"]

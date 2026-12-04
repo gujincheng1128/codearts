@@ -1,0 +1,34 @@
+行数 139
+  
+  [1/5] 环境校验
+    Python: 3.13.12  (C:\Users\Administrator\.workbuddy\binaries\python\envs\gaokao-tk\Scripts\python.exe)
+    [重入] 当前解释器 Python 3.13 不支持 Win7 —— 委派给 D:/ruanjian/python38/python.exe 执行…
+  
+  [1/5] 环境校验
+    Python: 3.8.10  (D:\ruanjian\python38\python.exe)
+    [OK] Python 3.8 —— win7 兼容基线
+    [OK] 解释器路径: D:\ruanjian\python38\python.exe
+    [OK] 内置数据: 206.7 MB
+  
+  [2/5] 注入 safe-delete 绕过
+ ...
+  53207 INFO: Building COLLECT COLLECT-00.toc completed successfully.
+  53234 INFO: Build complete! The results are available in: C:\Users\Administrator\AppData\Local\Temp\gaokao_build_win7\dist
+    [OK] 已清理临时产物目录残留
+    [OK] PyInstaller 完成
+  
+  [4/5] 复制产物
+    [提示] 旧产物已避让至 高考志愿填报助手.old10
+    [OK] EXE 已重命名: gaokao_volunteer.exe -> 高考志愿填报助手.exe
+    [OK] 产物目录: D:/CodeArts/gz/gaokao-volunteer-app\dist\高考志愿填报助手
+  
+  [5/5] 产物自检
+    EXE: D:/CodeArts/gz/gaokao-volunteer-app\dist\高考志愿填报助手\高考志愿填报助手.exe  (3.9 MB)
+    [OK] 运行时纯净性: 运行时 = python38.dll（win7 兼容）
+    内置数据: 206.7 MB
+    目录总大小: 446.9 MB
+    版本校验：请运行 verify_win7_exe.py（解包 PYZ 取常量，权威）
+  
+  BUILD_DONE D:/CodeArts/gz/gaokao-volunteer-app\dist\高考志愿填报助手\高考志愿填报助手.exe
+
+_internal python*: ['python38.dll']

@@ -1,0 +1,8 @@
+keys: ['id', 'parentId', 'parentChannelName', 'parentUrl', 'siteId', 'channelPath', 'channelName', 'basic', 'ext', 'seo', 'url', 'columnImageUrl', 'content', 'outLink', 'columnImage', 'columnDesc', 'levelVoList', 'seoTitle', 'seoKeyword', 'seoDesc']
+ basic. accessPath = ksxm_gdjyks_one
+ basic. parentColumn = 6716
+ basic. columnName = 普通高考
+
+axios calls: ['/server-front/front/channel/channelTree', '/server-front/front/channel/detail', '/server-front/front/content/page', '/server-front/front/content/tabList', '/server-front/front/sysLink/listByGroup']
+
+endpoints: ['/server-front/front/channel/channelTree', '/server-front/front/channel/detail', '/server-front/front/content/page', '/server-front/front/content/tabList', '/server-front/front/getResPrefix', '/server-front/front/home/path', '/server-front/front/sysLink/listByGroup']

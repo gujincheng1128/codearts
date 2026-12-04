@@ -1,0 +1,18 @@
+=== 调用片段 ===
+        }
+
+          if ("isStatic" in parameter) {
+          } else {
+            //isStatic  parameter.isStatic = true;
+          }
+          let resObj = this.$axios
+            .get("/server-front/front/content/page", {
+              params: parameter,
+            })
+            .then((res) => {
+              if (res.data.code == "00000 00000") {
+                let instance = {}
+                if (res.data && res.data.data) {
+                  if (res.data?.data?.basic) {
+                 
+

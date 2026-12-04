@@ -1,0 +1,16 @@
+# 高考志愿填报助手 - 依赖清单
+# Python 3.13+ / Windows 10
+# 安装: python -m pip install -r requirements.txt
+
+# ─── 运行依赖（生产构建已锁定具体版本，使用 == 确保可重现构建）───
+customtkinter==6.0.0    # GUI 框架
+pillow==13.0.0          # 图像处理 (PIL)
+python-docx==1.2.0      # 方案导出 Word
+orjson==3.13.0          # 高速 JSON 解析 (可选，缺失自动回退标准库)
+requests>=2.31          # 数据更新模块网络请求（未随项目预装，请按需 pip install）
+
+# ─── 打包依赖（仅构建时需要）───
+pyinstaller==6.22.3     # 打包为 Win10 独立 EXE
+
+# ─── 测试依赖（仅开发时需要）───
+pytest==9.2.0           # 单元测试框架

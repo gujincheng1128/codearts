@@ -1,0 +1,14 @@
+bytes: 14336 head: b'{"code":"00000 00000","message":"\xe6\x93\x8d\xe4\xbd\x9c\xe6\x88\x90\xe5\x8a\x9f","data":[{"id"'
+[7367] 首页 path=sy
+[9827] 机构设置 path=jgsz
+[6716] 考试项目 path=ksxm
+  [9942] 普通高考 path=ksxm_gdjyks_one
+  [9943] 研招考试 path=yzks9942
+  [9944] 自学考试 path=zxks
+  [9946] 成人高考 path=crjyks9946
+  [9947] 社会考试 path=shks9947
+  [9945] 高中学业考试 path=gzxyks1
+  [11628] 专升本考试 path=zsbks11628
+[7267] 服务大厅 path=fwdt
+[10337] 党建工作 path=wk10337
+[8482] 咨询电话 path=zxdh8482

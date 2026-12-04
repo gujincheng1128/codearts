@@ -1,0 +1,88 @@
+<Window x:Class="GaokaoVolunteer.WPF.Views.UniversityDetailWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="院校详情" Width="800" Height="650"
+        WindowStartupLocation="CenterOwner">
+    <Grid Margin="20">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- Title -->
+        <StackPanel Grid.Row="0" Orientation="Horizontal" Margin="0,0,0,12">
+            <TextBlock x:Name="UniversityNameText" FontSize="22" FontWeight="Bold"/>
+            <TextBlock x:Name="UniversityCodeText" FontSize="13" Foreground="#888" VerticalAlignment="Bottom" Margin="10,0,0,3"/>
+        </StackPanel>
+
+        <!-- Tags Row -->
+        <StackPanel Grid.Row="1" Orientation="Horizontal" Margin="0,0,0,12">
+            <Border x:Name="Tag985" Background="#C62828" CornerRadius="4" Padding="8,2" Margin="0,0,6,0" Visibility="Collapsed">
+                <TextBlock Text="985" Foreground="White" FontWeight="Bold" FontSize="11"/>
+            </Border>
+            <Border x:Name="Tag211" Background="#1565C0" CornerRadius="4" Padding="8,2" Margin="0,0,6,0" Visibility="Collapsed">
+                <TextBlock Text="211" Foreground="White" FontWeight="Bold" FontSize="11"/>
+            </Border>
+            <Border x:Name="TagDoubleFirstClass" Background="#6A1B9A" CornerRadius="4" Padding="8,2" Margin="0,0,6,0" Visibility="Collapsed">
+                <TextBlock Text="双一流" Foreground="White" FontWeight="Bold" FontSize="11"/>
+            </Border>
+            <TextBlock x:Name="InfoText" FontSize="12" Foreground="#666" VerticalAlignment="Center"/>
+        </StackPanel>
+
+        <!-- Historical Scores -->
+        <Border Grid.Row="2" BorderBrush="#E0E0E0" BorderThickness="1" CornerRadius="8" Padding="12" Margin="0,0,0,12" Background="#FAFAFA">
+            <StackPanel>
+                <TextBlock Text="📈 历年投档线" FontWeight="Bold" FontSize="14" Margin="0,0,0,8"/>
+                <ItemsControl x:Name="ScoreList" FontSize="13">
+                    <ItemsControl.ItemsPanel>
+                        <ItemsPanelTemplate>
+                            <WrapPanel/>
+                        </ItemsPanelTemplate>
+                    </ItemsControl.ItemsPanel>
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate>
+                            <Border BorderBrush="#E0E0E0" BorderThickness="1" CornerRadius="6" Padding="10,6" Margin="0,0,8,6" Background="White" MinWidth="100">
+                                <StackPanel HorizontalAlignment="Center">
+                                    <TextBlock Text="{Binding Year, StringFormat='{}{0}年'}" FontWeight="Bold" Foreground="#555" HorizontalAlignment="Center"/>
+                                    <TextBlock Text="{Binding Score, StringFormat='{}{0}分'}" FontSize="18" FontWeight="Bold" Foreground="#2196F3" HorizontalAlignment="Center"/>
+                                </StackPanel>
+                            </Border>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+                <TextBlock x:Name="NoScoreText" Text="暂无投档线数据" Foreground="#999" FontSize="12" Visibility="Collapsed"/>
+            </StackPanel>
+        </Border>
+
+        <!-- Majors -->
+        <Border Grid.Row="3" BorderBrush="#E0E0E0" BorderThickness="1" CornerRadius="8" Padding="12" Background="#FAFAFA">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                </Grid.RowDefinitions>
+                <TextBlock Grid.Row="0" Text="📋 可选专业" FontWeight="Bold" FontSize="14" Margin="0,0,0,8"/>
+                <DataGrid Grid.Row="1" x:Name="MajorsGrid"
+                          AutoGenerateColumns="False" IsReadOnly="True"
+                          FontSize="13" RowHeight="30"
+                          AlternatingRowBackground="#F5F5F5"
+                          HeadersVisibility="Column"
+                          GridLinesVisibility="Horizontal">
+                    <DataGrid.Columns>
+                        <DataGridTextColumn Header="专业组" Binding="{Binding GroupName}" Width="120"/>
+                        <DataGridTextColumn Header="专业代码" Binding="{Binding MajorCode}" Width="90"/>
+                        <DataGridTextColumn Header="专业名称" Binding="{Binding MajorName}" Width="*"/>
+                        <DataGridTextColumn Header="计划" Binding="{Binding PlanCount}" Width="60"/>
+                        <DataGridTextColumn Header="学费" Binding="{Binding Tuition}" Width="80"/>
+                    </DataGrid.Columns>
+                </DataGrid>
+            </Grid>
+        </Border>
+
+        <!-- Close -->
+        <Button Grid.Row="4" Content="关闭" Width="100" Margin="0,12,0,0" Padding="6,4" Click="CloseBtn_Click" HorizontalAlignment="Right"/>
+    </Grid>
+</Window>

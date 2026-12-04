@@ -1,0 +1,36 @@
+/* 全局样式（继承桌面端设计 Token） */
+page {
+  background-color: #F5F6F7;
+  color: #1F2937;
+  font-size: 14px;
+}
+
+.card {
+  background: #FFFFFF;
+  border-radius: 12rpx;
+  padding: 24rpx;
+  box-sizing: border-box;
+  margin: 0 24rpx;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+}
+
+.tag {
+  display: inline-block;
+  padding: 2rpx 14rpx;
+  border-radius: 999rpx;
+  font-size: 12px;
+  font-weight: 600;
+  color: #FFFFFF;
+}
+
+.tag-rush { background-color: #E74C3C; }
+.tag-stable { background-color: #27AE60; }
+.tag-safe { background-color: #2980B9; }
+
+.btn-primary {
+  background-color: #1A56DB;
+  color: #FFFFFF;
+  border-radius: 8rpx;
+}
+
+.muted { color: #6B7280; font-size: 12px; }

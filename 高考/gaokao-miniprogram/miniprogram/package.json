@@ -1,0 +1,8 @@
+{
+  "name": "gaokao-volunteer-miniprogram",
+  "version": "1.0.0",
+  "description": "高考志愿填报智能推荐系统小程序",
+  "dependencies": {
+    "@vant/weapp": "^1.11.6"
+  }
+}

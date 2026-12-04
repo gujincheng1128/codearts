@@ -1,0 +1,8 @@
+﻿  正在确定要还原的项目…
+  所有项目均是最新的，无法还原。
+  GaokaoVolunteer.Models -> D:\opencode\gz\高考\GaokaoVolunteer\GaokaoVolunteer.Models\bin\Release\net8.0\GaokaoVolunteer.Models.dll
+  GaokaoVolunteer.Core -> D:\opencode\gz\高考\GaokaoVolunteer\GaokaoVolunteer.Core\bin\Release\net8.0\GaokaoVolunteer.Core.dll
+  GaokaoVolunteer.Algorithms -> D:\opencode\gz\高考\GaokaoVolunteer\GaokaoVolunteer.Algorithms\bin\Release\net8.0\GaokaoVolunteer.Algorithms.dll
+  GaokaoVolunteer.Services -> D:\opencode\gz\高考\GaokaoVolunteer\GaokaoVolunteer.Services\bin\Release\net8.0\GaokaoVolunteer.Services.dll
+  GaokaoVolunteer.WPF -> D:\opencode\gz\高考\GaokaoVolunteer\GaokaoVolunteer.WPF\bin\Release\net8.0-windows\win-x64\高考志愿填报系统.dll
+  GaokaoVolunteer.WPF -> D:\opencode\gz\高考\publish-standalone\

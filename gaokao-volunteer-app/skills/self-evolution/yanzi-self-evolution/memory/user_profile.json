@@ -1,0 +1,25 @@
+{
+  "user_name": "星空有你",
+  "communication_style": {
+    "language": "zh",
+    "tone": "concise",
+    "format": "markdown"
+  },
+  "technical_preferences": {
+    "frontend": ["Node.js", "Vue"],
+    "api_provider": "doubao",
+    "tools": ["PowerShell", "Git"]
+  },
+  "work_patterns": {
+    "timezone": "Asia/Shanghai",
+    "active_hours": {"start": 8, "end": 23},
+    "projects": ["spirit-website", "WinClaw", "yanzi-self-evolution"]
+  },
+  "learning_history": {
+    "total_interactions": 1,
+    "preferred_skills": ["self-evolution", "memory-management"],
+    "common_mistakes": []
+  },
+  "created_at": "2026-05-05T19:29:00+08:00",
+  "updated_at": "2026-05-05T19:29:00+08:00"
+}

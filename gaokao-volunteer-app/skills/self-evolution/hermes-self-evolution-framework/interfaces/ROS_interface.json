@@ -1,0 +1,142 @@
+{
+  "layer_name": "ROS (Rule Optimization System)",
+  "layer_id": "L5",
+  "description": "规则优化系统，负责规则优化、参数调整、配置更新",
+  "version": "2.0.0",
+  "created_at": "2026-06-05T12:26:00+08:00",
+  "updated_at": "2026-06-05T12:26:00+08:00",
+  
+  "input": {
+    "description": "自我批判结果、思考步骤优化结果、推理强化结果、系统性能数据",
+    "parameters": {
+      "self_correction_result": {
+        "type": "object",
+        "required": true,
+        "description": "来自SCOS+TPOS的自我批判结果"
+      },
+      "thinking_process_optimization_result": {
+        "type": "object",
+        "required": true,
+        "description": "来自SCOS+TPOS的思考步骤优化结果"
+      },
+      "reasoning_strengthening_result": {
+        "type": "object",
+        "required": false,
+        "description": "来自SCOS+TPOS的推理强化结果"
+      },
+      "system_performance_data": {
+        "type": "object",
+        "required": false,
+        "description": "系统性能数据"
+      }
+    }
+  },
+  
+  "output": {
+    "description": "规则优化结果、参数调整结果、配置更新结果",
+    "parameters": {
+      "rule_optimization_result": {
+        "type": "object",
+        "required": true,
+        "description": "规则优化结果"
+      },
+      "parameter_adjustment_result": {
+        "type": "object",
+        "required": true,
+        "description": "参数调整结果"
+      },
+      "configuration_update_result": {
+        "type": "object",
+        "required": true,
+        "description": "配置更新结果"
+      }
+    }
+  },
+  
+  "trigger_conditions": {
+    "description": "SCOS+TPOS Layer处理完成后",
+    "rules": [
+      {
+        "condition": "SCOS+TPOS Layer完成处理",
+        "action": "激活ROS Layer"
+      },
+      {
+        "condition": "检测到性能下降",
+        "action": "立即激活ROS Layer"
+      }
+    ]
+  },
+  
+  "next_layer": {
+    "description": "KMOS+KRAS Layer",
+    "layer_id": "L6",
+    "layer_name": "KMOS+KRAS (Knowledge Management & Reuse & Avoid Pitfalls System)"
+  },
+  
+  "dynamic_activation": {
+    "description": "仅当检测到性能下降或规则需要优化时激活",
+    "activation_condition": "performance_drop_or_rule_optimization_needed",
+    "priority": "medium"
+  },
+  
+  "performance_metrics": {
+    "description": "性能指标",
+    "metrics": [
+      {
+        "name": "规则优化效果",
+        "formula": "f(准确性提升, 响应时间减少, Token消耗减少)",
+        "target_value": 0.82,
+        "current_value": 0.78
+      },
+      {
+        "name": "参数调整效果",
+        "formula": "f(性能提升, 稳定性提升)",
+        "target_value": 0.80,
+        "current_value": 0.76
+      },
+      {
+        "name": "配置更新及时性",
+        "formula": "及时更新的配置数 / 总配置更新数",
+        "target_value": 0.90,
+        "current_value": 0.85
+      }
+    ]
+  },
+  
+  "error_handling": {
+    "description": "错误处理",
+    "error_types": [
+      {
+        "type": "规则优化失败",
+        "handling_strategy": "回滚到上一版本规则"
+      },
+      {
+        "type": "参数调整失败",
+        "handling_strategy": "使用默认参数"
+      },
+      {
+        "type": "配置更新失败",
+        "handling_strategy": "回滚到上一版本配置"
+      }
+    ]
+  },
+  
+  "examples": [
+    {
+      "input": "检测到响应准确率下降",
+      "output": {
+        "rule_optimization_result": "优化规则：增加意图理解权重",
+        "parameter_adjustment_result": "调整参数：意图理解阈值从0.8降低到0.75",
+        "configuration_update_result": "配置更新：新的意图理解规则已生效"
+      }
+    },
+    {
+      "input": "检测到Token消耗过高",
+      "output": {
+        "rule_optimization_result": "优化规则：简化思考步骤",
+        "parameter_adjustment_result": "调整参数：思考步骤简化阈值从0.5降低到0.4",
+        "configuration_update_result": "配置更新：新的思考步骤规则已生效"
+      }
+    }
+  ]
+}

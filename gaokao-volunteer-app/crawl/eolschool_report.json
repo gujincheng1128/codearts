@@ -1,0 +1,17 @@
+{
+ "added": 1,
+ "queries": 1,
+ "fetched": 15,
+ "work": [
+  {
+   "sid": "429",
+   "name": "哈尔滨医科大学",
+   "cat": "物理类",
+   "src": 15,
+   "have": 14,
+   "gap": 1
+  }
+ ],
+ "pre_total": 10312,
+ "post_total": 10313
+}

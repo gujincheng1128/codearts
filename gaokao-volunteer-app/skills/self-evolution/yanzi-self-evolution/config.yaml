@@ -1,0 +1,76 @@
+# 燕子自进化系统配置
+# 更新时间：2026-05-05
+
+# ==================== 记忆系统 ====================
+memory:
+  layers:
+    hot:
+      max_size: 100
+      description: "当前会话上下文"
+    warm:
+      retention_days: 7
+      description: "近 7 天记忆"
+    cold:
+      description: "永久归档"
+    soul:
+      description: "身份价值观"
+  
+  consolidation:
+    auto_consolidate: true
+    importance_threshold: 0.7
+
+# ==================== 学习飞轮 ====================
+learning:
+  queue:
+    max_size: 1000
+    auto_persist: true
+  
+  extraction:
+    min_samples: 5
+    min_avg_reward: 0.7
+    auto_extract: true
+    extract_interval: 300  # 秒
+
+# ==================== 技能系统 ====================
+skills:
+  skills_dir: "./skills"
+  execution:
+    default_timeout: 60
+    max_retries: 3
+  matching:
+    keyword_weight: 0.6
+    pattern_weight: 0.4
+
+# ==================== 进化配置 ====================
+evolution:
+  nudge_interval: 10  # 轮次
+  skill_review_interval: 3600  # 秒
+  auto_patch: true
+  max_skill_version_history: 10
+
+# ==================== Karpathy 原则 ====================
+karpathy:
+  enabled: true
+  auto_apply: true
+  strict_mode: false  # 严格模式：必须遵守所有原则
+
+# ==================== 空闲检测 ====================
+idle:
+  idle_threshold_minutes: 30
+  min_session_gap_minutes: 60
+  max_sessions_per_day: 10
+  active_hours_start: 8
+  active_hours_end: 23
+  max_cpu_percent: 80
+
+# ==================== 日志配置 ====================
+logging:
+  level: INFO
+  log_dir: "./memory/logs"
+  retention_days: 30
+
+# ==================== 用户偏好 ====================
+user:
+  language: zh
+  style: concise
+  timezone: Asia/Shanghai

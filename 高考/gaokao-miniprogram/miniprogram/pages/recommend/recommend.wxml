@@ -1,0 +1,190 @@
+<!--pages/recommend/recommend.wxml-->
+<view class="container">
+  <!-- 考生信息摘要 -->
+  <view class="card">
+    <view class="student-summary">
+      <view class="summary-item">
+        <view class="summary-label">分数</view>
+        <view class="summary-value">{{score}}</view>
+      </view>
+      <view class="summary-divider"></view>
+      <view class="summary-item">
+        <view class="summary-label">位次</view>
+        <view class="summary-value">{{rank}}</view>
+      </view>
+      <view class="summary-divider"></view>
+      <view class="summary-item">
+        <view class="summary-label">科类</view>
+        <view class="summary-value">{{subject}}</view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 方案类型选择 -->
+  <view class="card">
+    <view class="card-title">推荐方案</view>
+    <view class="plan-tabs">
+      <view 
+        class="plan-tab {{currentPlan === '进取型' ? 'active' : ''}}"
+        bindtap="switchPlan"
+        data-plan="进取型"
+      >
+        进取型
+      </view>
+      <view 
+        class="plan-tab {{currentPlan === '稳妥型' ? 'active' : ''}}"
+        bindtap="switchPlan"
+        data-plan="稳妥型"
+      >
+        稳妥型
+      </view>
+    </view>
+    <view class="plan-desc">{{planDescription}}</view>
+  </view>
+
+  <!-- 加载状态 -->
+  <view class="loading-container" wx:if="{{loading}}">
+    <van-loading size="48rpx" color="#1890FF" />
+    <text class="loading-text">正在生成智能推荐方案...</text>
+  </view>
+
+  <!-- 推荐结果 -->
+  <view wx:if="{{!loading && recommendations.length > 0}}">
+    <!-- 统计概览 -->
+    <view class="card">
+      <view class="card-title">推荐概览</view>
+      <view class="grid-3">
+        <view class="stat-item">
+          <view class="stat-value rush">{{rushCount}}</view>
+          <view class="stat-label">冲刺</view>
+        </view>
+        <view class="stat-item">
+          <view class="stat-value stable">{{stableCount}}</view>
+          <view class="stat-label">稳妥</view>
+        </view>
+        <view class="stat-item">
+          <view class="stat-value safe">{{safeCount}}</view>
+          <view class="stat-label">保底</view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 冲刺院校 -->
+    <view class="section" wx:if="{{rushList.length > 0}}">
+      <view class="section-title">
+        <text class="title-icon">🎯</text>
+        <text>冲刺院校 ({{rushList.length}}所)</text>
+        <text class="title-hint">录取概率 30%-50%</text>
+      </view>
+      <view 
+        class="volunteer-card rush" 
+        wx:for="{{rushList}}" 
+        wx:key="universityCode"
+        bindtap="viewUniversityDetail"
+        data-item="{{item}}"
+      >
+        <view class="volunteer-header">
+          <view class="volunteer-name">{{item.universityName}}</view>
+          <van-tag type="danger">{{item.probability}}%</van-tag>
+        </view>
+        <view class="volunteer-info">
+          <view>📍 {{item.province}} · {{item.city}}</view>
+          <view>🎓 {{item.featuredMajors}}</view>
+          <view>📊 {{item.lastYearRank}}位 · {{item.lastYearScore}}分</view>
+        </view>
+        <view class="progress-container">
+          <van-progress 
+            percentage="{{item.probability}}" 
+            stroke-width="8rpx"
+            color="#F5222D"
+          />
+        </view>
+      </view>
+    </view>
+
+    <!-- 稳妥院校 -->
+    <view class="section" wx:if="{{stableList.length > 0}}">
+      <view class="section-title">
+        <text class="title-icon">✅</text>
+        <text>稳妥院校 ({{stableList.length}}所)</text>
+        <text class="title-hint">录取概率 50%-80%</text>
+      </view>
+      <view 
+        class="volunteer-card stable" 
+        wx:for="{{stableList}}" 
+        wx:key="universityCode"
+        bindtap="viewUniversityDetail"
+        data-item="{{item}}"
+      >
+        <view class="volunteer-header">
+          <view class="volunteer-name">{{item.universityName}}</view>
+          <van-tag type="primary">{{item.probability}}%</van-tag>
+        </view>
+        <view class="volunteer-info">
+          <view>📍 {{item.province}} · {{item.city}}</view>
+          <view>🎓 {{item.featuredMajors}}</view>
+          <view>📊 {{item.lastYearRank}}位 · {{item.lastYearScore}}分</view>
+        </view>
+        <view class="progress-container">
+          <van-progress 
+            percentage="{{item.probability}}" 
+            stroke-width="8rpx"
+            color="#1890FF"
+          />
+        </view>
+      </view>
+    </view>
+
+    <!-- 保底院校 -->
+    <view class="section" wx:if="{{safeList.length > 0}}">
+      <view class="section-title">
+        <text class="title-icon">🛡️</text>
+        <text>保底院校 ({{safeList.length}}所)</text>
+        <text class="title-hint">录取概率 >80%</text>
+      </view>
+      <view 
+        class="volunteer-card safe" 
+        wx:for="{{safeList}}" 
+        wx:key="universityCode"
+        bindtap="viewUniversityDetail"
+        data-item="{{item}}"
+      >
+        <view class="volunteer-header">
+          <view class="volunteer-name">{{item.universityName}}</view>
+          <van-tag type="success">{{item.probability}}%</van-tag>
+        </view>
+        <view class="volunteer-info">
+          <view>📍 {{item.province}} · {{item.city}}</view>
+          <view>🎓 {{item.featuredMajors}}</view>
+          <view>📊 {{item.lastYearRank}}位 · {{item.lastYearScore}}分</view>
+        </view>
+        <view class="progress-container">
+          <van-progress 
+            percentage="{{item.probability}}" 
+            stroke-width="8rpx"
+            color="#52C41A"
+          />
+        </view>
+      </view>
+    </view>
+
+    <!-- 操作按钮 -->
+    <view class="action-buttons">
+      <van-button type="primary" block bindtap="addToVolunteer">
+        添加到志愿表
+      </van-button>
+      <van-button type="default" block bindtap="exportRecommendation" custom-style="margin-top: 20rpx;">
+        导出推荐方案
+      </van-button>
+    </view>
+  </view>
+
+  <!-- 空状态 -->
+  <view class="empty-container" wx:if="{{!loading && recommendations.length === 0}}">
+    <view class="empty-icon">📭</view>
+    <view class="empty-text">暂无推荐结果</view>
+    <van-button type="primary" size="small" bindtap="regenerate">
+      重新生成
+    </van-button>
+  </view>
+</view>

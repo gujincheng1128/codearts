@@ -1,0 +1,201 @@
+<UserControl x:Class="GaokaoVolunteer.WPF.Views.DataManagementView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             mc:Ignorable="d" 
+             d:DesignHeight="700" d:DesignWidth="1000">
+    <Grid Margin="20">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+        
+        <!-- 标题 -->
+        <TextBlock Grid.Row="0" Text="数据管理" FontSize="24" FontWeight="Bold" Margin="0,0,0,15"/>
+        
+        <!-- 统计卡片 -->
+        <Border Grid.Row="1" Background="#F5F5F5" CornerRadius="8" Padding="12" Margin="0,0,0,12">
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+                <StackPanel Margin="16,0">
+                    <TextBlock Text="院校" FontSize="11" Foreground="#666" HorizontalAlignment="Center"/>
+                    <TextBlock Text="{Binding UniversitiesCount, StringFormat={}{0:N0}}" FontSize="24" FontWeight="Bold" Foreground="#2196F3" HorizontalAlignment="Center"/>
+                </StackPanel>
+                <Separator Style="{StaticResource {x:Static ToolBar.SeparatorStyleKey}}" Margin="12,0" Background="#DDD"/>
+                <StackPanel Margin="16,0">
+                    <TextBlock Text="专业组" FontSize="11" Foreground="#666" HorizontalAlignment="Center"/>
+                    <TextBlock Text="{Binding MajorGroupsCount, StringFormat={}{0:N0}}" FontSize="24" FontWeight="Bold" Foreground="#4CAF50" HorizontalAlignment="Center"/>
+                </StackPanel>
+                <Separator Style="{StaticResource {x:Static ToolBar.SeparatorStyleKey}}" Margin="12,0" Background="#DDD"/>
+                <StackPanel Margin="16,0">
+                    <TextBlock Text="专业" FontSize="11" Foreground="#666" HorizontalAlignment="Center"/>
+                    <TextBlock Text="{Binding MajorsCount, StringFormat={}{0:N0}}" FontSize="24" FontWeight="Bold" Foreground="#FF9800" HorizontalAlignment="Center"/>
+                </StackPanel>
+                <Separator Style="{StaticResource {x:Static ToolBar.SeparatorStyleKey}}" Margin="12,0" Background="#DDD"/>
+                <StackPanel Margin="16,0">
+                    <TextBlock Text="一分段·物理" FontSize="11" Foreground="#666" HorizontalAlignment="Center"/>
+                    <TextBlock Text="{Binding PhysicsScoreSegmentsCount, StringFormat={}{0:N0}}" FontSize="24" FontWeight="Bold" Foreground="#2196F3" HorizontalAlignment="Center"/>
+                </StackPanel>
+                <Separator Style="{StaticResource {x:Static ToolBar.SeparatorStyleKey}}" Margin="12,0" Background="#DDD"/>
+                <StackPanel Margin="16,0">
+                    <TextBlock Text="一分段·历史" FontSize="11" Foreground="#666" HorizontalAlignment="Center"/>
+                    <TextBlock Text="{Binding HistoryScoreSegmentsCount, StringFormat={}{0:N0}}" FontSize="24" FontWeight="Bold" Foreground="#E91E63" HorizontalAlignment="Center"/>
+                </StackPanel>
+            </StackPanel>
+        </Border>
+        
+        <!-- 数据完整性矩阵 -->
+        <Border Grid.Row="2" BorderBrush="#E0E0E0" BorderThickness="1" CornerRadius="8" Padding="12" Margin="0,0,0,12" Background="#FAFAFA">
+            <StackPanel>
+                <TextBlock Text="📊 各年份数据一览" FontSize="15" FontWeight="Bold" Margin="0,0,0,8"/>
+                <DataGrid ItemsSource="{Binding DataOverview.DefaultView}"
+                          AutoGenerateColumns="False"
+                          IsReadOnly="True"
+                          FontSize="13"
+                          RowHeight="30"
+                          CanUserSortColumns="False"
+                          HeadersVisibility="Column"
+                          BorderBrush="#E0E0E0"
+                          Background="White"
+                          RowBackground="White"
+                          AlternatingRowBackground="#F9F9F9"
+                          GridLinesVisibility="Horizontal"
+                          HorizontalAlignment="Center"
+                          MaxHeight="260">
+                    <DataGrid.Resources>
+                        <Style TargetType="DataGridCell">
+                            <Setter Property="Padding" Value="10,2"/>
+                            <Setter Property="BorderThickness" Value="0"/>
+                            <Setter Property="VerticalAlignment" Value="Center"/>
+                            <Setter Property="HorizontalAlignment" Value="Center"/>
+                        </Style>
+                    </DataGrid.Resources>
+                    <DataGrid.Columns>
+                        <DataGridTextColumn Header="数据表" Binding="{Binding [数据表]}" Width="150"/>
+                        <DataGridTextColumn Header="科类" Binding="{Binding [科类]}" Width="70"/>
+                        <DataGridTextColumn Header="2020" Binding="{Binding [2020年]}" Width="75"/>
+                        <DataGridTextColumn Header="2021" Binding="{Binding [2021年]}" Width="75"/>
+                        <DataGridTextColumn Header="2022" Binding="{Binding [2022年]}" Width="75"/>
+                        <DataGridTextColumn Header="2023" Binding="{Binding [2023年]}" Width="75"/>
+                        <DataGridTextColumn Header="2024" Binding="{Binding [2024年]}" Width="75"/>
+                        <DataGridTextColumn Header="2025" Binding="{Binding [2025年]}" Width="75"/>
+                        <DataGridTextColumn Header="2026" Binding="{Binding [2026年]}" Width="75"/>
+                    </DataGrid.Columns>
+                </DataGrid>
+            </StackPanel>
+        </Border>
+        
+        <!-- 操作工具栏 -->
+        <Border Grid.Row="3" BorderBrush="#E0E0E0" BorderThickness="1" CornerRadius="8" Padding="12" Margin="0,0,0,12" Background="#FAFAFA">
+            <StackPanel>
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,0,0,8">
+                    <TextBlock Text="📅 年份：" VerticalAlignment="Center" FontSize="13" FontWeight="Medium" Margin="0,0,6,0"/>
+                    <ComboBox ItemsSource="{Binding AvailableYears}"
+                              SelectedItem="{Binding SelectedYear}"
+                              Width="90" FontSize="13" Margin="0,0,20,0"/>
+                    <TextBlock Text="查看→" VerticalAlignment="Center" FontSize="12" Foreground="#888" Margin="0,0,8,0"/>
+                    <Button Content="📊 投档线"
+                            Command="{Binding ShowAdmissionLinesCommand}"
+                            Padding="12,6" Background="#4CAF50" Foreground="White"
+                            FontSize="12" FontWeight="Medium" Margin="0,0,4,0"/>
+                    <Button Content="📈 一分段"
+                            Command="{Binding ShowScoreSegmentsCommand}"
+                            Padding="12,6" Background="#FF9800" Foreground="White"
+                            FontSize="12" FontWeight="Medium" Margin="0,0,4,0"/>
+                    <Button Content="🏫 专科投档线"
+                            Command="{Binding ShowVocationalLinesCommand}"
+                            Padding="12,6" Background="#00BCD4" Foreground="White"
+                            FontSize="12" FontWeight="Medium" Margin="0,0,20,0"/>
+                    <Button Content="📋 院校"
+                            Command="{Binding ShowUniversitiesCommand}"
+                            Padding="12,6" Background="#2196F3" Foreground="White"
+                            FontSize="12" FontWeight="Medium" Margin="0,0,4,0"/>
+                    <Button Content="📋 专业组"
+                            Command="{Binding ShowMajorGroupsCommand}"
+                            Padding="12,6" Background="#9C27B0" Foreground="White"
+                            FontSize="12" FontWeight="Medium" Margin="0,0,4,0"/>
+                    <Button Content="📋 招生计划"
+                            Command="{Binding ShowMajorsCommand}"
+                            Padding="12,6" Background="#795548" Foreground="White"
+                            FontSize="12" FontWeight="Medium" Margin="0,0,4,0"/>
+                    <Button Content="📅 2026计划"
+                            Command="{Binding ShowAdmissionPlan2026Command}"
+                            Padding="12,6" Background="#E91E63" Foreground="White"
+                            FontSize="12" FontWeight="Medium"/>
+                </StackPanel>
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+                    <TextBlock Text="📊 可视化：" VerticalAlignment="Center" FontSize="12" FontWeight="Medium" Margin="0,0,6,0"/>
+                    <Button Content="🏫 院校分布"
+                            Command="{Binding OpenVisualizationCommand}"
+                            CommandParameter="University"
+                            Padding="10,5" Background="#673AB7" Foreground="White"
+                            FontSize="11" Margin="0,0,4,0"/>
+                    <Button Content="📈 一分段趋势"
+                            Command="{Binding OpenVisualizationCommand}"
+                            CommandParameter="ScoreSegment"
+                            Padding="10,5" Background="#009688" Foreground="White"
+                            FontSize="11" Margin="0,0,4,0"/>
+                    <Button Content="📊 投档线分布"
+                            Command="{Binding OpenVisualizationCommand}"
+                            CommandParameter="AdmissionLine"
+                            Padding="10,5" Background="#3F51B5" Foreground="White"
+                            FontSize="11"/>
+                </StackPanel>
+            </StackPanel>
+        </Border>
+        
+        <!-- 导入区域 -->
+        <Grid Grid.Row="4" Margin="0,0,0,12">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+            
+            <!-- Excel 导入 -->
+            <Border Grid.Column="0" BorderBrush="#ddd" BorderThickness="1" CornerRadius="8" Padding="16" Margin="0,0,8,0">
+                <StackPanel>
+                    <TextBlock Text="Excel 导入" FontSize="16" FontWeight="Bold" Margin="0,0,0,8"/>
+                    <TextBlock Text="一分一段表、投档线表、院校信息、招生计划" TextWrapping="Wrap" Margin="0,0,0,12" Foreground="#666" FontSize="12"/>
+                    <Button Content="选择 Excel 文件" 
+                            Command="{Binding ImportExcelCommand}"
+                            IsEnabled="{Binding IsImporting, Converter={StaticResource InverseBooleanConverter}}"
+                            Padding="12,8" 
+                            Background="#2196F3" Foreground="White"
+                            FontSize="13" FontWeight="Medium"
+                            HorizontalAlignment="Left"/>
+                    <ProgressBar Value="{Binding ImportProgress}" 
+                                 Height="5" Margin="0,10,0,8"
+                                 Foreground="#2196F3"/>
+                    <TextBlock Text="{Binding ImportStatus}" 
+                               TextWrapping="Wrap"
+                               Foreground="#333" FontSize="11"/>
+                </StackPanel>
+            </Border>
+            
+            <!-- 网上抓取 -->
+            <Border Grid.Column="1" BorderBrush="#ddd" BorderThickness="1" CornerRadius="8" Padding="16" Margin="8,0,0,0">
+                <StackPanel>
+                    <TextBlock Text="🌐 网上数据抓取" FontSize="16" FontWeight="Bold" Margin="0,0,0,6"/>
+                    <TextBlock Text="从黑龙江招生考试院自动获取当年数据" TextWrapping="Wrap" Margin="0,0,0,4" Foreground="#666" FontSize="12"/>
+                    <TextBlock Text="招生计划·一分段·控制分数线" TextWrapping="Wrap" Margin="0,0,0,10" Foreground="#888" FontSize="11"/>
+                    <Button Content="🌐 抓取当年数据" 
+                            Command="{Binding FetchFromWebCommand}"
+                            IsEnabled="{Binding IsFetching, Converter={StaticResource InverseBooleanConverter}}"
+                            Padding="12,8" 
+                            Background="#E91E63" Foreground="White"
+                            FontSize="13" FontWeight="Medium"
+                            HorizontalAlignment="Left"
+                            Margin="0,0,0,6"/>
+                    <TextBlock Text="{Binding FetchStatus}" 
+                               TextWrapping="Wrap"
+                               Foreground="#333" FontSize="11"
+                               MaxHeight="100"/>
+                </StackPanel>
+            </Border>
+        </Grid>
+    </Grid>
+</UserControl>

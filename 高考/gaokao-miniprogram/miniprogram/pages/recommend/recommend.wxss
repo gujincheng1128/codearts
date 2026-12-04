@@ -1,0 +1,108 @@
+/* pages/recommend/recommend.wxss */
+.student-summary {
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  padding: 16rpx 0;
+}
+
+.summary-item {
+  text-align: center;
+  flex: 1;
+}
+
+.summary-label {
+  font-size: 24rpx;
+  color: #999;
+  margin-bottom: 8rpx;
+}
+
+.summary-value {
+  font-size: 40rpx;
+  font-weight: bold;
+  color: #1890FF;
+}
+
+.summary-divider {
+  width: 2rpx;
+  height: 60rpx;
+  background: #E8E8E8;
+}
+
+.plan-tabs {
+  display: flex;
+  gap: 20rpx;
+  margin-bottom: 20rpx;
+}
+
+.plan-tab {
+  flex: 1;
+  text-align: center;
+  padding: 20rpx;
+  border-radius: 12rpx;
+  background: #f5f7fa;
+  font-size: 30rpx;
+  color: #666;
+  transition: all 0.3s;
+}
+
+.plan-tab.active {
+  background: #1890FF;
+  color: #fff;
+  font-weight: bold;
+}
+
+.plan-desc {
+  font-size: 26rpx;
+  color: #999;
+  line-height: 1.6;
+}
+
+.section {
+  margin-top: 24rpx;
+}
+
+.section-title {
+  display: flex;
+  align-items: center;
+  padding: 20rpx 24rpx;
+  background: #fff;
+  border-radius: 16rpx;
+  margin-bottom: 16rpx;
+  font-size: 32rpx;
+  font-weight: bold;
+  color: #333;
+}
+
+.title-icon {
+  margin-right: 12rpx;
+}
+
+.title-hint {
+  margin-left: auto;
+  font-size: 24rpx;
+  font-weight: normal;
+  color: #999;
+}
+
+.stat-value.rush {
+  color: #F5222D;
+}
+
+.stat-value.stable {
+  color: #1890FF;
+}
+
+.stat-value.safe {
+  color: #52C41A;
+}
+
+.loading-text {
+  margin-left: 16rpx;
+  font-size: 28rpx;
+  color: #999;
+}
+
+.action-buttons {
+  padding: 24rpx 0;
+}

@@ -1,0 +1,530 @@
+[
+ {
+  "group_code": "G1101",
+  "sg_raw": "上海杉达(01)",
+  "min": 206,
+  "page": 1
+ },
+ {
+  "group_code": "G2701",
+  "sg_raw": "立信金融(01)",
+  "min": 240,
+  "page": 1
+ },
+ {
+  "group_code": "G2901",
+  "sg_raw": "上海商院(01)",
+  "min": 242,
+  "page": 1
+ },
+ {
+  "group_code": "G3401",
+  "sg_raw": "建桥学院(01)",
+  "min": 104,
+  "page": 1
+ },
+ {
+  "group_code": "G3701",
+  "sg_raw": "旅游高专(01)",
+  "min": 226,
+  "page": 1
+ },
+ {
+  "group_code": "G3801",
+  "sg_raw": "出版高专(01)",
+  "min": 244,
+  "page": 1
+ },
+ {
+  "group_code": "G4101",
+  "sg_raw": "济光职院(01)",
+  "min": 104,
+  "page": 1
+ },
+ {
+  "group_code": "G4201",
+  "sg_raw": "工商外职(01)",
+  "min": 105,
+  "page": 1
+ },
+ {
+  "group_code": "G4301",
+  "sg_raw": "东海职院(01)",
+  "min": 152,
+  "page": 1
+ },
+ {
+  "group_code": "G4401",
+  "sg_raw": "工商职院(01)",
+  "min": 102,
+  "page": 1
+ },
+ {
+  "group_code": "G4501",
+  "sg_raw": "科技职院(01)",
+  "min": 247,
+  "page": 1
+ },
+ {
+  "group_code": "G4601",
+  "sg_raw": "海事职院(01)",
+  "min": 232,
+  "page": 1
+ },
+ {
+  "group_code": "G4801",
+  "sg_raw": "交通职院(01)",
+  "min": 226,
+  "page": 1
+ },
+ {
+  "group_code": "G4901",
+  "sg_raw": "信息职院(01)",
+  "min": 250,
+  "page": 1
+ },
+ {
+  "group_code": "G5001",
+  "sg_raw": "城建职院(01)",
+  "min": 243,
+  "page": 1
+ },
+ {
+  "group_code": "G5501",
+  "sg_raw": "行健职院(01)",
+  "min": 236,
+  "page": 1
+ },
+ {
+  "group_code": "G5601",
+  "sg_raw": "工艺美院(01)",
+  "min": 228,
+  "page": 1
+ },
+ {
+  "group_code": "G5701",
+  "sg_raw": "南湖职院(01)",
+  "min": 254,
+  "page": 1
+ },
+ {
+  "group_code": "G5901",
+  "sg_raw": "邦德职院(01)",
+  "min": 103,
+  "page": 1
+ },
+ {
+  "group_code": "G6101",
+  "sg_raw": "农林职院(01)",
+  "min": 230,
+  "page": 1
+ },
+ {
+  "group_code": "G6201",
+  "sg_raw": "中侨大学(01)",
+  "min": 102,
+  "page": 1
+ },
+ {
+  "group_code": "G6401",
+  "sg_raw": "震旦职院(01)",
+  "min": 101,
+  "page": 1
+ },
+ {
+  "group_code": "G6501",
+  "sg_raw": "立达学院(01)",
+  "min": 108,
+  "page": 1
+ },
+ {
+  "group_code": "G6601",
+  "sg_raw": "思博职院(01)",
+  "min": 103,
+  "page": 1
+ },
+ {
+  "group_code": "G6701",
+  "sg_raw": "民远职院(01)",
+  "min": 107,
+  "page": 1
+ },
+ {
+  "group_code": "G6901",
+  "sg_raw": "电影职院(01)",
+  "min": 163,
+  "page": 1
+ },
+ {
+  "group_code": "G7601",
+  "sg_raw": "民航职院(01)",
+  "min": 239,
+  "page": 1
+ },
+ {
+  "group_code": "G7701",
+  "sg_raw": "科创职院(01)",
+  "min": 237,
+  "page": 1
+ },
+ {
+  "group_code": "G7801",
+  "sg_raw": "闵行职院(01)",
+  "min": 226,
+  "page": 1
+ },
+ {
+  "group_code": "G7901",
+  "sg_raw": "化工职院(01)",
+  "min": 217,
+  "page": 1
+ },
+ {
+  "group_code": "G8001",
+  "sg_raw": "建管职院(01)",
+  "min": 208,
+  "page": 1
+ },
+ {
+  "group_code": "G8101",
+  "sg_raw": "浦东职院(01)",
+  "min": 222,
+  "page": 1
+ },
+ {
+  "group_code": "G8201",
+  "sg_raw": "中华学院(01)",
+  "min": 101,
+  "page": 1
+ },
+ {
+  "group_code": "H0201",
+  "sg_raw": "天津职大(01)",
+  "min": 205,
+  "page": 1
+ },
+ {
+  "group_code": "H0301",
+  "sg_raw": "津医高专(01)",
+  "min": 228,
+  "page": 1
+ },
+ {
+  "group_code": "H0401",
+  "sg_raw": "天津警院(01)",
+  "min": 230,
+  "page": 1
+ },
+ {
+  "group_code": "H0501",
+  "sg_raw": "天津轻职(01)",
+  "min": 240,
+  "page": 1
+ },
+ {
+  "group_code": "H0601",
+  "sg_raw": "天津城管(01)",
+  "min": 187,
+  "page": 1
+ },
+ {
+  "group_code": "H0701",
+  "sg_raw": "天津生物(01)",
+  "min": 190,
+  "page": 1
+ },
+ {
+  "group_code": "H1201",
+  "sg_raw": "石铁职院(01)",
+  "min": 177,
+  "page": 1
+ },
+ {
+  "group_code": "H1501",
+  "sg_raw": "石医高专(01)",
+  "min": 186,
+  "page": 1
+ },
+ {
+  "group_code": "H1601",
+  "sg_raw": "邢台医(01)",
+  "min": 190,
+  "page": 1
+ },
+ {
+  "group_code": "H2001",
+  "sg_raw": "黑交职院(01)",
+  "min": 176,
+  "page": 1
+ },
+ {
+  "group_code": "H2201",
+  "sg_raw": "哈建职大(01)",
+  "min": 142,
+  "page": 1
+ },
+ {
+  "group_code": "H2301",
+  "sg_raw": "哈铁职院(01)",
+  "min": 160,
+  "page": 1
+ },
+ {
+  "group_code": "H2401",
+  "sg_raw": "大庆医专(01)",
+  "min": 234,
+  "page": 1
+ },
+ {
+  "group_code": "H2501",
+  "sg_raw": "辽源职院(01)",
+  "min": 178,
+  "page": 1
+ },
+ {
+  "group_code": "H2701",
+  "sg_raw": "长春医专(01)",
+  "min": 190,
+  "page": 2
+ },
+ {
+  "group_code": "H3001",
+  "sg_raw": "南信职院(01)",
+  "min": 232,
+  "page": 2
+ },
+ {
+  "group_code": "H3101",
+  "sg_raw": "苏工职院(01)",
+  "min": 225,
+  "page": 2
+ },
+ {
+  "group_code": "H3301",
+  "sg_raw": "江苏建大(01)",
+  "min": 198,
+  "page": 2
+ },
+ {
+  "group_code": "H3501",
+  "sg_raw": "江苏海事(01)",
+  "min": 220,
+  "page": 2
+ },
+ {
+  "group_code": "H3901",
+  "sg_raw": "南京铁职(01)",
+  "min": 227,
+  "page": 2
+ },
+ {
+  "group_code": "H4101",
+  "sg_raw": "江苏健康(01)",
+  "min": 240,
+  "page": 2
+ },
+ {
+  "group_code": "H4201",
+  "sg_raw": "百年职院(01)",
+  "min": 227,
+  "page": 2
+ },
+ {
+  "group_code": "H4501",
+  "sg_raw": "常州铁职(01)",
+  "min": 198,
+  "page": 2
+ },
+ {
+  "group_code": "H4701",
+  "sg_raw": "南通师专(01)",
+  "min": 161,
+  "page": 2
+ },
+ {
+  "group_code": "H5101",
+  "sg_raw": "安徽二医(01)",
+  "min": 232,
+  "page": 2
+ },
+ {
+  "group_code": "H5201",
+  "sg_raw": "合肥职院(01)",
+  "min": 191,
+  "page": 2
+ },
+ {
+  "group_code": "H6401",
+  "sg_raw": "江西司法(01)",
+  "min": 173,
+  "page": 2
+ },
+ {
+  "group_code": "H6501",
+  "sg_raw": "江西财职(01)",
+  "min": 220,
+  "page": 2
+ },
+ {
+  "group_code": "H6701",
+  "sg_raw": "江西航职(01)",
+  "min": 128,
+  "page": 2
+ },
+ {
+  "group_code": "H7301",
+  "sg_raw": "赣南卫职(01)",
+  "min": 222,
+  "page": 2
+ },
+ {
+  "group_code": "H7401",
+  "sg_raw": "上饶卫职(01)",
+  "min": 194,
+  "page": 2
+ },
+ {
+  "group_code": "H8201",
+  "sg_raw": "日照职大(01)",
+  "min": 187,
+  "page": 2
+ },
+ {
+  "group_code": "H8301",
+  "sg_raw": "山东畜牧(01)",
+  "min": 149,
+  "page": 2
+ },
+ {
+  "group_code": "K0101",
+  "sg_raw": "湖中医专(01)",
+  "min": 260,
+  "page": 2
+ },
+ {
+  "group_code": "K0201",
+  "sg_raw": "武航职院(01)",
+  "min": 192,
+  "page": 2
+ },
+ {
+  "group_code": "K0301",
+  "sg_raw": "武汉外职(01)",
+  "min": 118,
+  "page": 2
+ },
+ {
+  "group_code": "K0501",
+  "sg_raw": "武软工院(01)",
+  "min": 143,
+  "page": 2
+ },
+ {
+  "group_code": "K0701",
+  "sg_raw": "随州职院(01)",
+  "min": 136,
+  "page": 2
+ },
+ {
+  "group_code": "K1101",
+  "sg_raw": "湖南大众(01)",
+  "min": 180,
+  "page": 2
+ },
+ {
+  "group_code": "K1201",
+  "sg_raw": "湖南铁职(01)",
+  "min": 132,
+  "page": 2
+ },
+ {
+  "group_code": "K1401",
+  "sg_raw": "湖南高铁(01)",
+  "min": 155,
+  "page": 2
+ },
+ {
+  "group_code": "K2001",
+  "sg_raw": "广华科职(01)",
+  "min": 145,
+  "page": 2
+ },
+ {
+  "group_code": "K2101",
+  "sg_raw": "广州民航(01)",
+  "min": 232,
+  "page": 2
+ },
+ {
+  "group_code": "K2601",
+  "sg_raw": "广西电职(01)",
+  "min": 111,
+  "page": 2
+ },
+ {
+  "group_code": "K3101",
+  "sg_raw": "重庆城职(01)",
+  "min": 156,
+  "page": 2
+ },
+ {
+  "group_code": "K3201",
+  "sg_raw": "重庆电专(01)",
+  "min": 225,
+  "page": 2
+ },
+ {
+  "group_code": "K3301",
+  "sg_raw": "重庆海职(01)",
+  "min": 131,
+  "page": 2
+ },
+ {
+  "group_code": "K4301",
+  "sg_raw": "川工职大(01)",
+  "min": 119,
+  "page": 2
+ },
+ {
+  "group_code": "K4601",
+  "sg_raw": "川标职院(01)",
+  "min": 125,
+  "page": 2
+ },
+ {
+  "group_code": "K4801",
+  "sg_raw": "厦软职院(01)",
+  "min": 245,
+  "page": 2
+ },
+ {
+  "group_code": "K5201",
+  "sg_raw": "西安铁职(01)",
+  "min": 223,
+  "page": 2
+ },
+ {
+  "group_code": "K5501",
+  "sg_raw": "浙贸职院(01)",
+  "min": 213,
+  "page": 2
+ },
+ {
+  "group_code": "K5601",
+  "sg_raw": "冀外经贸(01)",
+  "min": 203,
+  "page": 2
+ },
+ {
+  "group_code": "K5801",
+  "sg_raw": "阿勒泰职(01)",
+  "min": 197,
+  "page": 2
+ },
+ {
+  "group_code": "K5901",
+  "sg_raw": "喀什职院(01)",
+  "min": 130,
+  "page": 2
+ }
+]

@@ -1,0 +1,50 @@
+   8|     "__version__", "__app_name__", "APP_DIR", "DATA_FILE", "USER_DATA_DIR",
+  20| __version__ = "3.13.77"
+---- _bump_all_versions.py 如何读权威 ----
+rsion"（orjson 原子写，不涨体积）
+
+用法:
+  python _bump_all_versions.py           # 只预览
+  python _bump_all_versions.py --apply   # 实际写入
+"""
+import os, re, sys, glob
+
+ROOT = r"D:\CodeArts\gz\gaokao-volunteer-app"
+AUTHORITY = os.path.join(ROOT, "gaokao_app", "config_paths.py")
+APPLY = "--apply" in sys.argv
+
+FILES = [
+    "gaokao_app/config_paths.py",
+    "build_win7.py",
+    "verify_win7_exe.py",
+    "gaokao_app.spec",
+    "tests/test_gui_smoke.py",
+]
+FILES += [os.path.relpath(p, ROOT) for p in
+          glob.glob(os.path.join(ROOT, "tests", "test_robustness_v3*.py"))]
+
+src = open(AUTHORITY, "r", encoding="utf-8").read()
+m = re.search(r'__version__\s*=\s*"(\d+\.\d+\.\d+)"', src)
+if not m:
+    raise SystemExit("无法从 config_paths.py 提取 __version__")
+old = m.group(1)
+parts = old.split(".")
+parts[-1] = str(int(parts[-1]) + 1)
+new = ".".join(parts)
+print(f"版本升级: {old} -> {new}   ({'APPLY' if APPLY else '预览'})\n")
+
+total = 0
+# ⚠️⚠️ 两级保护（v3.13.61 血泪，**别退化**）
+#
+# 问题：`tests/test_robustness_v3*.py` 会逐轮累积**叙述历史**的散文，例如
+#   「v3.13.60 曾刻意休眠，因为 city 覆盖率只 51.6%」
+#   「v3.13.60 引入 city_key() 归一后技术上可用」
+# 这些是**历史事实**，绝不能随版本递增被改成当前版本 —— 否则文档会逐轮被污染成
+# "当年的事变成了今年的事"，读者完全无法判断演进顺序。
+# （v3.13.58 曾踩到"标题行"版本；v3.13.61 又踩到"散文行"版本。）
+#
+# ① **标题行** `"""vX.Y.Z …` = "本测试引入于该版本" → 跳过。
+# ② **散文行过滤**：对会累积历史的测试文件，只替换**承载版本语义**的行
+#    （含 VERSION 赋值 / 断言 `== "x.y.z"`）。纯散文一律跳过。
+#
+# 其余文件（config_paths / build_win7 / verify_win7_exe / s

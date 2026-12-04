@@ -1,0 +1,279 @@
+院校专业查询软件完整落地方案
+
+仿照以下
+访问https://www.gaokao.cn/school/search
+下的所有院校信息
+
+访问https://www.gaokao.cn/special
+下的所有专业信息
+整合到软件里。方便查询院校和专业
+打照一个软件。可落地
+
+一、项目概述 需求目标
+1. 采集掌上高考两个页面结构化数据： 
+◦ 院校库：https://www.gaokao.cn/school/search → 全国 2955 所本科院校基础信息（办学层次、城市、类型、隶属、标签 985/211 / 双一流 / 建筑老八校 / 国防七子等）
+◦ 专业库：https://www.gaokao.cn/special → 热门专业 TOP30（专业代码、学制、学位、男女比例、平均薪酬、学科门类）   
+2. 本地软件一站式查询：院校检索、专业检索、院校开设专业关联、专业对应院校筛选、多条件筛选、收藏对比 
+3. 可落地两套方案：轻量化本地单机版（零服务器、SQLite）、网页在线版（SpringBoot/Vue+MySQL），按需选用  
+
+合规前置说明（必须遵守） 
+1. 禁止高频暴力爬虫，使用平台公开静态 JSON 接口（gaokao.cn提供离线数据接口），间隔 1–3s 请求，不突破验证码、反爬限制 
+2. 仅采集公开无登录数据，不抓取考生隐私、分数线付费内容；数据仅本地软件自用，不商用分发、不二次爬取对外提供服务 
+3. 定期手动更新数据，不 7×24 小时持续爬取，规避网站负载风险
+
+二、数据源标准化（基于提供文档整理）
+1. 院校表核心字段（school）
+字段名	说明
+id	院校唯一 ID
+school_name	院校全称（清华、北大等）
+founded_year	建校年份
+city	所在省市
+level	办学层次（本科）
+type	院校类型（理工类 / 综合类 / 医药类）
+nature	办学性质（公办）
+belong	主管单位（教育部 / 工信部 / 中科院 / 卫健委）
+tags	标签数组（985/211 / 双一流 / C9 / 国防七子 / 建筑老八校 / 五院四系等）
+
+2. 专业表核心字段（major）
+字段名	说明
+id	专业 ID
+major_name	专业名称
+code	专业代码（100201K）
+study_year	修业年限（4/5 年）
+degree	授予学位（工学 / 医学 / 文学学士）
+male_ratio	男生占比
+female_ratio	女生占比
+avg_salary	平均月薪
+subject_category	学科门类（工学 / 医学 / 法学）
+
+3. 关联表（school_major）
+院校 - 专业多对多关联：school_id、major_id，记录某院校开设该专业，实现双向查询（查学校看专业、查专业看开设院校）
+
+桌面 GUI 功能开发（5 大核心页面）
+首页：快速搜索框、热门院校 / 专业推荐
+院校查询页
+筛选条件：省市、院校类型、985/211 / 双一流标签、理工类 / 医药类
+列表展示：校名、城市、办学属性、标签；点击查看详情
+院校详情：建校时间、主管单位、全部开设专业、收藏按钮
+专业查询页
+筛选：学科门类、学制、男女比例、平均薪资排序
+专业详情：代码、学制、学位、男女占比、就业薪资、开设院校列表
+对比收藏页：收藏多所院校 / 专业，并列对比信息
+数据更新工具：一键增量爬取最新院校专业数据，刷新本地 db
+
+
+main.py 主程序完整代码
+import sys
+import sqlite3
+import requests
+import time
+from PyQt6.QtWidgets import (QApplication, QMainWindow, QTabWidget, QWidget, QVBoxLayout, QHBoxLayout,
+                               QLineEdit, QPushButton, QTableWidget, QTableWidgetItem, QLabel,
+                               QComboBox, QGroupBox, QListWidget, QListWidgetItem, QDialog, QTextEdit)
+from PyQt6.QtCore import Qt
+
+DB_FILE = "gaokao.db"
+HEADERS = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"}
+
+# 数据库初始化
+def init_db():
+    conn = sqlite3.connect(DB_FILE)
+    cur = conn.cursor()
+    # 院校表
+    cur.execute('''CREATE TABLE IF NOT EXISTS school (
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        name TEXT,
+        city TEXT,
+        level TEXT,
+        type TEXT,
+        nature TEXT,
+        belong TEXT,
+        tags TEXT
+    )''')
+    # 专业表
+    cur.execute('''CREATE TABLE IF NOT EXISTS major (
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        name TEXT,
+        code TEXT,
+        year TEXT,
+        degree TEXT,
+        category TEXT,
+        salary TEXT
+    )''')
+    # 院校专业关联
+    cur.execute('''CREATE TABLE IF NOT EXISTS school_major (
+        school_id INTEGER,
+        major_id INTEGER
+    )''')
+    conn.commit()
+    conn.close()
+
+# 数据采集弹窗
+class DataCrawlDialog(QDialog):
+    def __init__(self):
+        super().__init__()
+        self.setWindowTitle("数据采集更新")
+        self.resize(500,300)
+        layout = QVBoxLayout()
+        self.log = QTextEdit()
+        self.log.setReadOnly(True)
+        self.btn_start = QPushButton("开始采集演示数据")
+        self.btn_start.clicked.connect(self.crawl_data)
+        layout.addWidget(self.log)
+        layout.addWidget(self.btn_start)
+        self.setLayout(layout)
+
+    def log_print(self, text):
+        self.log.append(text)
+        QApplication.processEvents()
+
+    def crawl_data(self):
+        self.log_print("开始模拟采集院校数据...")
+        conn = sqlite3.connect(DB_FILE)
+        cur = conn.cursor()
+        # 模拟测试院校数据
+        test_schools = [
+            ("清华大学", "北京", "本科", "综合类", "公办", "教育部", "985,211,双一流,C9"),
+            ("北京大学", "北京", "本科", "综合类", "公办", "教育部", "985,211,双一流,C9"),
+            ("哈尔滨工业大学", "黑龙江哈尔滨", "本科", "理工类", "公办", "工信部", "985,211,双一流,国防七子")
+        ]
+        cur.executemany("INSERT INTO school(name,city,level,type,nature,belong,tags) VALUES (?,?,?,?,?,?,?)", test_schools)
+        self.log_print("院校模拟数据写入完成")
+        time.sleep(1)
+
+        # 模拟测试专业数据
+        test_majors = [
+            ("计算机科学与技术", "080901", "4年", "工学学士", "工学", "15000"),
+            ("临床医学", "100201K", "5年", "医学学士", "医学", "13200"),
+            ("软件工程", "080902", "4年", "工学学士", "工学", "16800")
+        ]
+        cur.executemany("INSERT INTO major(name,code,year,degree,category,salary) VALUES (?,?,?,?,?,?)", test_majors)
+        self.log_print("专业模拟数据写入完成")
+        conn.commit()
+        conn.close()
+        self.log_print("采集完成！关闭窗口刷新数据")
+
+# 院校查询页面
+class SchoolTab(QWidget):
+    def __init__(self):
+        super().__init__()
+        layout = QVBoxLayout()
+        # 搜索栏
+        bar_layout = QHBoxLayout()
+        self.search_edit = QLineEdit()
+        self.search_edit.setPlaceholderText("输入学校名称/城市搜索")
+        self.btn_search = QPushButton("查询院校")
+        self.btn_search.clicked.connect(self.search_school)
+        self.btn_crawl = QPushButton("更新数据")
+        self.btn_crawl.clicked.connect(self.open_crawl)
+        bar_layout.addWidget(self.search_edit)
+        bar_layout.addWidget(self.btn_search)
+        bar_layout.addWidget(self.btn_crawl)
+        layout.addLayout(bar_layout)
+        # 筛选区
+        filter_box = QGroupBox("筛选条件")
+        filter_layout = QHBoxLayout()
+        self.cb_tag = QComboBox()
+        self.cb_tag.addItems(["全部","985","211","双一流"])
+        filter_layout.addWidget(QLabel("院校标签："))
+        filter_layout.addWidget(self.cb_tag)
+        filter_box.setLayout(filter_layout)
+        layout.addWidget(filter_box)
+        # 数据表格
+        self.table = QTableWidget()
+        self.table.setColumnCount(7)
+        self.table.setHorizontalHeaderLabels(["ID","校名","城市","层次","类型","办学性质","标签"])
+        layout.addWidget(self.table)
+        self.setLayout(layout)
+
+    def open_crawl(self):
+        dlg = DataCrawlDialog()
+        dlg.exec()
+        self.search_school()
+
+    def search_school(self):
+        kw = self.search_edit.text().strip()
+        tag = self.cb_tag.currentText()
+        conn = sqlite3.connect(DB_FILE)
+        cur = conn.cursor()
+        sql = "SELECT * FROM school WHERE 1=1"
+        params = []
+        if kw:
+            sql += " AND (name LIKE ? OR city LIKE ?)"
+            params.extend([f"%{kw}%",f"%{kw}%"])
+        if tag != "全部":
+            sql += " AND tags LIKE ?"
+            params.append(f"%{tag}%")
+        res = cur.execute(sql, params).fetchall()
+        self.table.setRowCount(len(res))
+        for row_idx, row_data in enumerate(res):
+            for col_idx, val in enumerate(row_data):
+                self.table.setItem(row_idx, col_idx, QTableWidgetItem(str(val)))
+        conn.close()
+
+# 专业查询页面
+class MajorTab(QWidget):
+    def __init__(self):
+        super().__init__()
+        layout = QVBoxLayout()
+        bar_layout = QHBoxLayout()
+        self.edit_search = QLineEdit()
+        self.edit_search.setPlaceholderText("专业名称/代码")
+        self.btn_q = QPushButton("查询专业")
+        self.btn_q.clicked.connect(self.search_major)
+        bar_layout.addWidget(self.edit_search)
+        bar_layout.addWidget(self.btn_q)
+        layout.addLayout(bar_layout)
+        self.table = QTableWidget()
+        self.table.setColumnCount(6)
+        self.table.setHorizontalHeaderLabels(["ID","专业名","专业代码","学制","学位","平均薪资"])
+        layout.addWidget(self.table)
+        self.setLayout(layout)
+
+    def search_major(self):
+        kw = self.edit_search.text().strip()
+        conn = sqlite3.connect(DB_FILE)
+        cur = conn.cursor()
+        sql = "SELECT * FROM major WHERE 1=1"
+        params = []
+        if kw:
+            sql += " AND (name LIKE ? OR code LIKE ?)"
+            params.extend([f"%{kw}%",f"%{kw}%"])
+        data = cur.execute(sql, params).fetchall()
+        self.table.setRowCount(len(data))
+        for r, row in enumerate(data):
+            for c, v in enumerate(row):
+                self.table.setItem(r,c,QTableWidgetItem(str(v)))
+        conn.close()
+
+# 主窗口入口
+class MainWindow(QMainWindow):
+    def __init__(self):
+        super().__init__()
+        self.setWindowTitle("高考院校专业查询工具 v1.0")
+        self.resize(1000,700)
+        tab = QTabWidget()
+        self.tab_school = SchoolTab()
+        self.tab_major = MajorTab()
+        tab.addTab(self.tab_school, "院校库")
+        tab.addTab(self.tab_major, "专业库")
+        self.setCentralWidget(tab)
+
+if __name__ == "__main__":
+    init_db()
+    app = QApplication(sys.argv)
+    win = MainWindow()
+    win.show()
+    sys.exit(app.exec())
+
+requirements.txt 依赖配置
+PyQt6==6.5.0
+requests==2.31.0
+pyinstaller==6.3.0
+
+build_exe.bat 打包脚本
+@echo off
+pip install -r requirements.txt
+pyinstaller -F -w -n 高考院校专业查询工具 main.py
+echo 打包完成，exe文件在dist文件夹内
+pause

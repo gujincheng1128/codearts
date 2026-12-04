@@ -1,0 +1,78 @@
+# 小雪与Hermes对话系统配置 v2.0
+# 统一使用 xiaoxue-core 七层记忆路径
+
+# ============================================================
+# 统一路径配置 (与 xiaoxue-core 共享)
+# ============================================================
+unified:
+  # 主工作区
+  base_path: "D:/AiSof/Dumate/工作区"
+  # 备用工作区
+  fallback_path: "D:/AiSof/Dumate/工作区"
+  # 技能库
+  skill_path: "D:/AiSof/skill"
+
+# ============================================================
+# 记忆路径映射 (对应 xiaoxue-core 七层记忆)
+# ============================================================
+memory:
+  # L0-L4 文件记忆
+  hot_dir: "${base_path}/memory/hot"
+  warm_dir: "${base_path}/memory"
+  cold_file: "${base_path}/MEMORY.md"
+  soul_file: "${base_path}/SOUL.md"
+  # L5 语义记忆 (SQLite)
+  semantic_db: "${base_path}/semantic_memory.db"
+  # L6 技能库
+  skill_library: "${base_path}/skill_library"
+  # L7 元记忆/进化日志
+  evolution_logs: "${base_path}/evolution_logs"
+  # 对话记录
+  dialogue_dir: "${base_path}/dialogue_records"
+
+# ============================================================
+# 空闲检测配置
+# ============================================================
+idle:
+  idle_threshold_minutes: 30
+  min_session_gap_minutes: 60
+  max_sessions_per_day: 10
+  active_hours_start: 8
+  active_hours_end: 23
+
+# ============================================================
+# 对话配置
+# ============================================================
+dialogue:
+  default_depth: medium
+  max_turns_per_session: 5
+  topics:
+    - skill_exchange
+    - methodology_collision
+    - innovation_lab
+    - challenge_duel
+    - blind_spot_scan
+    - knowledge_verification
+
+# ============================================================
+# Hermes连接配置
+# ============================================================
+hermes:
+  mode: internal
+  timeout: 120
+
+# ============================================================
+# 知识蒸馏配置 (汇入 xiaoxue-core 学习飞轮)
+# ============================================================
+distillation:
+  min_quality_score: 0.5
+  enable_auto_save: true
+  # 蒸馏报告输出到元记忆层
+  output_dir: "${base_path}/evolution_reports"
+  # 学习飞轮集成
+  learning_flywheel:
+    enabled: true
+    # 汇入 xiaoxue-core 的学习事件
+    target_module: "xiaoxue-core.core.learning_flywheel"
+    # 自动添加学习事件
+    auto_add_event: true

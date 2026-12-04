@@ -1,0 +1,267 @@
+{
+  "layer_name": "SMS+VMOS (Self-improvement & Version Management Operating System)",
+  "layer_id": "L8",
+  "description": "自我提升与版本管理合并层，负责自我提升目标设定、分阶段提升、版本管理、版本对比、最优方案保留、配置更新与回滚",
+  "version": "2.0.0",
+  "created_at": "2026-06-05T12:29:00+08:00",
+  "updated_at": "2026-06-05T12:29:00+08:00",
+  
+  "input": {
+    "description": "学习结果、测试结果、复盘结果、沉淀结果、迭代结果、当前版本信息、历史版本信息",
+    "parameters": {
+      "learning_result": {
+        "type": "object",
+        "required": true,
+        "description": "来自ACOS的学习结果"
+      },
+      "testing_result": {
+        "type": "object",
+        "required": true,
+        "description": "来自ACOS的测试结果"
+      },
+      "review_result": {
+        "type": "object",
+        "required": true,
+        "description": "来自ACOS的复盘结果"
+      },
+      "precipitation_result": {
+        "type": "object",
+        "required": true,
+        "description": "来自ACOS的沉淀结果"
+      },
+      "iteration_result": {
+        "type": "object",
+        "required": true,
+        "description": "来自ACOS的迭代结果"
+      },
+      "current_version_info": {
+        "type": "object",
+        "required": false,
+        "description": "当前版本信息"
+      },
+      "historical_version_info": {
+        "type": "object",
+        "required": false,
+        "description": "历史版本信息"
+      }
+    }
+  },
+  
+  "output": {
+    "description": "自我提升目标设定结果、分阶段提升结果、版本管理结果、版本对比结果、最优方案保留结果、配置更新与回滚结果",
+    "parameters": {
+      "self_improvement_goal_setting_result": {
+        "type": "object",
+        "required": true,
+        "description": "自我提升目标设定结果"
+      },
+      "staged_improvement_result": {
+        "type": "object",
+        "required": true,
+        "description": "分阶段提升结果"
+      },
+      "version_management_result": {
+        "type": "object",
+        "required": true,
+        "description": "版本管理结果"
+      },
+      "version_comparison_result": {
+        "type": "object",
+        "required": true,
+        "description": "版本对比结果"
+      },
+      "optimal_solution_retention_result": {
+        "type": "object",
+        "required": true,
+        "description": "最优方案保留结果"
+      },
+      "configuration_update_and_rollback_result": {
+        "type": "object",
+        "required": true,
+        "description": "配置更新与回滚结果"
+      }
+    }
+  },
+  
+  "trigger_conditions": {
+    "description": "ACOS Layer处理完成后，或版本升级时，或配置需要更新时",
+    "rules": [
+      {
+        "condition": "ACOS Layer完成处理",
+        "action": "激活SMS+VMOS Layer"
+      },
+      {
+        "condition": "版本升级",
+        "action": "立即激活SMS+VMOS Layer"
+      },
+      {
+        "condition": "配置需要更新",
+        "action": "立即激活SMS+VMOS Layer"
+      }
+    ]
+  },
+  
+  "next_layer": {
+    "description": "Coordination Layer",
+    "layer_id": "L9",
+    "layer_name": "Coordination Layer (协调层)"
+  },
+  
+  "dynamic_activation": {
+    "description": "仅当自我提升目标设定、版本管理、配置更新时激活",
+    "activation_condition": "self_improvement_goal_setting_version_management_configuration_update",
+    "priority": "medium"
+  },
+  
+  "self_improvement_system": {
+    "description": "自我提升体系（3阶段）",
+    "stages": [
+      {
+        "stage": 1,
+        "name": "基础能力巩固阶段",
+        "description": "巩固基础能力，提高准确性和响应时间",
+        "metrics": [
+          {
+            "name": "准确性提升",
+            "formula": "(优化后准确性 - 优化前准确性) / 优化前准确性",
+            "target_value": 0.15,
+            "current_value": 0.12
+          },
+          {
+            "name": "响应时间减少",
+            "formula": "(优化前响应时间 - 优化后响应时间) / 优化前响应时间",
+            "target_value": 0.20,
+            "current_value": 0.18
+          }
+        ]
+      },
+      {
+        "stage": 2,
+        "name": "高级能力发展阶段",
+        "description": "发展高级能力，提高复杂问题解决能力和创造性",
+        "metrics": [
+          {
+            "name": "复杂问题解决能力提升",
+            "formula": "(优化后复杂问题解决能力 - 优化前复杂问题解决能力) / 优化前复杂问题解决能力",
+            "target_value": 0.25,
+            "current_value": 0.22
+          },
+          {
+            "name": "创造性提升",
+            "formula": "(优化后创造性 - 优化前创造性) / 优化前创造性",
+            "target_value": 0.30,
+            "current_value": 0.27
+          }
+        ]
+      },
+      {
+        "stage": 3,
+        "name": "自我进化成熟阶段",
+        "description": "自我进化成熟，实现自动化闭环和持续优化",
+        "metrics": [
+          {
+            "name": "自动化闭环成熟度",
+            "formula": "f(学习自动化程度, 测试自动化程度, 复盘自动化程度, 沉淀自动化程度, 迭代自动化程度)",
+            "target_value": 0.85,
+            "current_value": 0.82
+          },
+          {
+            "name": "持续优化能力",
+            "formula": "f(自我批判覆盖率, 改进措施有效性, 自我学习能力)",
+            "target_value": 0.90,
+            "current_value": 0.86
+          }
+        ]
+      }
+    ]
+  },
+  
+  "version_management_system": {
+    "description": "版本管理体系",
+    "components": [
+      {
+        "component": "版本记录体系",
+        "description": "记录每个版本的变化、性能数据、用户反馈"
+      },
+      {
+        "component": "版本对比机制",
+        "description": "对比不同版本的性能、能力、稳定性、用户满意度"
+      },
+      {
+        "component": "最优方案保留流程",
+        "description": "保留最优方案，淘汰低效方案"
+      },
+      {
+        "component": "配置更新与回滚机制",
+        "description": "更新配置，回滚到上一版本"
+      }
+    ]
+  },
+  
+  "performance_metrics": {
+    "description": "性能指标",
+    "metrics": [
+      {
+        "name": "自我提升目标达成率",
+        "formula": "达成的目标数 / 总目标数",
+        "target_value": 0.80,
+        "current_value": 0.76
+      },
+      {
+        "name": "版本管理效果",
+        "formula": "f(版本对比准确性, 最优方案保留率)",
+        "target_value": 0.85,
+        "current_value": 0.82
+      },
+      {
+        "name": "配置更新及时性",
+        "formula": "及时更新的配置数 / 总配置更新数",
+        "target_value": 0.90,
+        "current_value": 0.87
+      }
+    ]
+  },
+  
+  "error_handling": {
+    "description": "错误处理",
+    "error_types": [
+      {
+        "type": "自我提升目标设定失败",
+        "handling_strategy": "重新设定目标"
+      },
+      {
+        "type": "版本管理失败",
+        "handling_strategy": "回滚到上一版本"
+      },
+      {
+        "type": "配置更新失败",
+        "handling_strategy": "回滚到上一版本配置"
+      }
+    ]
+  },
+  
+  "examples": [
+    {
+      "input": "版本升级：从v1.0.0升级到v2.0.0",
+      "output": {
+        "self_improvement_goal_setting_result": "自我提升目标设定成功：v2.0.0目标为提高准确性15%，减少响应时间20%",
+        "staged_improvement_result": "分阶段提升成功：已完成基础能力巩固阶段，正在执行高级能力发展阶段",
+        "version_management_result": "版本管理成功：v2.0.0已记录，性能数据已更新",
+        "version_comparison_result": "版本对比成功：v2.0.0比v1.0.0性能提升38.8%",
+        "optimal_solution_retention_result": "最优方案保留成功：保留了v2.0.0的最优方案",
+        "configuration_update_and_rollback_result": "配置更新成功：v2.0.0配置已更新，支持回滚到v1.0.0"
+      }
+    },
+    {
+      "input": "配置需要更新：动态层激活机制配置需要更新",
+      "output": {
+        "self_improvement_goal_setting_result": "自我提升目标设定成功：配置更新目标为提高动态层激活准确性10%",
+        "staged_improvement_result": "分阶段提升成功：已完成配置更新阶段",
+        "version_management_result": "版本管理成功：配置版本已记录",
+        "version_comparison_result": "版本对比成功：新配置比旧配置性能提升10%",
+        "optimal_solution_retention_result": "最优方案保留成功：保留了新配置的最优方案",
+        "configuration_update_and_rollback_result": "配置更新成功：新配置已更新，支持回滚到旧配置"
+      }
+    }
+  ]
+}

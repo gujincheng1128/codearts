@@ -1,0 +1,26 @@
+行数 124
+ 
+ [1/5] 环境校验
+   Python: 3.13.12  (C:\Users\Administrator\.workbuddy\binaries\python\envs\gaokao-tk\Scripts\python.exe)
+   [重入] 当前解释器 Python 3.13 不支持 Win7 —— 委派给 D:/ruanjian/python38/python.exe 执行…
+ 
+ [1/5] 环境校验
+   Python: 3.8.10  (D:\ruanjian\python38\python.exe)
+   [OK] Python 3.8 —— win7 兼容基线
+   [OK] 解释器路径: D:\ruanjian\python38\python.exe
+   [OK] 内置数据: 206.7 MB
+ ...
+ 47956 INFO: Copying icon to EXE
+ 47965 INFO: Copying 0 resources to EXE
+ 47965 INFO: Embedding manifest in EXE
+ 47975 INFO: Appending PKG archive to EXE
+ 47981 INFO: Fixing EXE headers
+ 48136 INFO: Building EXE from EXE-00.toc completed successfully.
+ 48155 INFO: checking COLLECT
+ 48155 INFO: Building COLLECT because COLLECT-00.toc is non existent
+ 48159 INFO: Building COLLECT COLLECT-00.toc
+ 53747 INFO: Building COLLECT COLLECT-00.toc completed successfully.
+ 53775 INFO: Build complete! The results are available in: C:\Users\Administrator\AppData\Local\Temp\gaokao_build_win7\dist
+   [OK] PyInstaller 完成
+ 
+ [4/5] 复制产物

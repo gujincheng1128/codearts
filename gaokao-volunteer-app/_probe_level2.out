@@ -1,0 +1,32 @@
+基线（无过滤）: code=0000 numFound=10000 first=北京大学
+库内现有: 4214 条
+
+== 本科 12 门类 ==
+   哲学     numFound=30       first=武汉大学
+   经济学    numFound=1175     first=复旦大学
+   法学     numFound=623      first=中国人民大学
+   教育学    numFound=256      first=北京师范大学
+   文学     numFound=1711     first=北京大学医学部
+   历史学    numFound=89       first=华东师范大学
+   理学     numFound=3738     first=中国人民大学
+   工学     numFound=7057     first=上海交通大学
+   农学     numFound=356      first=浙江大学
+   医学     numFound=1362     first=清华大学
+   管理学    numFound=2433     first=中国人民大学
+   艺术学    numFound=178      first=北京师范大学
+   军事学    numFound=0        first=None
+   Σ 12 门类 = 19008
+
+== 专科 19 大类（抽样 6 个，看是否有数据）==
+   农林牧渔大类           numFound=0        first=None
+   资源环境与安全大类        numFound=0        first=None
+   能源动力与材料大类        numFound=0        first=None
+   土木建筑大类           numFound=0        first=None
+   水利大类             numFound=0        first=None
+   装备制造大类           numFound=0        first=None
+   Σ 抽样 6 大类 = 0
+
+== 批次对照 ==
+   普通类一段        numFound=10000    first=北京大学
+   普通类二段        numFound=7235     first=浙江中医药大学
+   普通类提前批       numFound=15       first=温州医科大学

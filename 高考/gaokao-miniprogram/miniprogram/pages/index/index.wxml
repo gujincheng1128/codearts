@@ -1,0 +1,110 @@
+<!--pages/index/index.wxml-->
+<view class="container">
+  <!-- 顶部欢迎区域 -->
+  <view class="welcome-section">
+    <view class="welcome-title">高考志愿助手</view>
+    <view class="welcome-subtitle">智能推荐 · 精准定位 · 科学填报</view>
+  </view>
+
+  <!-- 分数输入卡片 -->
+  <view class="card">
+    <view class="card-title">考生信息</view>
+    
+    <!-- 科类选择 -->
+    <van-cell-group>
+      <van-cell title="科类" is-link value="{{subjectText}}" bind:click="showSubjectPicker" />
+      <van-cell title="省份" value="{{province}}" />
+    </van-cell-group>
+
+    <!-- 分数输入 -->
+    <view class="input-section">
+      <view class="input-label">高考分数</view>
+      <input 
+        class="score-input" 
+        type="number" 
+        placeholder="请输入高考分数"
+        value="{{score}}"
+        bindinput="onScoreInput"
+        maxlength="3"
+      />
+    </view>
+
+    <!-- 位次输入（可选） -->
+    <view class="input-section">
+      <view class="input-label">位次（可选）</view>
+      <input 
+        class="score-input" 
+        type="number" 
+        placeholder="如已知位次请填写"
+        value="{{rank}}"
+        bindinput="onRankInput"
+        maxlength="6"
+      />
+    </view>
+  </view>
+
+  <!-- 位次转换结果 -->
+  <view class="card" wx:if="{{convertedRank}}">
+    <view class="card-title">位次转换结果</view>
+    <view class="grid-2">
+      <view class="stat-item">
+        <view class="stat-value">{{convertedRank}}</view>
+        <view class="stat-label">全省位次</view>
+      </view>
+      <view class="stat-item">
+        <view class="stat-value">{{sameScoreCount}}</view>
+        <view class="stat-label">同分人数</view>
+      </view>
+    </view>
+    <view class="density-info" wx:if="{{densityWeight}}">
+      <van-notice-bar
+        left-icon="info"
+        text="位次密度权重：{{densityWeight}}，建议参考位次区间：{{minRank}} - {{maxRank}}"
+        background="#E6F7FF"
+        color="#1890FF"
+      />
+    </view>
+  </view>
+
+  <!-- 快捷操作 -->
+  <view class="card">
+    <view class="card-title">快捷操作</view>
+    <view class="grid-2">
+      <view class="quick-action" bindtap="generateRecommendation">
+        <view class="action-icon">🎯</view>
+        <view class="action-text">智能推荐</view>
+      </view>
+      <view class="quick-action" bindtap="viewHistory">
+        <view class="action-icon">📊</view>
+        <view class="action-text">历史数据</view>
+      </view>
+      <view class="quick-action" bindtap="viewVolunteer">
+        <view class="action-icon">📝</view>
+        <view class="action-text">我的志愿表</view>
+      </view>
+      <view class="quick-action" bindtap="viewGuide">
+        <view class="action-icon">📖</view>
+        <view class="action-text">填报指南</view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 公告栏 -->
+  <view class="card">
+    <van-notice-bar
+      left-icon="volume"
+      text="2026年高考志愿填报时间：6月25日-7月2日，请合理安排填报时间"
+      background="#FFFBE6"
+      color="#FA8C16"
+    />
+  </view>
+
+  <!-- 科类选择器 -->
+  <van-popup show="{{ showSubjectPicker }}" position="bottom" custom-style="height: 40%;">
+    <van-picker
+      columns="{{ subjectColumns }}"
+      bind:confirm="onSubjectConfirm"
+      bind:cancel="onSubjectCancel"
+    />
+  </van-popup>
+</view>

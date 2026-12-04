@@ -1,0 +1,74 @@
+[
+ {
+  "name": "哈尔滨师范大学",
+  "category": "历史类",
+  "source_numFound": 57,
+  "zjzw_got": 10,
+  "missing_by_zjzw": 47,
+  "in_db_now": 73
+ },
+ {
+  "name": "齐齐哈尔大学",
+  "category": "历史类",
+  "source_numFound": 32,
+  "zjzw_got": 10,
+  "missing_by_zjzw": 22,
+  "in_db_now": 49
+ },
+ {
+  "name": "黑龙江大学",
+  "category": "历史类",
+  "source_numFound": 30,
+  "zjzw_got": 10,
+  "missing_by_zjzw": 20,
+  "in_db_now": 39
+ },
+ {
+  "name": "黑龙江公安警官职业学院",
+  "category": "历史类",
+  "source_numFound": 26,
+  "zjzw_got": 10,
+  "missing_by_zjzw": 16,
+  "in_db_now": 24
+ },
+ {
+  "name": "牡丹江师范学院",
+  "category": "历史类",
+  "source_numFound": 19,
+  "zjzw_got": 10,
+  "missing_by_zjzw": 9,
+  "in_db_now": 31
+ },
+ {
+  "name": "东北师范大学",
+  "category": "历史类",
+  "source_numFound": 16,
+  "zjzw_got": 10,
+  "missing_by_zjzw": 6,
+  "in_db_now": 20
+ },
+ {
+  "name": "佳木斯大学",
+  "category": "历史类",
+  "source_numFound": 15,
+  "zjzw_got": 10,
+  "missing_by_zjzw": 5,
+  "in_db_now": 22
+ },
+ {
+  "name": "大庆师范学院",
+  "category": "历史类",
+  "source_numFound": 15,
+  "zjzw_got": 10,
+  "missing_by_zjzw": 5,
+  "in_db_now": 20
+ },
+ {
+  "name": "黑河学院",
+  "category": "历史类",
+  "source_numFound": 12,
+  "zjzw_got": 10,
+  "missing_by_zjzw": 2,
+  "in_db_now": 19
+ }
+]

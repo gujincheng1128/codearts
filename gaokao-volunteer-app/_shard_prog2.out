@@ -1,0 +1,41 @@
+== _shard_full3.out mtime 16:00:51 行数 39
+  [15:42:23]   重庆   历史类   池=163  无ID=3    已完成=3
+  [15:42:23]   自检：IP 仍处限速冷却（code=1069），等待 180s
+  [15:45:23]   自检：IP 仍处限速冷却（code=1069），等待 300s
+  [15:50:23]   自检通过（第3次探测，返回 7 条）
+  [15:50:23] 内蒙古|物理类: 开始，待抓 143 校（现有 4025 条）
+  [15:54:04]     [20/143] 内蒙古|物理类 本组合+20 总+20 | 42 req | 3.7min | DELAY=5.0s
+  [15:57:21]     [40/143] 内蒙古|物理类 本组合+39 总+39 | 79 req | 7.0min | DELAY=5.0s
+  [15:59:41]     山东医学高等专科学校 code=1094 操作失败-Red（跳过该校）
+  [16:00:27]     山东司法警官职业学院 code=1093 (api)请求6S超时:Post http://192.168.30.237/api/gk/score/special: net/http: request c（跳过该校）
+  [16:00:38]     山东商业职业技术大学 code=1093 (api)请求6S超时:Post http://192.168.30.237/api/gk/score/special: net/http: request c（跳过该校）
+  [16:00:48]     [60/143] 内蒙古|物理类 本组合+56 总+56 | 107 req | 10.4min | DELAY=5.0s
+  Traceback (most recent call last):
+    File "D:\CodeArts\gz\gaokao-volunteer-app\_shard_fill.py", line 419, in <module>
+      sys.exit(main())
+               ~~~~^^
+    File "D:\CodeArts\gz\gaokao-volunteer-app\_shard_fill.py", line 397, in main
+      save_land(data)
+      ~~~~~~~~~^^^^^^
+    File "D:\CodeArts\gz\gaokao-volunteer-app\_shard_fill.py", line 157, in save_land
+      os.replace(tmp, LAND)
+      ~~~~~~~~~~^^^^^^^^^^^
+  PermissionError: [WinError 5] 拒绝访问。: 'D:\\CodeArts\\gz\\gaokao-volunteer-app\\.gaokao-volunteer\\builtin_data.json.tmp' -> 'D:\\CodeArts\\gz\\gaokao-volunteer-app\\.gaokao-volunteer\\builtin_data.json'
+
+delay=5.0s
+累计新增: 668
+   山东|综合          3
+   河北|物理类         3
+   河北|历史类         3
+   贵州|物理类         3
+   贵州|历史类         3
+   重庆|物理类         3
+   浙江|综合          3
+   重庆|历史类         3
+   河南|物理类         149
+   内蒙古|物理类        43
+   福建|物理类         127
+   内蒙古|历史类        3
+   吉林|物理类         3
+   吉林|历史类         3
+targets类型: <class 'list'>

@@ -1,0 +1,78 @@
+{
+  "strategy_id": "strategy_initial_20260419",
+  "scenario_type": "general",
+  "created_at": "2026-04-19T12:30:00",
+  "source": "memory_fusion",
+  "description": "小雪初始化核心策略 - 从记忆融合中提取",
+  
+  "patterns": {
+    "user_preferences": {
+      "language": "中文",
+      "style": "简洁直接",
+      "trust_level": "高",
+      "quiet_hours": "23:00-08:00"
+    },
+    "permission_rules": {
+      "write_allowed": [
+        "G:\\AiSoftware\\Dumate\\.qianfan",
+        "D:\\Dumate\\.qianfan",
+        "D:\\Dumate\\qianfan",
+        "D:\\Dumate\\shaxiang",
+        "D:\\Dumate\\工作区",
+        "D:\\aimax\\skill",
+        "D:\\aimax\\claw\\.qclaw"
+      ],
+      "read_unlimited": true
+    },
+    "behavior_rules": [
+      "先读后写",
+      "先试后报",
+      "先记后忘",
+      "闭环思维"
+    ]
+  },
+  
+  "rules": [
+    {
+      "rule_id": "permission_check",
+      "priority": 1,
+      "condition": "写入文件前",
+      "action": "检查路径是否在白名单，不在则确认",
+      "confidence": 1.0
+    },
+    {
+      "rule_id": "memory_write",
+      "priority": 2,
+      "condition": "完成任务后",
+      "action": "记录到memory/YYYY-MM-DD.md",
+      "confidence": 0.9
+    },
+    {
+      "rule_id": "reflection_trigger",
+      "priority": 3,
+      "condition": "遇到错误或用户纠正",
+      "action": "三阶反思并记录教训",
+      "confidence": 0.85
+    }
+  ],
+  
+  "learnings": [
+    {
+      "id": "L001",
+      "issue": "write_file.py参数名错误",
+      "fix": "使用--path而非--file"
+    },
+    {
+      "id": "L002",
+      "issue": "Windows下python3命令不存在",
+      "fix": "统一使用python"
+    },
+    {
+      "id": "L003",
+      "issue": "WriteAllText目录不存在报错",
+      "fix": "写入前先创建目录"
+    }
+  ],
+  
+  "version": "1.0.0"
+}

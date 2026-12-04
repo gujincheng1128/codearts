@@ -1,0 +1,118 @@
+243 INFO: PyInstaller: 6.20.0, contrib hooks: 2026.5
+244 INFO: Python: 3.8.10
+292 INFO: Platform: Windows-10-10.0.19045-SP0
+292 INFO: Python environment: G:\ruanjian\python-3.13\python3.8
+299 INFO: Removing temporary files and cleaning cache in C:\Users\Administrator\AppData\Local\pyinstaller
+318 INFO: Module search paths (PYTHONPATH):
+['G:\\CodeArts\\gz\\gaokao-volunteer-app',
+ 'G:\\ruanjian\\python-3.13\\python3.8\\python38.zip',
+ 'G:\\ruanjian\\python-3.13\\python3.8\\DLLs',
+ 'G:\\ruanjian\\python-3.13\\python3.8\\lib',
+ 'G:\\ruanjian\\python-3.13\\python3.8',
+ 'G:\\ruanjian\\python-3.13\\python3.8\\lib\\site-packages',
+ 'G:\\ruanjian\\python-3.13\\python3.8\\lib\\site-packages\\win32',
+ 'G:\\ruanjian\\python-3.13\\python3.8\\lib\\site-packages\\win32\\lib',
+ 'G:\\ruanjian\\python-3.13\\python3.8\\lib\\site-packages\\Pythonwin',
+ 'G:\\CodeArts\\gz\\gaokao-volunteer-app']
+1173 INFO: Appending 'binaries' from .spec
+1175 INFO: Appending 'datas' from .spec
+1176 INFO: checking Analysis
+1176 INFO: Building Analysis because Analysis-00.toc is non existent
+1176 INFO: Looking for Python shared library...
+1176 INFO: Using Python shared library: G:\ruanjian\python-3.13\python3.8\python38.dll
+1176 INFO: Running Analysis Analysis-00.toc
+1176 INFO: Target bytecode optimization level: 0
+1177 INFO: Initializing module dependency graph...
+1178 INFO: Initializing module graph hook caches...
+1212 INFO: Analyzing modules for base_library.zip ...
+2488 INFO: Processing standard module hook 'hook-heapq.py' from 'G:\\ruanjian\\python-3.13\\python3.8\\lib\\site-packages\\PyInstaller\\hooks'
+2588 INFO: Processing standard module hook 'hook-encodings.py' from 'G:\\ruanjian\\python-3.13\\python3.8\\lib\\site-packages\\PyInstaller\\hooks'
+4172 INFO: Processing standard module hook 'hook-pickle.py' from 'G:\\ruanjian\\python-3.13\\python3.8\\lib\\site-packages\\PyInstaller\\hooks'
+5413 INFO: Caching module dependency graph...
+5487 INFO: Analyzing G:\CodeArts\gz\gaokao-volunteer-app\main.py
+5579 INFO: Processing standard module hook 'hook-orjson.py' from 'G:\\ruanjian\\python-3.13\\python3.8\\lib\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks'
+6119 INFO: Processing pre-find-module-path hook 'hook-tkinter.py' from 'G:\\ruanjian\\python-3.13\\python3.8\\lib\\site-packages\\PyInstaller\\hooks\\pre_find_module_path'
+6121 INFO: TclTkInfo: initializing cached Tcl/Tk info...
+6698 INFO: Processing standard module hook 'hook-_tkinter.py' from 'G:\\ruanjian\\python-3.13\\python3.8\\lib\\site-packages\\PyInstaller\\hooks'
+6725 INFO: Processing standard module hook 'hook-customtkinter.py' from 'G:\\ruanjian\\python-3.13\\python3.8\\lib\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks'
+6963 INFO: Processing standard module hook 'hook-platform.py' from 'G:\\ruanjian\\python-3.13\\python3.8\\lib\\site-packages\\PyInstaller\\hooks'
+6988 INFO: Processing standard module hook 'hook-_ctypes.py' from 'G:\\ruanjian\\python-3.13\\python3.8\\lib\\site-packages\\PyInstaller\\hooks'
+6992 INFO: Processing pre-safe-import-module hook 'hook-packaging.py' from 'G:\\ruanjian\\python-3.13\\python3.8\\lib\\site-packages\\PyInstaller\\hooks\\pre_safe_import_module'
+6993 INFO: SetuptoolsInfo: initializing cached setuptools info...
+7882 INFO: Processing pre-safe-import-module hook 'hook-typing_extensions.py' from 'G:\\ruanjian\\python-3.13\\python3.8\\lib\\site-packages\\PyInstaller\\hooks\\pre_safe_import_module'
+8175 INFO: Processing standard module hook 'hook-multiprocessing.util.py' from 'G:\\ruanjian\\python-3.13\\python3.8\\lib\\site-packages\\PyInstaller\\hooks'
+8577 INFO: Processing standard module hook 'hook-xml.py' from 'G:\\ruanjian\\python-3.13\\python3.8\\lib\\site-packages\\PyInstaller\\hooks'
+9531 INFO: Processing standard module hook 'hook-PIL.py' from 'G:\\ruanjian\\python-3.13\\python3.8\\lib\\site-packages\\PyInstaller\\hooks'
+9637 INFO: Processing standard module hook 'hook-PIL.Image.py' from 'G:\\ruanjian\\python-3.13\\python3.8\\lib\\site-packages\\PyInstaller\\hooks'
+10492 INFO: Processing standard module hook 'hook-pycparser.py' from 'G:\\ruanjian\\python-3.13\\python3.8\\lib\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks'
+11253 INFO: Processing standard module hook 'hook-setuptools.py' from 'G:\\ruanjian\\python-3.13\\python3.8\\lib\\site-packages\\PyInstaller\\hooks'
+11260 INFO: Processing pre-safe-import-module hook 'hook-distutils.py' from 'G:\\ruanjian\\python-3.13\\python3.8\\lib\\site-packages\\PyInstaller\\hooks\\pre_safe_import_module'
+11261 INFO: Processing pre-find-module-path hook 'hook-distutils.py' from 'G:\\ruanjian\\python-3.13\\python3.8\\lib\\site-packages\\PyInstaller\\hooks\\pre_find_module_path'
+11263 INFO: Processing standard module hook 'hook-distutils.py' from 'G:\\ruanjian\\python-3.13\\python3.8\\lib\\site-packages\\PyInstaller\\hooks'
+11332 INFO: Processing standard module hook 'hook-distutils.util.py' from 'G:\\ruanjian\\python-3.13\\python3.8\\lib\\site-packages\\PyInstaller\\hooks'
+11379 INFO: Processing standard module hook 'hook-_osx_support.py' from 'G:\\ruanjian\\python-3.13\\python3.8\\lib\\site-packages\\PyInstaller\\hooks'
+11609 INFO: Processing standard module hook 'hook-pkg_resources.py' from 'G:\\ruanjian\\python-3.13\\python3.8\\lib\\site-packages\\PyInstaller\\hooks'
+13724 INFO: Processing standard module hook 'hook-sysconfig.py' from 'G:\\ruanjian\\python-3.13\\python3.8\\lib\\site-packages\\PyInstaller\\hooks'
+14512 INFO: Processing pre-safe-import-module hook 'hook-backports.py' from 'G:\\ruanjian\\python-3.13\\python3.8\\lib\\site-packages\\PyInstaller\\hooks\\pre_safe_import_module'
+15424 INFO: Processing standard module hook 'hook-PIL.ImageFilter.py' from 'G:\\ruanjian\\python-3.13\\python3.8\\lib\\site-packages\\PyInstaller\\hooks'
+16219 INFO: Processing standard module hook 'hook-docx.py' from 'G:\\ruanjian\\python-3.13\\python3.8\\lib\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks'
+16511 INFO: Processing standard module hook 'hook-lxml.py' from 'G:\\ruanjian\\python-3.13\\python3.8\\lib\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks'
+17076 INFO: Processing standard module hook 'hook-lxml.etree.py' from 'G:\\ruanjian\\python-3.13\\python3.8\\lib\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks'
+17607 INFO: Analyzing hidden import 'PIL._tkinter_finder'
+17609 INFO: Processing module hooks (post-graph stage)...
+17772 INFO: Processing standard module hook 'hook-difflib.py' from 'G:\\ruanjian\\python-3.13\\python3.8\\lib\\site-packages\\PyInstaller\\hooks'
+18277 INFO: Processing standard module hook 'hook-charset_normalizer.py' from 'G:\\ruanjian\\python-3.13\\python3.8\\lib\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks'
+18659 INFO: Processing standard module hook 'hook-lxml.isoschematron.py' from 'G:\\ruanjian\\python-3.13\\python3.8\\lib\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks'
+18778 WARNING: Hidden import "zoneinfo" not found!
+19092 INFO: Processing standard module hook 'hook-PIL.SpiderImagePlugin.py' from 'G:\\ruanjian\\python-3.13\\python3.8\\lib\\site-packages\\PyInstaller\\hooks'
+19167 INFO: Processing pre-safe-import-module hook 'hook-win32com.py' from 'G:\\ruanjian\\python-3.13\\python3.8\\lib\\site-packages\\_pyinstaller_hooks_contrib\\pre_safe_import_module'
+19315 INFO: Processing standard module hook 'hook-win32com.py' from 'G:\\ruanjian\\python-3.13\\python3.8\\lib\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks'
+19317 INFO: Processing standard module hook 'hook-pythoncom.py' from 'G:\\ruanjian\\python-3.13\\python3.8\\lib\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks'
+19457 INFO: Processing standard module hook 'hook-pywintypes.py' from 'G:\\ruanjian\\python-3.13\\python3.8\\lib\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks'
+20470 INFO: Processing standard module hook 'hook-_tkinter.py' from 'G:\\ruanjian\\python-3.13\\python3.8\\lib\\site-packages\\PyInstaller\\hooks'
+20473 INFO: Processing standard module hook 'hook-lxml.objectify.py' from 'G:\\ruanjian\\python-3.13\\python3.8\\lib\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks'
+21220 INFO: Performing binary vs. data reclassification (973 entries)
+21420 INFO: Looking for ctypes DLLs
+21440 WARNING: Ignoring AppKit.framework/AppKit imported from G:\ruanjian\python-3.13\python3.8\lib\site-packages\darkdetect\_mac_detect.py - only basenames are supported with ctypes imports!
+21494 INFO: Analyzing run-time hooks ...
+21514 INFO: Including run-time hook 'pyi_rth_inspect.py' from 'G:\\ruanjian\\python-3.13\\python3.8\\lib\\site-packages\\PyInstaller\\hooks\\rthooks'
+21517 INFO: Including run-time hook 'pyi_rth_pkgutil.py' from 'G:\\ruanjian\\python-3.13\\python3.8\\lib\\site-packages\\PyInstaller\\hooks\\rthooks'
+21520 INFO: Including run-time hook 'pyi_rth_multiprocessing.py' from 'G:\\ruanjian\\python-3.13\\python3.8\\lib\\site-packages\\PyInstaller\\hooks\\rthooks'
+21523 INFO: Including run-time hook 'pyi_rth_setuptools.py' from 'G:\\ruanjian\\python-3.13\\python3.8\\lib\\site-packages\\PyInstaller\\hooks\\rthooks'
+21525 INFO: Including run-time hook 'pyi_rth_pkgres.py' from 'G:\\ruanjian\\python-3.13\\python3.8\\lib\\site-packages\\PyInstaller\\hooks\\rthooks'
+21530 INFO: Including run-time hook 'pyi_rth_pywintypes.py' from 'G:\\ruanjian\\python-3.13\\python3.8\\lib\\site-packages\\_pyinstaller_hooks_contrib\\rthooks'
+21531 INFO: Including run-time hook 'pyi_rth_pythoncom.py' from 'G:\\ruanjian\\python-3.13\\python3.8\\lib\\site-packages\\_pyinstaller_hooks_contrib\\rthooks'
+21532 INFO: Including run-time hook 'pyi_rth__tkinter.py' from 'G:\\ruanjian\\python-3.13\\python3.8\\lib\\site-packages\\PyInstaller\\hooks\\rthooks'
+21595 INFO: Creating base_library.zip...
+21635 INFO: Looking for dynamic libraries
+23122 INFO: Extra DLL search directories (AddDllDirectory): ['G:\\ruanjian\\python-3.13\\python3.8\\lib\\site-packages\\numpy\\.libs']
+23123 INFO: Extra DLL search directories (PATH): []
+24895 WARNING: Library not found: could not resolve 'ucrtbased.dll', dependency of 'G:\\ruanjian\\python-3.13\\python3.8\\DLLs\\sqlite3_d.dll'.
+24895 WARNING: Library not found: could not resolve 'VCRUNTIME140D.dll', dependency of 'G:\\ruanjian\\python-3.13\\python3.8\\DLLs\\sqlite3_d.dll'.
+25025 INFO: Warnings written to G:\CodeArts\gz\gaokao-volunteer-app\build\gaokao_app\warn-gaokao_app.txt
+25161 INFO: Graph cross-reference written to G:\CodeArts\gz\gaokao-volunteer-app\build\gaokao_app\xref-gaokao_app.html
+25236 INFO: checking PYZ
+25236 INFO: Building PYZ because PYZ-00.toc is non existent
+25236 INFO: Building PYZ (ZlibArchive) G:\CodeArts\gz\gaokao-volunteer-app\build\gaokao_app\PYZ-00.pyz
+26001 INFO: Building PYZ (ZlibArchive) G:\CodeArts\gz\gaokao-volunteer-app\build\gaokao_app\PYZ-00.pyz completed successfully.
+26027 INFO: checking PKG
+26027 INFO: Building PKG because PKG-00.toc is non existent
+26027 INFO: Building PKG (CArchive) 高考志愿填报助手.pkg
+26049 INFO: Building PKG (CArchive) 高考志愿填报助手.pkg completed successfully.
+26051 INFO: Bootloader G:\ruanjian\python-3.13\python3.8\lib\site-packages\PyInstaller\bootloader\Windows-64bit-intel\runw.exe
+26051 INFO: checking EXE
+26051 INFO: Building EXE because EXE-00.toc is non existent
+26052 INFO: Building EXE from EXE-00.toc
+26052 INFO: Copying bootloader EXE to G:\CodeArts\gz\gaokao-volunteer-app\build\gaokao_app\高考志愿填报助手.exe
+26059 INFO: Copying icon to EXE
+26064 INFO: Copying version information to EXE
+26072 INFO: Copying 0 resources to EXE
+26072 INFO: Embedding manifest in EXE
+26077 INFO: Appending PKG archive to EXE
+26082 INFO: Fixing EXE headers
+26249 INFO: Building EXE from EXE-00.toc completed successfully.
+26268 INFO: checking COLLECT
+26268 INFO: Building COLLECT because COLLECT-00.toc is non existent
+26269 INFO: Building COLLECT COLLECT-00.toc
+29341 INFO: Building COLLECT COLLECT-00.toc completed successfully.
+29371 INFO: Build complete! The results are available in: G:\CodeArts\gz\gaokao-volunteer-app\dist

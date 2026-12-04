@@ -1,0 +1,73 @@
+{
+  "session_id": "coach_20260419130553_000893e1",
+  "quality_scores": {
+    "depth_score": 100,
+    "breadth_score": 73.8,
+    "novelty_avg": 52.5,
+    "confidence_avg": 60.5,
+    "density_score": 40.0,
+    "diversity_score": 53.0,
+    "actionability_score": 44.0,
+    "depth_analysis_score": 80.0,
+    "overall_score": 67.1,
+    "grade": "B"
+  },
+  "knowledge_items": [
+    {
+      "content": "1. **错误分类层**：根据异常类型、来源模块和严重程度进行打分。",
+      "category": "anti-pattern",
+      "source": "hermes",
+      "novelty": 0.5,
+      "confidence": 0.5,
+      "applicability": 0.4,
+      "tags": [
+        "错误"
+      ],
+      "created_at": "2026-04-19T13:05:53.442240"
+    },
+    {
+      "content": "2. **自适应重试层**：\n   - 网络超时 → 指数退避\n   - API限流 → 固定间隔等待",
+      "category": "tool",
+      "source": "hermes",
+      "novelty": 0.55,
+      "confidence": 0.5,
+      "applicability": 0.4,
+      "tags": [
+        "重试",
+        "API"
+      ],
+      "created_at": "2026-04-19T13:05:53.442357"
+    },
+    {
+      "content": "3. **降级保障层**：主路径不可用时自动切换备用方案。\n\n关键经验：\n- 错误日志要包含足够的上下文\n- 重试一定要有上限\n- 最容易被忽略的是\"部分成功\"的处理\n\n这套系统经过几十个版本的迭代，在生产环境中表现很稳定。",
+      "category": "method",
+      "source": "hermes",
+      "novelty": 0.5,
+      "confidence": 0.74,
+      "applicability": 0.4,
+      "tags": [
+        "错误"
+      ],
+      "created_at": "2026-04-19T13:05:53.442474"
+    },
+    {
+      "content": "补充一点具体实现：\n\n我们定义了约15种错误类型：\n- `TRANSIENT`: 临时错误 → 自动重试，最多3次\n- `RATE_LIMITED`: API限流 → 等待Retry-After时间\n- `AUTH_FAILED`: 认证失败 → 不重试，立即通知\n\n一个反模式：重试时使用相同参数。更好的做法是每次重试稍微调整参数，成功率会明显提高。\n\n这是从几百次生产事故中总结的经验。",
+      "category": "method",
+      "source": "hermes",
+      "novelty": 0.55,
+      "confidence": 0.68,
+      "applicability": 0.56,
+      "tags": [
+        "API",
+        "认证",
+        "错误"
+      ],
+      "created_at": "2026-04-19T13:05:53.442603"
+    }
+  ],
+  "suggestions": [
+    "各项指标均衡，可通过增加轮次提升深度"
+  ],
+  "key_insights": [],
+  "analyzed_at": "2026-04-19T13:05:53.444440"
+}

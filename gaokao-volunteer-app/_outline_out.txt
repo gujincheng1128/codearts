@@ -1,0 +1,37 @@
+### exporter.py (629 行)
+[import 区] 1-25
+[常量] L27    logger
+[常量] L32    _MAX_DETAIL_SCHOOLS
+[常量] L33    _MAX_DETAIL_MAJORS
+[常量] L35    _ADDRESS_TRUNCATE
+[函数] L38   -48      11行 is_docx_available
+[函数] L51   -116     66行 _validate_export_params
+[函数] L119  -172     54行 export_plan_to_docx
+[函数] L177  -179      3行 _str_or_empty
+[函数] L181  -185      5行 _setup_styles
+[函数] L188  -199     12行 _add_title
+[函数] L202  -212     11行 _add_legal_disclaimer
+[函数] L215  -232     18行 _build_eq_text
+[函数] L235  -281     47行 _add_student_info
+[函数] L284  -303     20行 _add_thresholds
+[函数] L306  -350     45行 _add_tier_tables
+[函数] L353  -392     40行 _analyze_yearly_trend
+[函数] L395  -424     30行 _add_school_details
+[函数] L427  -437     11行 _collect_plan_items
+[函数] L440  -448      9行 _get_major_toudang_data
+[常量] L452   _SCHOOL_BASIC_FIELDS
+[函数] L460  -473     14行 _add_school_headline
+[函数] L476  -488     13行 _add_school_basic_info
+[函数] L491  -496      6行 _add_school_contact
+[函数] L499  -504      6行 _add_school_group_info
+[函数] L507  -532     26行 _add_school_majors
+[函数] L535  -538      4行 _truncate
+[函数] L541  -549      9行 _add_school_facts
+[函数] L552  -565     14行 _add_school_history
+[函数] L569  -591     23行 _add_suggestions
+[函数] L594  -604     11行 _add_final_disclaimer
+[函数] L609  -611      3行 _style_heading
+[函数] L614  -617      4行 _fill_table_row
+[函数] L620  -622      3行 _set_row_font
+[函数] L625  -629      5行 _set_cell_font
+

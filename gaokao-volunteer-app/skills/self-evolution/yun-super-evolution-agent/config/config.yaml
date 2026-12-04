@@ -1,0 +1,384 @@
+# Yun Super Evolution Agent 统一配置
+# 版本: 1.0.0
+# 更新时间: 2026-06-05
+
+# ==================== 基础配置 ====================
+base:
+  name: "yun-super-evolution-agent"
+  version: "1.0.0"
+  author: "云 (yun)"
+  description: "云超级进化Agent - 融合四个优秀自进化技能的最佳实践"
+  base_path: "./data"
+  log_level: "INFO"  # DEBUG | INFO | WARNING | ERROR
+
+# ==================== 六层闭环 ====================
+workflow:
+  enabled: true
+  stages:
+    - observe
+    - reuse
+    - execute
+    - reflect
+    - deposit
+    - flow
+  quality_threshold: 70  # 质量>70才沉淀
+  enable_logging: true
+  log_file: "./data/workflow.log"
+
+# ==================== 八维度评分 ====================
+scoring:
+  enabled: true
+  dimensions:
+    dialogue_depth:
+      weight: 0.20
+      threshold: 90  # S级阈值
+      description: "对话深度 - 消息长度、分析深度"
+    knowledge_breadth:
+      weight: 0.15
+      threshold: 90
+      description: "知识广度 - 分类覆盖率"
+    novelty:
+      weight: 0.15
+      threshold: 90
+      description: "新颖性 - 创新指标、技术细节"
+    credibility:
+      weight: 0.15
+      threshold: 90
+      description: "可信度 - 确定性表达、验证程度"
+    knowledge_density:
+      weight: 0.10
+      threshold: 90
+      description: "知识密度 - 知识点数量"
+    diversity:
+      weight: 0.05
+      threshold: 90
+      description: "多样性 - 多角度分析"
+    actionability:
+      weight: 0.10
+      threshold: 90
+      description: "可行动性 - 具体步骤、实施方案"
+    deep_analysis:
+      weight: 0.10
+      threshold: 90
+      description: "深度分析 - 逻辑清晰度、因果推导"
+  grade_thresholds:
+    S: 90  # ≥90分
+    A: 75  # ≥75分
+    B: 60  # ≥60分
+    C: 40  # ≥40分
+    D: 0   # <40分
+
+# ==================== 七层记忆 ====================
+memory:
+  enabled: true
+  base_path: "./data/memory"
+  layers:
+    L0:
+      enabled: true
+      files:
+        - "MEMORY.md"
+        - "USER.md"
+      description: "冻结系统提示记忆"
+    L1:
+      enabled: true
+      db_path: "./data/memory/sessions.db"
+      retention_days: 30
+      description: "会话归档 (SQLite + FTS5)"
+    L2:
+      enabled: true
+      skills_dir: "./skills"
+      description: "技能库记忆 (skills/{domain}/*.yaml)"
+    L3:
+      enabled: true
+      vector_engine: "tfidf"  # tfidf | lancedb
+      vector_db_path: "./data/memory/vectors.db"
+      description: "向量检索 (TF-IDF + LanceDB)"
+    L4:
+      enabled: true
+      profile_file: "./data/memory/user_profile.json"
+      description: "用户画像 (user_profile.json)"
+    L5:
+      enabled: true
+      working_memory_file: "./data/memory/working_memory.json"
+      max_items: 100
+      description: "工作记忆 (working_memory.json)"
+    L6:
+      enabled: true
+      meta_memory_file: "./data/memory/meta_memory.json"
+      description: "元记忆 (meta_memory.json) - 记录记忆的使用情况"
+  consolidation:
+    enabled: true
+    threshold: 0.85  # 相似度阈值
+    interval: 3600   # 巩固间隔（秒）
+
+# ==================== 五维度触发 ====================
+trigger:
+  enabled: true
+  dimensions:
+    error_rate:
+      weight: 0.25
+      threshold: 0.10  # 错误率 > 10%
+      description: "错误率触发"
+      check_frequency: "every_interaction"  # 每次交互后检查
+    knowledge_gap:
+      weight: 0.30
+      threshold: 2  # 未解问题 ≥ 2
+      description: "知识缺口触发"
+      check_frequency: "every_interaction"
+    performance_drop:
+      weight: 0.20
+      threshold: 0.10  # 性能下降 ≥ 10%
+      description: "性能下降触发"
+      check_frequency: "every_10_interactions"
+    time_based:
+      weight: 0.10
+      threshold: 7  # 距上次进化 ≥ 7天
+      description: "时间触发"
+      check_frequency: "daily"
+    proactive:
+      weight: 0.15
+      threshold: 100  # 每100次交互
+      description: "主动触发"
+      check_frequency: "every_100_interactions"
+  decision_threshold: 40   # ≥40分启动演化
+  high_priority_threshold: 60  # ≥60分高优先级
+  urgent_threshold: 80        # ≥80分紧急
+
+# ==================== 五大纠错 ====================
+correction:
+  enabled: true
+  methods:
+    reasoning_correction:
+      enabled: true
+      description: "推理纠错 - 纠正推理错误"
+      formula: "正确率 = 正确推理数 / 总推理数"
+    knowledge_correction:
+      enabled: true
+      description: "知识纠错 - 纠正知识错误"
+      formula: "准确率 = 正确知识数 / 总知识数"
+    response_correction:
+      enabled: true
+      description: "响应纠错 - 纠正响应错误"
+      formula: "质量分 = f(准确性, 相关性, 完整性)"
+    intent_correction:
+      enabled: true
+      description: "意图纠错 - 纠正意图理解错误"
+      formula: "理解率 = 正确理解数 / 总意图数"
+    memory_correction:
+      enabled: true
+      description: "记忆纠错 - 纠正记忆错误"
+      formula: "记忆率 = 正确记忆数 / 总记忆数"
+
+# ==================== 八系统整合 ====================
+systems:
+  AROS:
+    enabled: true
+    name: "自适应响应操作系统"
+    description: "标准化响应、检测冗余、强化关键响应环节"
+    modules:
+      - "redundancy_detector"
+      - "response_strengthener"
+  IOS:
+    enabled: true
+    name: "意图理解操作系统"
+    description: "精准理解用户意图、避免意图理解失误"
+    modules:
+      - "intent_recognizer"
+      - "intent_validator"
+  EROS:
+    enabled: true
+    name: "错误恢复操作系统"
+    description: "从错误中恢复、避免重复错误"
+    modules:
+      - "error_detector"
+      - "error_recovery_engine"
+  SCOS:
+    enabled: true
+    name: "自我批判操作系统"
+    description: "自我批判、检测高风险问题"
+    modules:
+      - "self_critique_engine"
+      - "high_risk_detector"
+  improvement_plan:
+    enabled: true
+    name: "3个月提升计划"
+    description: "提升记忆、多轮上下文、任务拆解、错误规避"
+    modules:
+      - "memory_improvement"
+      - "context_improvement"
+      - "task_decomposition_improvement"
+      - "error_avoidance_improvement"
+  ROS:
+    enabled: true
+    name: "规则优化操作系统"
+    description: "优化规则文档、避免规则问题"
+    modules:
+      - "rule_reviewer"
+      - "rule_optimizer"
+  KMOS:
+    enabled: true
+    name: "知识管理操作系统"
+    description: "知识沉淀、知识检索、知识更新"
+    modules:
+      - "knowledge_extractor"
+      - "knowledge_retriever"
+      - "knowledge_updater"
+  TPOS:
+    enabled: true
+    name: "思考步骤优化操作系统"
+    description: "标准化思考步骤、简化冗余步骤、强化关键推理环节"
+    modules:
+      - "redundancy_detector"
+      - "reasoning_strengthener"
+
+# ==================== 四角色协作 ====================
+roles:
+  enabled: true
+  orchestrator:
+    enabled: true
+    name: "Orchestrator"
+    title: "协调者"
+    responsibility: "任务拆解、路由决策"
+    tools: ["bash", "grep", "write"]
+  researcher:
+    enabled: true
+    name: "Researcher"
+    title: "研究专家"
+    responsibility: "搜索、验证、交叉对比"
+    tools: ["websearch", "webfetch", "read", "glob"]
+  builder:
+    enabled: true
+    name: "Builder"
+    title: "工程师"
+    responsibility: "实现、调试、测试"
+    tools: ["write", "edit", "bash", "copy"]
+  writer:
+    enabled: true
+    name: "Writer"
+    title: "作家"
+    responsibility: "叙事、表达、结构化"
+    tools: ["write", "edit", "read"]
+
+# ==================== 15个工具 ====================
+tools:
+  enabled: true
+  file_tools:
+    read:
+      enabled: true
+      description: "读取文件内容"
+      avg_time_ms: 0.5
+    write:
+      enabled: true
+      description: "写入文件内容"
+      avg_time_ms: 1.0
+    edit:
+      enabled: true
+      description: "编辑文件内容"
+      avg_time_ms: 2.0
+    mkdir:
+      enabled: true
+      description: "创建目录"
+      avg_time_ms: 0.5
+    delete:
+      enabled: true
+      description: "删除文件或目录"
+      avg_time_ms: 1.0
+    copy:
+      enabled: true
+      description: "复制文件或目录"
+      avg_time_ms: 5.0
+    file_info:
+      enabled: true
+      description: "获取文件信息"
+      avg_time_ms: 0.5
+    list_dir:
+      enabled: true
+      description: "列出目录内容"
+      avg_time_ms: 1.0
+  search_tools:
+    glob:
+      enabled: true
+      description: "文件模式匹配搜索"
+      avg_time_ms: 0.5
+    grep:
+      enabled: true
+      description: "内容搜索"
+      avg_time_ms: 35.0
+  system_tools:
+    bash:
+      enabled: true
+      description: "执行系统命令"
+      avg_time_ms: 75.0  # 平均60-90ms
+  network_tools:
+    websearch:
+      enabled: true
+      description: "网络搜索"
+      avg_time_ms: 300.0  # 平均100-500ms
+    webfetch:
+      enabled: true
+      description: "获取网页内容"
+      avg_time_ms: 300.0
+  memory_tools:
+    search_memory:
+      enabled: true
+      description: "搜索记忆"
+      avg_time_ms: 0.5
+    store_memory:
+      enabled: true
+      description: "存储记忆"
+      avg_time_ms: 0.5
+
+# ==================== 性能数据记录 ====================
+performance:
+  enabled: true
+  data_file: "./data/performance_data.json"
+  record_fields:
+    - "response_time_ms"
+    - "token_consumption"
+    - "reasoning_error"
+    - "user_satisfaction"
+    - "problem_type"
+    - "executed_steps"
+    - "applied_simplification"
+    - "applied_strengthening"
+  version_targets:
+    v1.0:
+      avg_response_time_ms: 2500
+      avg_token_consumption: 500
+      reasoning_error_rate: 0.12
+      avg_user_satisfaction: 3.9
+    v1.1:
+      avg_response_time_ms: 2000
+      avg_token_consumption: 400
+      reasoning_error_rate: 0.10
+      avg_user_satisfaction: 4.0
+
+# ==================== 知识蒸馏 ====================
+distillation:
+  enabled: true
+  categories:
+    - "experience"   # 经验
+    - "method"       # 方法
+    - "tool"         # 工具
+    - "concept"      # 概念
+    - "anti-pattern" # 反模式
+  deduplication:
+    enabled: true
+    method: "sha256+jaccard"  # SHA256哈希 + Jaccard相似度
+    threshold: 0.85  # 相似度阈值
+
+# ==================== 日志配置 ====================
+logging:
+  enabled: true
+  level: "INFO"  # DEBUG | INFO | WARNING | ERROR
+  format: "%(asctime)s - %(name)s - %(levelname)s - %(message)s"
+  file: "./data/yun_super_evolution_agent.log"
+  max_bytes: 10485760  # 10MB
+  backup_count: 5
+
+# ==================== 调试配置 ====================
+debug:
+  enabled: false
+  save_intermediate_results: false
+  verbose_output: false
+  profile_performance: false

@@ -1,0 +1,152 @@
+<!--pages/history/history.wxml-->
+<view class="container">
+  <!-- 搜索筛选 -->
+  <view class="card">
+    <view class="search-section">
+      <input 
+        class="search-input" 
+        placeholder="搜索院校名称"
+        value="{{searchKeyword}}"
+        bindinput="onSearchInput"
+      />
+      <van-button type="primary" size="small" bindtap="showFilter">筛选</van-button>
+    </view>
+  </view>
+
+  <!-- 院校列表 -->
+  <view class="card">
+    <view class="card-title">院校历史数据</view>
+    
+    <view wx:if="{{universities.length > 0}}">
+      <view 
+        class="university-item" 
+        wx:for="{{universities}}" 
+        wx:key="code"
+        bindtap="viewUniversityDetail"
+        data-item="{{item}}"
+      >
+        <view class="university-header">
+          <view class="university-name">{{item.name}}</view>
+          <view class="university-tags">
+            <van-tag wx:if="{{item.isDoubleFirst}}" type="primary" size="small">双一流</van-tag>
+            <van-tag wx:if="{{item.is985}}" type="danger" size="small">985</van-tag>
+            <van-tag wx:if="{{item.is211}}" type="warning" size="small">211</van-tag>
+          </view>
+        </view>
+        
+        <view class="university-info">
+          <view class="info-item">
+            <text class="info-label">省份：</text>
+            <text>{{item.province}}</text>
+          </view>
+          <view class="info-item">
+            <text class="info-label">城市：</text>
+            <text>{{item.city}}</text>
+          </view>
+        </view>
+
+        <!-- 历年分数线趋势 -->
+        <view class="trend-chart">
+          <canvas 
+            canvas-id="trendCanvas{{index}}" 
+            class="trend-canvas"
+            id="trendCanvas{{index}}"
+          ></canvas>
+        </view>
+
+        <view class="score-table">
+          <view class="table-row table-header">
+            <view class="table-cell">年份</view>
+            <view class="table-cell">最低分</view>
+            <view class="table-cell">最低位次</view>
+            <view class="table-cell">线差</view>
+          </view>
+          <view class="table-row" wx:for="{{item.historyScores}}" wx:for-item="score" wx:key="year">
+            <view class="table-cell">{{score.year}}</view>
+            <view class="table-cell">{{score.minScore}}</view>
+            <view class="table-cell">{{score.minRank}}</view>
+            <view class="table-cell">{{score.lineGap}}</view>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 空状态 -->
+    <view class="empty-container" wx:if="{{universities.length === 0}}">
+      <view class="empty-icon">🔍</view>
+      <view class="empty-text">未找到相关院校</view>
+    </view>
+  </view>
+
+  <!-- 筛选弹窗 -->
+  <van-popup show="{{showFilterPopup}}" position="bottom" custom-style="height: 60%;">
+    <view class="filter-container">
+      <view class="filter-header">
+        <view class="filter-title">筛选条件</view>
+        <van-icon name="cross" bind:tap="closeFilter" />
+      </view>
+
+      <view class="filter-section">
+        <view class="filter-label">科类</view>
+        <view class="filter-options">
+          <view 
+            class="filter-option {{filters.subject === '物理类' ? 'active' : ''}}"
+            bindtap="selectSubject"
+            data-value="物理类"
+          >物理类</view>
+          <view 
+            class="filter-option {{filters.subject === '历史类' ? 'active' : ''}}"
+            bindtap="selectSubject"
+            data-value="历史类"
+          >历史类</view>
+        </view>
+      </view>
+
+      <view class="filter-section">
+        <view class="filter-label">院校层次</view>
+        <view class="filter-options">
+          <view 
+            class="filter-option {{filters.level === '全部' ? 'active' : ''}}"
+            bindtap="selectLevel"
+            data-value="全部"
+          >全部</view>
+          <view 
+            class="filter-option {{filters.level === '985' ? 'active' : ''}}"
+            bindtap="selectLevel"
+            data-value="985"
+          >985</view>
+          <view 
+            class="filter-option {{filters.level === '211' ? 'active' : ''}}"
+            bindtap="selectLevel"
+            data-value="211"
+          >211</view>
+          <view 
+            class="filter-option {{filters.level === '双一流' ? 'active' : ''}}"
+            bindtap="selectLevel"
+            data-value="双一流"
+          >双一流</view>
+        </view>
+      </view>
+
+      <view class="filter-section">
+        <view class="filter-label">省份</view>
+        <picker 
+          mode="selector" 
+          range="{{provinces}}" 
+          bindchange="onProvinceChange"
+          value="{{provinceIndex}}"
+        >
+          <view class="picker-display">
+            {{provinces[provinceIndex] || '请选择'}}
+            <van-icon name="arrow" />
+          </view>
+        </picker>
+      </view>
+
+      <view class="filter-buttons">
+        <van-button type="default" bindtap="resetFilter">重置</van-button>
+        <van-button type="primary" bindtap="applyFilter">确定</van-button>
+      </view>
+    </view>
+  </van-popup>
+</view>

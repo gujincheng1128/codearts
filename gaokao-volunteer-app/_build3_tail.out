@@ -1,0 +1,23 @@
+ 48159 INFO: Building COLLECT COLLECT-00.toc
+ 53747 INFO: Building COLLECT COLLECT-00.toc completed successfully.
+ 53775 INFO: Build complete! The results are available in: C:\Users\Administrator\AppData\Local\Temp\gaokao_build_win7\dist
+   [OK] PyInstaller 完成
+ 
+ [4/5] 复制产物
+   [OK] EXE 已重命名: gaokao_volunteer.exe -> 高考志愿填报助手.exe
+   [OK] 产物目录: D:/CodeArts/gz/gaokao-volunteer-app\dist\高考志愿填报助手
+ 
+ [5/5] 产物自检
+   EXE: D:/CodeArts/gz/gaokao-volunteer-app\dist\高考志愿填报助手\高考志愿填报助手.exe  (3.9 MB)
+   内置数据: 206.7 MB
+   目录总大小: 478.4 MB
+   版本校验：请运行 verify_win7_exe.py（解包 PYZ 取常量，权威）
+ 
+ BUILD_DONE D:/CodeArts/gz/gaokao-volunteer-app\dist\高考志愿填报助手\高考志愿填报助手.exe
+
+产物存在: True
+   _internal
+   builtin_data.json
+   高考志愿填报助手.exe
+  _internal python*: ['python313.dll', 'python38.dll']
+  EXE: 3.9 MB
