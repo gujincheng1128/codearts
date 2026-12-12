@@ -7,4 +7,4 @@ one really works, and writes the survivors out with response times,
 geolocation and network ownership attached.
 """
 
-__version__ = "1.2.1"
+__version__ = "1.2.2"

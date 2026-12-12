@@ -1,0 +1,29 @@
+[project]
+name = "CodeArts-ai-coding-pipeline"
+version = "1.0.1"
+description = "AI 编码流水线（融合版）"
+requires-python = ">=3.13"
+dependencies = []
+
+[project.optional-dependencies]
+# 门禁依赖：ruff/mypy/pytest 必须，pytest-cov 用于覆盖率阈值
+gate = ["ruff", "mypy", "pytest", "pytest-cov"]
+
+[build-system]
+requires = ["setuptools"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+packages = ["ai_coding_pipeline"]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["."]
+python_files = ["test_*.py"]
+python_functions = ["test_*"]
+asyncio_default_fixture_loop_scope = "function"
+
+[tool.ruff.lint]
+# 技能目录名 CodeArts-ai-coding-pipeline 带连字符（技能命名约定），
+# Python 模块名无法使用连字符，故忽略 N999。
+ignore = ["N999"]

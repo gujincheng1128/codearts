@@ -1,6 +1,6 @@
 [project]
 name = "proxy-pool-studio"
-version = "1.2.1"
+version = "1.2.2"
 description = "代理池采集验证管理软件: crawles HTTP/SOCKS4/SOCKS5 proxies from the internet, verifies anonymity (elite/anonymous/transparent), enriches geolocation, deduplicates and manages a 500k+-scale pool with GUI"
 requires-python = ">=3.11"
 dependencies = [

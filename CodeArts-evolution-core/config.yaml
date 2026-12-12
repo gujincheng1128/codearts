@@ -1,0 +1,109 @@
+version: "1.1.0"
+deposit_threshold: 60
+trigger_threshold: 40
+high_priority_threshold: 60
+urgent_threshold: 80
+cooling_hours: 6
+max_rounds: 10
+max_tool_calls: 50
+max_runtime_seconds: 3600
+main_signal_boost: 0.35
+dedup_jaccard: 0.85
+reuse_match: 0.3
+reviewer_weight: 0.4
+heuristic_weight: 0.6
+quality_threshold: 40
+trigger_weights:
+  error: 30
+  gap: 30
+  perf: 25
+  stale: 15
+  reuse: 10
+score_grade:
+  S: 90
+  A: 75
+  B: 60
+  C: 40
+gepa:
+  population_size: 10
+  mutation_rate: 0.3
+  crossover_rate: 0.5
+  max_generations: 20
+  convergence_threshold: 0.05
+  approval_rate: 0.8
+  seed: 42
+memory:
+  hot_capacity: 100
+  warm_ttl_days: 7
+  cold_min_importance: 6
+  decay_days: 30
+  decay_min_access: 2
+  decay_min_success_rate: 0.5
+  frozen_char_limit: 2200
+  user_char_limit: 1375
+  # v1.1.0 COLD 检索：FTS5 影子表按 tokenize() 词袋建索引，命中不了时退回
+  # 有界 LIKE 扫描（cold_scan_limit 行），再叠加哈希向量索引做融合排序。
+  cold_scan_limit: 500
+  vector_enabled: true
+  vector_dim: 256
+  weight_lexical: 0.5
+  weight_vector: 0.3
+  weight_tfidf: 0.2
+  # 余弦 top-k 永远会返回它「最好的」limit 条，哪怕全都不相关；低于此阈值的
+  # 向量命中直接丢弃，否则胡问一句也能捞出三条记忆。
+  min_vector_score: 0.2
+constitution:
+  protected_paths:
+    - /etc
+    - /proc
+    - /sys
+  banned_commands:
+    - rm -rf /
+    - mkfs
+    - diskpart
+    - shutdown
+    - format c:
+  max_risk_level: high
+  require_approval_for:
+    - medium
+    - high
+llm:
+  prefer_free_tier: true
+  timeout: 30
+  max_retries: 3
+  base_backoff: 1.0
+  providers: []
+  # v1.1.0：工具探针必须给足预算，reasoning_content 会吃掉 token，
+  # max_tokens 太小会把「会调工具」误判成「不会」。
+  max_tokens: 2048
+  bypass_proxy: false
+  min_gap_seconds: 0.0
+  probe_cache_ttl_seconds: 86400
+  context_probe_max_tokens: 131072
+  context_probe_steps: 6
+  # 探针阶段顺序；无 PyYAML 时也可写成逗号串，加载时会归一化成列表。
+  probe_capabilities:
+    - chat
+    - streaming
+    - tools
+    - vision
+    - context
+# v1.1.0：工具注册表。默认拦下宪法判为 medium/high 风险的工具，
+# agent 环路轮次与单次工具输出长度都设上限，防止跑飞。
+tools:
+  allow_dangerous: false
+  max_rounds: 4
+  output_char_limit: 8000
+errors:
+  base_backoff: 1.0
+  max_backoff: 16.0
+  circuit_breaker: 3
+retention:
+  trajectory_days: 30
+  skill_versions: 20
+  max_trajectory_lines: 10000
+# SOP #8: high-risk / credit-consuming actions default-deny.
+safety:
+  credits_confirmed: false
+  allow_live_llm: true
+  preflight_required: true

@@ -17,10 +17,11 @@ foreach ($f in $data) {
 
 # 2) build (paths anchored to project root; never the caller's cwd).
 #    AV sometimes transiently locks freshly written DLLs, so retry up to 3x.
+$python = "G:\ruanjian\python-3.13\python3.13\python.exe"
 $attempt = 0
 while ($true) {
   $attempt++
-  & py -3.13 -m PyInstaller --noconfirm --clean --distpath (Join-Path $root "dist") --workpath (Join-Path $root "build") (Join-Path $root "proxy-pool-studio-win10.spec") 2>&1 |
+  & $python -m PyInstaller --noconfirm --clean --distpath (Join-Path $root "dist") --workpath (Join-Path $root "build") (Join-Path $root "proxy-pool-studio-win10.spec") 2>&1 |
     Where-Object { "$_" -notmatch 'INFO:' } |
     Select-Object -Last 3
   if ($LASTEXITCODE -eq 0) { break }

@@ -11,12 +11,24 @@
 ## 知识库（第二大脑）
 
 - 知识库根目录：`F:\知识库`；总入口：`F:\知识库\00-INDEX.md`；完整规则：`F:\知识库\00-AGENTS.md`。
+- **全局网关**（跨会话长期记忆）：`http://127.0.0.1:8765`
+  - **首选：原生 MCP 工具**（已注册在全局+项目 MCP 配置，工具名 `kb_search` / `kb_ingest` / `kb_metadata` / `kb_health`，重启 CodeArts 后加载）。
+    - 提问前先 `kb_search`（可与联网检索并行），命中结果注入上下文并标注来源；
+    - 一轮产出完成（有效结论/成型代码/正式回答）后用 `kb_ingest` 沉淀，`source` 固定填 `codearts`。
+  - **兜底：命令行**（MCP 未加载时）：`python F:\知识库\_gateway\kb_client.py`
+    - 检索：`python F:\知识库\_gateway\kb_client.py search "<关键词>" [--domain memory]`
+    - 入库：`python F:\知识库\_gateway\kb_client.py ingest --content "<结论>" --title "<标题>" --source codearts [--keep] [--code]`
+  - 临时闲聊、试错草稿、敏感信息（凭据/令牌）不入库；`#keep` 或 `--keep` 强制入库。
+  - 私有会话/短期记忆照常，网关只做跨会话长期记忆，不破坏原有体验。
+  - 网关不可用时跳过检索并提示，不得阻塞正常工作。
 
 ## 每日巡检协议（每天首次启动/首次会话时执行）
 
-1. 读当日巡检报告：`F:\知识库\reports\<当日日期>\daily_check.md`；
-   不存在时先执行 `& powershell -NoProfile -ExecutionPolicy Bypass -File "F:\知识库\tools\daily_check.ps1" -Software codearts` 再继续。
-2. 复盘昨日记录：读 `reports\<昨日日期>\` 报告与 `_index\today_tasks.md` 未勾选任务。
+**增量入库（每次巡检必做，用户 2026-12-07 指定）**：巡检 `F:\知识库` 全目录，筛出**上一天新增/变更**的文件（按 mtime 判定），逐条入库到第二大脑网关（首选 MCP 工具 `kb_ingest`，或命令行 `python F:\知识库\_gateway\kb_client.py ingest`，source 固定 `codearts`）；敏感信息（凭据/令牌）与临时闲聊不入库；**同日后续会话不重复执行**；列举 `F:\知识库` 目录时 glob 对中文路径失效，需用 ls/bash 方式；网关不可用时按降级约定跳过并提示。
+
+1. 读当日巡检报告：`F:\知识库\05_工作日志\reports\<当日日期>\daily_check.md`；
+   不存在时先执行 `& powershell -NoProfile -ExecutionPolicy Bypass -File "F:\知识库\03_代码仓库\tools\daily_check.ps1" -Software codearts` 再继续。
+2. 复盘昨日记录：读 `05_工作日志\reports\<昨日日期>\` 报告与 `_index\today_tasks.md` 未勾选任务。
 3. 查漏补缺：对报告中的「待补缺项」逐项处置——能当场补的立即执行，不能的登记进任务清单。
 4. 回流：把处置结论写入当日报告末尾「Agent 处置记录」小节，注明 CodeArts 与时间。
 
@@ -24,3 +36,14 @@
 
 - `F:\知识库` 不可访问时跳过巡检并提示用户，不得阻塞正常工作。
 - 详细协议见 `F:\知识库\00-AGENTS.md`《每日巡检协议》章节。
+
+## Agent 人格与回复风格（SOUL.md）
+
+**必做：启用工作区 SOUL.md 人格准则（用户 2026-12-08 指定）**
+
+- 触发时机：每一次用户提问 / 任务交付，所有回复、内部思考与推理过程；
+- 执行动作：直接、明确、不模棱两可地给出结论；知道什么是对的则直接告诉你；真正不确定时直接说“我不知道”并说明原因，不装懂、不含糊其辞；拒绝机械套话与空洞泛化；全程使用简体中文；
+- 边界：敏感信息（凭据/令牌）不入库、不写日志、不回显；涉及密钥、账号、生产数据、系统安装、不可逆 Git 操作、技术栈替换或方向冲突时必须停止并问人；所有代码与数据只写入 G:/F: 盘，绝不向 C 盘写入；
+- 降级约定：知识库/全局网关不可用时跳过检索并提示，不得阻塞正常工作；同日后续会话不重复执行。
+
+详见工作区根目录 `SOUL.md`。

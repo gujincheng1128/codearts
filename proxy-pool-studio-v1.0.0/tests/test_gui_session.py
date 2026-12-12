@@ -101,3 +101,21 @@ def test_restored_banner_survives_idle_polls(tmp_path, monkeypatch):
         assert "抓取来源中" in app2.stage_var.get()
     finally:
         _safe_destroy(root2)
+
+def test_session_save_uses_geometry_cache(tmp_path, monkeypatch):
+    """Saves must read the cached geometry, never call tkinter.
+
+    Worker threads call _save_session() (one save per continuous-scrape
+    round), and tkinter is not thread-safe: winfo_geometry() from a worker
+    thread is undefined behaviour. The cache is refreshed by the GUI-thread
+    poller instead.
+    """
+    root, app, state_file = _make_app(monkeypatch, tmp_path)
+    try:
+        app._geometry_cache = "900x700"
+        app._save_session()
+        data = persist.load_state(state_file)
+        assert data["geometry"] == "900x700"
+        assert data["ui_layout"] == "compact-v2"
+    finally:
+        _safe_destroy(root)

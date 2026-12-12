@@ -11,6 +11,7 @@ from __future__ import annotations
 import logging
 import sqlite3
 import time
+from ipaddress import IPv4Address
 from pathlib import Path
 from typing import Iterable, Iterator, Optional
 
@@ -328,8 +329,8 @@ class ProxyPool:
             query += " AND country = ?"
             params.append(country)
         query += " ORDER BY timeout ASC"
-        fetched = list(self.conn.execute(query, params))
         if as_json:
+            fetched = list(self.conn.execute(query, params))
             import json
 
             data = []
@@ -349,12 +350,16 @@ class ProxyPool:
                 )
             with open(path, "w", encoding="utf-8", newline="\n") as f:
                 json.dump(data, f, indent=2, ensure_ascii=False)
-        else:
-            with open(path, "w", encoding="utf-8", newline="\n") as f:
-                for row in fetched:
-                    f.write(_row_to_proxy(row[:8]).to_string(True))
-                    f.write("\n")
-        return len(fetched)
+            return len(fetched)
+        # Stream the txt export row by row: a 500k-row pool must not be
+        # materialised as a Python list just to write it out.
+        count = 0
+        with open(path, "w", encoding="utf-8", newline="\n") as f:
+            for row in self.conn.execute(query, params):
+                f.write(_row_to_proxy(row[:8]).to_string(True))
+                f.write("\n")
+                count += 1
+        return count
 
     def export_all(self, path: Path, as_json: bool = False) -> int:
         """Export every proxy in the pool (unchecked ones included).
@@ -367,8 +372,8 @@ class ProxyPool:
             "SELECT protocol, host, port, username, password, timeout, exit_ip,"
             " anonymity, country, city FROM proxies ORDER BY timeout IS NULL, timeout ASC"
         )
-        fetched = list(self.conn.execute(query))
         if as_json:
+            fetched = list(self.conn.execute(query))
             import json
 
             data = []
@@ -389,12 +394,16 @@ class ProxyPool:
                 )
             with open(path, "w", encoding="utf-8", newline="\n") as f:
                 json.dump(data, f, ensure_ascii=False)
-        else:
-            with open(path, "w", encoding="utf-8", newline="\n") as f:
-                for row in fetched:
-                    f.write(_row_to_proxy(row[:8]).to_string(True))
-                    f.write("\n")
-        return len(fetched)
+            return len(fetched)
+        # Stream the txt export row by row: a 500k-row pool must not be
+        # materialised as a Python list just to write it out.
+        count = 0
+        with open(path, "w", encoding="utf-8", newline="\n") as f:
+            for row in self.conn.execute(query):
+                f.write(_row_to_proxy(row[:8]).to_string(True))
+                f.write("\n")
+                count += 1
+        return count
 
     def clear_unchecked(self) -> int:
         cur = self.conn.execute("DELETE FROM proxies WHERE timeout IS NULL")
@@ -402,15 +411,27 @@ class ProxyPool:
         return cur.rowcount
 
     def unchecked_proxies(self, limit: Optional[int] = None) -> list:
-        """Every imported-but-never-verified proxy, as Proxy objects."""
+        """Every imported-but-never-verified proxy, as Proxy objects.
+
+        The limit is parameterised and clamped: SQLite treats a negative
+        LIMIT as unlimited, so a wild caller passing -1 must not pull the
+        whole table - zero or negative simply yields nothing.
+        """
         query = (
             "SELECT protocol, host, port, username, password FROM proxies"
             " WHERE timeout IS NULL"
         )
+        params: list = []
         if limit is not None:
-            query += f" LIMIT {int(limit)}"
+            # Parameterised + clamped: SQLite treats a negative LIMIT as
+            # unlimited, so a wild caller must not pull the whole table.
+            limit = int(limit)
+            if limit <= 0:
+                return []
+            query += " LIMIT ?"
+            params.append(limit)
         proxies = []
-        for protocol_s, host, port, username, password in self.conn.execute(query):
+        for protocol_s, host, port, username, password in self.conn.execute(query, params):
             auth = ProxyAuth(username=username, password=password) if username else None
             proxies.append(
                 Proxy(protocol=ProxyType.parse(protocol_s), host=host, port=port, auth=auth)

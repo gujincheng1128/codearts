@@ -52,3 +52,18 @@ codearts/
 # IDE
 .idea/
 .vscode/
+# runtime data inside skill copies
+.workspace/
+st_cache/
+CodeArts-evolution-core/space/
+codearts-evolution-core/space/
+
+# temp artifacts
+.tmp/
+tmp/
+CodeArtsgz_mp_r*.txt
+_tmp_opencode.db*
+*.db-shm
+*.db-wal
+nim_probe_results.json
+nim_proxy_test_results.json

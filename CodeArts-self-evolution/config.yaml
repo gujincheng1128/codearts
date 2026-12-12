@@ -1,0 +1,107 @@
+version: "2.4.0"
+# ============================================================
+# 三层闭环体系（共用同一引擎）
+#   CAPABILITY 学习→梳理→补全→优化→融合（长期底座）
+#   DISPATCH   加载→比对→融合→执行→释放（实时任务）
+#   RELEASE    打包→规范化→测试→部署→归档（版本交付）
+# ============================================================
+# COMPARE thresholds (DISPATCH)
+overlap_redundant: 0.8
+overlap_distinct: 0.15
+max_steps: 50
+# AUTO trigger: >=N skills requested together => run full fusion flow
+auto_trigger_threshold: 2
+# RELEASE policy (DISPATCH): task-end immediate release, zero residue
+release:
+  clear_context: true
+  archive_temp: true
+  verify_zero_residue: true
+# CAPABILITY layer: five-step core system
+capability:
+  core_domains:
+    - frontend
+    - backend
+    - desktop
+    - scripting
+    - local_ai
+    - environment
+    - business
+    - ops
+    - permissions
+# ===== 强制约束 1：统一技能契约规范 =====
+contract:
+  required_fields:
+    - inputs
+    - outputs
+    - tags
+    - resources
+    - excludes
+  mutex_enabled: true
+  enforce: true
+  strict: false                # v2.1: 严格类型/形状校验（默认关闭兼容旧技能）
+# ===== 强制约束 2：互斥拦截 / 超时熔断 / 降级回退 =====
+guard:
+  mutex_enabled: true
+  timeout_seconds: 30
+  timeout_strict: true         # v2.1: 超时即 BLOCKED，不再仅告警
+  circuit_threshold: 3
+  circuit_cooldown_seconds: 60
+  fallback_enabled: true
+  degrade_to: local
+# ===== 强制约束 3：资源配额管控（显存MB/CPU核/进程/句柄）=====
+quota:
+  enabled: true
+  limits:
+    gpu_memory: 4096
+    cpu: 8
+    processes: 16
+    handles: 256
+# ===== 强制约束 4：全链路日志埋点（可观测+可追溯）=====
+trace:
+  enabled: true
+  max_events: 500
+# ===== v2.1 语义融合：词面 + 字符 n-gram + 别名扩展 =====
+# v2.4 再叠加第三路正交信号：BM25 风格 IDF 加权稀疏重合
+semantic:
+  enabled: true
+  weight_lexical: 0.6
+  weight_ngram: 0.4
+  weight_sparse: 0.0           # v2.4: 0 = 与 v2.3.1 打分完全一致；建议 0.2~0.3
+  bm25_k1: 1.2
+  bm25_b: 0.75
+  idf_corpus: false            # v2.4: 按全体技能的稀有度加权共同能力
+  synonyms: {}
+# ===== v2.4 FUSE：冗余族群合并为一个融合单元（族群各占一步的退化已修）=====
+fuse:
+  group_merge: true
+# ===== v2.4 证据门控：跑完 ≠ 做完 =====
+gate:
+  enabled: true
+  strict: false                # true 时未验证的运行降为 partial/blocked
+  min_evidence_chars: 1
+  allow_partial: true
+  evidence: []                 # 例：[{order: 1, contains: "diff --git"}]
+# ===== v2.4 步级重试预算（attempts=1 表示不重试，调用次数与旧版一致）=====
+retry:
+  attempts: 1
+  base: 0.5
+  cap: 30.0
+  on:
+    - timeout
+    - error
+# ===== v2.1 跨 worker 运行时状态（配额/熔断持久化）=====
+runtime:
+  state_file: runtime_state.json
+# RELEASE layer: version delivery flow
+delivery:
+  stages:
+    - package
+    - normalize
+    - test
+    - deploy
+    - archive
+  snapshot_dir: snapshots
+  keep_versions: 20
+  deploy_required_tests: true
+logging:
+  min_level: OK

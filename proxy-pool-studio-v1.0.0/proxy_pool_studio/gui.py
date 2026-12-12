@@ -134,6 +134,10 @@ class App:
         self.worker_loop: Optional[asyncio.AbstractEventLoop] = None
         self.cancel_event: Optional[asyncio.Event] = None
         self.output_dir = ""
+        # Window geometry as seen by the GUI thread. Worker threads must
+        # never call tkinter (it is not thread-safe), so session saves read
+        # this cache instead of querying winfo_geometry() themselves.
+        self._geometry_cache = "700x600"
 
         self._build_widgets()
         self._restore_session()
@@ -316,7 +320,7 @@ class App:
                 "browse_protocol": self.browse_protocol_var.get(),
                 "browse_country": self.browse_country_var.get(),
                 "continuous": bool(self.continuous_var.get()),
-                "geometry": self.root.winfo_geometry(),
+                "geometry": self._geometry_cache,
                 "ui_layout": UI_LAYOUT_VERSION,
                 "last_run": self._last_run_snapshot or {},
                 "log_tail": list(self.log_lines),
@@ -816,12 +820,18 @@ class App:
                     unchecked=counts["unchecked"],
                 )
             )
-        except Exception:
-            pass
+        except Exception as e:
+            LOG.warning("池统计刷新失败：%s", e)
 
     # -------------------------------------------------------------- polls
 
     def _poll(self) -> None:
+        # Refresh the geometry cache on the GUI thread only; worker threads
+        # read it when saving the session (tkinter is not thread-safe).
+        try:
+            self._geometry_cache = self.root.winfo_geometry()
+        except tk.TclError:
+            pass
         while True:
             try:
                 line = self.log_queue.get_nowait()
@@ -840,8 +850,9 @@ class App:
             except queue.Empty:
                 break
             if kind == "refresh":
-                # Only the counters; the run-threads never touch tkinter.
+                # Counters + browser table; run-threads never touch tkinter.
                 self._refresh_pool_stats()
+                self._refresh_pool_browser()
                 continue
             self.pool_progress.stop()
             self.pool_progress.configure(value=0)
@@ -918,7 +929,21 @@ class App:
             if not messagebox.askokcancel("退出", "仍在运行，确定要停止并退出吗？"):
                 return
             self._stop()
+            # Give the worker time to finish its current unit and commit
+            # its data: destroying the window right away would hard-kill a
+            # daemon thread mid-write. Poll until it is done, then quit.
+            self.stage_var.set("正在停止…等待收尾后自动退出")
+            self.root.after(500, self._quit_when_worker_done)
+            return
         # Everything held at this moment survives the restart.
+        self._save_session()
+        self.root.destroy()
+
+    def _quit_when_worker_done(self) -> None:
+        """Destroy the window only once the run worker has really ended."""
+        if self.worker is not None and self.worker.is_alive():
+            self.root.after(500, self._quit_when_worker_done)
+            return
         self._save_session()
         self.root.destroy()
 

@@ -18,12 +18,12 @@
 
 ## EXE 使用
 
-`dist/` 下两个免安装单文件 EXE（内置 `config.toml` 模板，运行目录放置 `config.toml` 即被读取）：
+`dist/` 下免安装 onedir 交付物（内置 `config.toml` 模板，运行目录放置 `config.toml` 即被读取）：
 
 | 文件 | 运行环境 |
 |---|---|
-| `proxy-pool-studio-gui-win10.exe` | Windows 10/11（Python 3.13 构建） |
-| `proxy-pool-studio-gui-win7.exe` | Windows 7 SP1 及以上（Python 3.8 构建，功能一致） |
+| `dist\proxy-pool-studio\proxy-pool-studio.exe` | Windows 10/11（Python 3.13 构建） |
+| `dist\win7\proxy-pool-studio\proxy-pool-studio.exe` | Windows 7 SP1 及以上（Python 3.8 构建，功能一致） |
 
 双击即开 GUI；命令行传 `--cli` 可切回控制台模式。
 
@@ -74,6 +74,9 @@ python -m proxy_pool_studio
 python -m proxy_pool_studio --gui
 
 # 打包 EXE（GUI 默认入口，--cli 切控制台）
+# Win10 版：powershell -File build-win10.ps1   （Python 3.13，输出 dist\proxy-pool-studio\）
+# Win7 版：powershell -File build-win7.ps1    （Python 3.8，输出 dist\win7\proxy-pool-studio\）
+# 脚本内置：用户数据备份恢复、构建失败 3 次重试、冷启动冒烟
 python -m PyInstaller --noconfirm --onefile --windowed ^
   --name proxy-pool-studio-gui-win10 --paths . ^
   --add-data "config.toml;." proxy_pool_studio/launch.py

@@ -59,6 +59,21 @@ def test_browse_and_export_on_empty_pool(tmp_path: Path) -> None:
         pool.close()
 
 
+def test_unchecked_proxies_limit_is_clamped(tmp_path: Path) -> None:
+    """A negative limit must not pull the whole table (SQLite treats
+    LIMIT -1 as unlimited); zero/negative yields nothing."""
+    pool = ProxyPool(tmp_path / "pool.db")
+    try:
+        pool.import_text("1.1.1.1:80\n2.2.2.2:80\n3.3.3.3:80\n", ProxyType.HTTP)
+        assert len(pool.unchecked_proxies()) == 3
+        assert len(pool.unchecked_proxies(limit=None)) == 3
+        assert len(pool.unchecked_proxies(limit=2)) == 2
+        assert pool.unchecked_proxies(limit=0) == []
+        assert pool.unchecked_proxies(limit=-1) == []
+    finally:
+        pool.close()
+
+
 def test_state_progress_overwrite() -> None:
     state = RunState()
     state.start_checking(100)
